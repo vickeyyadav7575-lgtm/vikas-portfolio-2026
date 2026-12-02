@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Vikas Yadav</title>
+  <meta name="description" content="Contact Vikas Yadav, UI/UX and Product Designer in Thane, Mumbai.">
+  <meta name="theme-color" content="#050a14">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/YatraOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/case.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body class="case contact">
+  <a class="cs-skip" href="#form">Skip to the form</a>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="nav scrolled">
+    <a href="index.html" class="nav-logo" aria-label="Vikas Yadav, home">VY<span>.</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#impact">Impact</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a href="index.html" class="btn btn-ghost btn-sm">&larr; Home</a>
+  </header>
+
+  <main class="ct">
+    <header class="ct-head enter">
+      <div>
+        <p class="ct-pill">Start a project</p>
+        <h1>Contact Me</h1>
+      </div>
+      <p class="ct-intro">Tell me what you are working on and what is getting in the way.</p>
+    </header>
+
+    <div class="ct-main">
+      <!-- EDIT: data-email is where the form's message is addressed -->
+      <form class="ct-form enter" id="form" data-email="vickeyyadav7575@gmail.com">
+        <label><span>Name</span><input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></label>
+        <label><span>What do you need?</span>
+          <select name="need">
+            <option value="">Choose one&hellip;</option>
+            <option>Website design</option>
+            <option>Application design</option>
+            <option>Dashboard design</option>
+            <option>Something else</option>
+          </select></label>
+        <label><span>Company or product <em>(optional)</em></span><input name="company" type="text" autocomplete="organization" placeholder="Where do you work?"></label>
+        <label><span>Timeline <em>(optional)</em></span><input name="timeline" type="text" placeholder="When would you like to start?"></label>
+        <label class="ct-wide"><span>Message</span><textarea name="message" rows="5" placeholder="Tell me about your idea" required></textarea></label>
+        <div class="ct-wide ct-send">
+          <button type="submit" class="btn btn-gold">Send message <i aria-hidden="true">&#8599;</i></button>
+          <p id="status" role="status"></p>
+        </div>
+      </form>
+
+      <figure class="ct-art enter">
+        <img class="ct-art-bg" src="assets/bg-lotus-arch.webp" alt="" aria-hidden="true">
+        <figcaption>Your idea</figcaption>
+        <div class="ct-conch" aria-hidden="true">
+          <img class="ct-ring" src="assets/mandala-ring.webp" alt="">
+          <img class="ct-shell" src="assets/myth-conch.webp" alt="">
+        </div>
+      </figure>
+    </div>
+
+    <ul class="ct-info enter">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>
+        <h2>Write to me</h2>
+        <p><a href="mailto:vickeyyadav7575@gmail.com">vickeyyadav7575@gmail.com</a></p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <h2>Based in</h2>
+        <p>Thane, Mumbai</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7m0 3c0-4 5-4 5 0v4"/></svg>
+        <h2>Connect</h2>
+        <!-- EDIT: your real profile links -->
+        <p><a href="https://www.behance.net/vikasyadav84" target="_blank" rel="noopener">Behance</a></p>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="cs-foot">&copy; 2026 Vikas Yadav &middot; UI/UX &amp; Product Designer &middot; Thane, Mumbai</footer>
+  <script src="js/cursor.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

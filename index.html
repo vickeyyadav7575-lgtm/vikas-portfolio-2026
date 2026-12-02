@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vikas Yadav | UI/UX &amp; Product Designer</title>
+  <meta name="description" content="Vikas Yadav is a UI/UX and Product Designer based in Thane, Mumbai, turning complex workflows into clear, usable websites, apps and dashboards.">
+  <meta name="theme-color" content="#050a14">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&family=Caveat:wght@600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/YatraOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/saint.webp" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/story.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-glow" id="loaderGlow"></div>
+      <canvas class="loader-gl" id="loaderGL"></canvas>
+      <div class="loader-molten" id="loaderMolten"></div>
+      <div class="loader-sun" id="loaderSun"></div>
+    </div>
+    <p class="loader-msg" id="loaderMsg">Experience the culture</p>
+    <button type="button" class="loader-skip" id="loaderSkip" data-hover>Skip intro</button>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- chapter marker (updates as you scroll) -->
+  <div class="chapter" id="chapter" aria-hidden="true"><b id="chNum">01</b><i></i><span id="chName">Journey</span></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-logo magnetic" data-hover aria-label="Vikas Yadav, home">VY<span>.</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="about.html" data-hover>About</a>
+      <a href="#work" data-hover>Work</a>
+      <a href="#impact" data-hover>Impact</a>
+      <a href="contact.html" data-hover>Contact</a>
+    </nav>
+    <a href="contact.html" class="btn btn-gold btn-sm magnetic" data-hover>Hire me</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 01 JOURNEY: hero zooms through the halo into the story ============ -->
+    <section class="hero journey" id="journey">
+      <div class="bgw" id="bgw1"><div class="hero-bg" id="heroBg"><img src="assets/bg-courtyard.webp" alt="" fetchpriority="high"></div></div>
+      <div class="bgw" id="bgw2"><div class="hero-bg"><img src="assets/bg-blue-rays.webp" alt=""></div></div>
+      <div class="hero-shade"></div>
+      <div class="dim" id="dim"></div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <div class="mantra-bg" id="mantraBg" aria-hidden="true"></div>
+      <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+
+      <h1 class="hero-title" id="heroTitle">PORTFOLIO</h1>
+
+      <div class="stage" id="stage">
+        <div class="layer l-back" data-depth="14">
+          <div class="glow" id="glow"></div>
+          <img class="wheel" id="wheel" src="assets/chakra-wheel.webp" alt="">
+          <img class="halo" id="halo" src="assets/mandala-ring.webp" alt="">
+        </div>
+        <div class="layer l-arms" data-depth="8">
+          <img class="arm arm-lu" src="assets/arm-e.webp" alt="">
+          <img class="arm arm-lm" src="assets/arm-c.webp" alt="">
+          <img class="arm arm-ru" src="assets/arm-f.webp" alt="">
+          <img class="arm arm-rm" src="assets/arm-b.webp" alt="">
+        </div>
+        <div class="layer l-saint" data-depth="3">
+          <img class="saint" id="saint" src="assets/saint.webp" alt="Sandstone sage seated in meditation with six arms" fetchpriority="high">
+        </div>
+        <div class="layer l-icons" data-depth="22">
+          <span class="icon i-figma" data-hover title="Figma"><img src="assets/icon-figma.webp" alt="Figma"></span>
+          <span class="icon i-miro" data-hover title="Miro"><img src="assets/icon-miro.webp" alt="Miro"></span>
+          <span class="icon i-chatgpt" data-hover title="ChatGPT"><img src="assets/icon-chatgpt.webp" alt="ChatGPT"></span>
+          <span class="icon i-maze" data-hover title="Maze"><img src="assets/icon-maze.webp" alt="Maze"></span>
+          <span class="icon i-framer" data-hover title="Framer"><img src="assets/icon-framer.webp" alt="Framer"></span>
+          <span class="icon i-relume" data-hover title="Relume"><img src="assets/icon-relume.webp" alt="Relume"></span>
+        </div>
+      </div>
+
+      <div class="hero-ui" id="heroUi">
+        <p class="hero-kicker" data-hero-fade>UI/UX &amp; Product Designer</p>
+        <div class="hero-bottom">
+          <p class="hero-name" data-hero-fade>Vikas Yadav &middot; Thane, Mumbai</p>
+          <a href="#about" class="scroll-cue" data-hero-fade data-hover><span>Scroll</span><i></i></a>
+        </div>
+      </div>
+
+      <!-- design mantra (Explore / Design / Iterate / Inspire) -->
+      <div class="mantra" id="mantra">
+        <svg class="mantra-deco" id="mantraDeco" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle class="curve" pathLength="1" cx="140" cy="170" r="34"/>
+          <path class="curve glow-line" pathLength="1" d="M1510-20C1480 90 1610 150 1550 270S1500 430 1570 540"/>
+          <path class="curve" pathLength="1" d="M1530-20C1520 100 1640 170 1580 300S1470 470 1610 620"/>
+          <path class="curve glow-line" pathLength="1" d="M-20 830C90 850 120 730 260 720"/>
+          <path class="curve" pathLength="1" d="M-20 870C130 880 170 760 300 735"/>
+        </svg>
+        <div class="mantra-sparks" id="mantraSparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mantra-inner">
+          <p class="mantra-eyebrow">My Design Mantra</p>
+          <h2 class="mantra-title" id="mantraTitle">Design Mantra.</h2>
+          <p class="mantra-sub">Design with purpose, create with passion.</p>
+          <ol class="mantra-cards">
+          <li class="mcard mcard-explore">
+            <div class="mcard-float">
+              <div class="mcard-tilt">
+                <svg class="mcard-icon" viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="1" cx="32" cy="32" r="26"/><path pathLength="1" d="M43 21 36 36 21 43 28 28Z"/><path pathLength="1" d="M28 28 36 36"/><path pathLength="1" d="M32 8v5M32 51v5M8 32h5M51 32h5"/></svg>
+                <div class="mcard-paper">
+                  <h3>Explore</h3>
+                  <ul><li>Discover Ideas</li><li>Understand Users</li><li>Find Opportunities</li><li>Think Beyond</li></ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="mcard mcard-design">
+            <div class="mcard-float">
+              <div class="mcard-tilt">
+                <svg class="mcard-icon" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 6 47 33 39 48H25L17 33Z"/><path pathLength="1" d="M32 8V30"/><circle pathLength="1" cx="32" cy="34" r="4"/><path pathLength="1" d="M23 48h18v9H23Z"/></svg>
+                <div class="mcard-paper">
+                  <h3>Design</h3>
+                  <ul><li>Craft Experiences</li><li>Keep it Simple</li><li>Focus on Details</li><li>Design for Impact</li></ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="mcard mcard-iterate">
+            <div class="mcard-float">
+              <div class="mcard-tilt">
+                <svg class="mcard-icon" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M12 30C14 19 22 12 32 12c8 0 15 4 18 11"/><path pathLength="1" d="M51 11v13H38"/><path pathLength="1" d="M52 34c-2 11-10 18-20 18-8 0-15-4-18-11"/><path pathLength="1" d="M13 53V40h13"/></svg>
+                <div class="mcard-paper">
+                  <h3>Iterate</h3>
+                  <ul><li>Test &amp; Improve</li><li>Learn Always</li><li>Optimize Flow</li><li>Make it Better</li></ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="mcard mcard-inspire">
+            <div class="mcard-float">
+              <div class="mcard-tilt">
+                <svg class="mcard-icon" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M26 14c2 13 5 16 18 18-13 2-16 5-18 18-2-13-5-16-18-18 13-2 16-5 18-18Z"/><path pathLength="1" d="M48 6c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Z"/><path pathLength="1" d="M48 42c.8 4 2 5.2 6 6-4 .8-5.2 2-6 6-.8-4-2-5.2-6-6 4-.8 5.2-2 6-6Z"/></svg>
+                <div class="mcard-paper">
+                  <h3>Inspire</h3>
+                  <ul><li>Create Emotion</li><li>Build Connections</li><li>Deliver Value</li><li>Leave a Mark</li></ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- about -->
+      <div class="about-panel" id="aboutPanel">
+        <div class="ap-copy">
+          <p class="eyebrow">About</p>
+          <h2 class="display about-title">Curious mind. Clear intent.</h2>
+          <p class="lead">I&rsquo;m Vikas Yadav, a UI/UX &amp; Product Designer based in Thane, Mumbai. I bring 4+ years of experience turning complex workflows into clear, usable websites, apps and dashboards.</p>
+          <span class="badge">HFI Certified Usability Architect</span>
+          <div class="ap-actions"><a href="about.html" class="btn btn-gold magnetic" data-hover>More about me</a> <a href="assets/resume.pdf" class="btn btn-ghost magnetic" data-hover target="_blank" rel="noopener">My Resume <i>&#8599;</i></a></div>
+        </div>
+        <figure class="portrait" id="portrait">
+          <img class="portrait-wheel" id="portraitWheel" src="assets/chakra-wheel.webp" alt="" aria-hidden="true">
+          <div class="portrait-frame">
+            <div class="ph-wrap">
+              
+              <img class="asset" src="assets/Profile%20pic.png" alt="Portrait of Vikas Yadav" width="586" height="737">
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 02 WORK: rotating gallery, one project per scroll step ============ -->
+    <section class="work-s" id="work">
+      <div class="ws-bg" aria-hidden="true"></div>
+      <div class="work-mark" id="workMark" aria-hidden="true">My work</div>
+
+      <div class="ring-wrap" id="ringWrap">
+        <div class="ring" id="ring">
+          <!-- EDIT: change href to each case study page, -->
+          <a href="reposystems.html" class="rcard" style="--i:0" data-hover aria-label="RepoSystems case study">
+            <div class="rc-media"><img class="top" src="assets/reposystems%20cover%20image.png" alt="RepoSystems website shown on a tablet, surrounded by branded merchandise" width="746" height="495"></div>
+          </a>
+          <a href="dispatch.html" class="rcard" style="--i:1" data-hover aria-label="RepoDispatch case study">
+            <div class="rc-media"><img class="fit" src="assets/Dispatch%20cover%20image.png" alt="RS Dispatch dashboard and driver app" width="750" height="308"></div>
+          </a>
+          <a href="creative.html" class="rcard" style="--i:2" data-hover aria-label="Creative design work">
+            <div class="rc-media"><img class="top" src="assets/impact-showcase.webp" alt="Website and roll-up banner designs" width="915" height="1719"></div>
+          </a>
+          <a href="webdesigns.html" class="rcard" style="--i:3" data-hover aria-label="Web designs">
+            <div class="rc-media"><img class="top" src="assets/creative/web.png" alt="Website designs on laptop, tablet and phone" width="750" height="421"></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="work-panel" id="workPanel">
+        <p class="eyebrow"><span id="wpNum">01</span> / 04 &middot; Selected work</p>
+        <div class="wp is-on">
+          <span class="tag">Web &middot; Platform &middot; 2023&ndash;2026</span>
+          <h3>Powerful. Protected. Flexible.</h3>
+          <p>A web platform where complex workflows become clear, usable screens. <!-- EDIT: your one-line summary --></p>
+          <a href="reposystems.html" class="btn btn-gold magnetic" data-hover>View case study <i>&#8599;</i></a>
+        </div>
+        <div class="wp">
+          <span class="tag">Dashboard &middot; Dispatch &middot; 2023&ndash;2026</span>
+          <h3>Smarter Dispatch, Faster Recoveries</h3>
+          <p>An operational dashboard and driver app working together, so teams can dispatch and recover vehicles faster.</p>
+          <a href="dispatch.html" class="btn btn-gold magnetic" data-hover>View case study <i>&#8599;</i></a>
+        </div>
+        <div class="wp">
+          <span class="tag">Creative design</span>
+          <h3>Designs That Make an Impact</h3>
+          <p>Website and roll-up banner designs built around one clear message.</p>
+          <a href="creative.html" class="btn btn-gold magnetic" data-hover>View project <i>&#8599;</i></a>
+        </div>
+        <div class="wp">
+          <span class="tag">Web design</span>
+          <h3>Websites I have designed</h3>
+          <p>A selection of websites, each with a short note on what it needed to do.</p>
+          <a href="webdesigns.html" class="btn btn-gold magnetic" data-hover>View websites <i>&#8599;</i></a>
+        </div>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- ============ 03 IMPACT + PRODUCTS ============ -->
+    <section class="impact-s" id="impact">
+      <img class="myth myth-l" src="assets/myth-trishula.webp" alt="" aria-hidden="true">
+      <img class="myth myth-r" src="assets/myth-mace.webp" alt="" aria-hidden="true">
+      <img class="archer" src="assets/archer.webp" alt="" aria-hidden="true">
+
+      <div class="imp-main" id="impMain">
+        <div class="section-head center" id="impHead">
+          <h2 class="display">My Impact in Numbers</h2>
+          <img class="divider" src="assets/lotus-divider.webp" alt="" aria-hidden="true">
+        </div>
+        <div class="stats">
+          <div class="stat s-years"><span class="stat-num"><b data-count="4">4</b></span><div><h3>Years of Experience</h3><p>Designing websites, applications and dashboards for complex business workflows.</p></div></div>
+          <div class="stat s-web"><span class="stat-num stat-text">Web + Mobile</span><div><h3>Connected Experiences</h3><p>Bringing together operational dashboards and driver applications.</p></div></div>
+          <div class="stat stat-photo s-photo"><img src="assets/temple-tile.webp" alt="A stone temple on a hill at dusk" width="716" height="335"></div>
+          <div class="stat stat-gold s-cta"><h3 class="stat-big">Got something to build?</h3><p>If you have a messy workflow or a product that is hard to use, send it over.</p><a href="contact.html" class="btn btn-dark magnetic" data-hover>Contact Me <i>&#8599;</i></a></div>
+          <div class="stat s-focus"><span class="stat-num"><b data-count="3">3</b></span><div><h3>Core Focus Areas</h3><p>Websites, apps and dashboards, designed around what people are trying to get done.</p></div></div>
+          <div class="stat s-e2e"><span class="stat-num stat-text">End-to-End</span><div><h3>Product Design</h3><p>From requirements and user flows to polished interfaces and development support.</p></div></div>
+        </div>
+      </div>
+
+      <div class="prod" id="prod">
+        <img class="myth myth-garuda" src="assets/myth-garuda.webp" alt="" aria-hidden="true">
+        <img class="myth myth-conch" src="assets/myth-conch.webp" alt="" aria-hidden="true">
+        <div class="products-num"><b data-count="7">7</b><span>+</span></div>
+        <div class="prod-copy">
+          <h2 class="display">Products &amp; Platforms</h2>
+          <!-- EDIT: describe your range in your own words -->
+          <p class="lead">Design experiences across booking, finance and vehicle recovery, from first sketch to polished, developer-ready screens.</p>
+          <div class="chips"><span class="chip">Building &amp; Finance</span><span class="chip">Vehicle Recovery</span></div>
+        </div>
+        <div class="logo-tile"><img src="assets/orbit.gif" alt="RS logo opening into an orbit of product and platform logos" width="720" height="720" loading="lazy"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tfoot">
+    <img class="tfoot-bg" src="assets/bg-courtyard.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="tfoot-lotus" src="assets/lotus-divider.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="tfoot-inner">
+      <h2 class="tfoot-title">Let&rsquo;s work together.</h2>
+      <p class="tfoot-sub">Currently open to new roles and projects.</p>
+      <a href="contact.html" class="tfoot-btn" data-hover>Get in touch <i aria-hidden="true">&rarr;</i></a>
+      <!-- EDIT: your real profile links -->
+      <ul class="tfoot-social">
+        <li><a href="https://www.behance.net/vikasyadav84" aria-label="Behance" target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6.2c2.4 0 3.9 1.2 3.9 3.2 0 1.4-.7 2.4-1.9 2.9 1.6.4 2.5 1.7 2.5 3.4 0 2.4-1.8 3.9-4.5 3.9H2V5Zm3 2.5v2.7h2.7c1 0 1.6-.5 1.6-1.4s-.6-1.3-1.6-1.3H5Zm0 5v3.4h3c1.100 0 1.800-.6 1.8-1.700s-.7-1.700-1.800-1.700H5ZM14.800 6h5.400v1.700h-5.400V6Zm2.800 3c3 0 4.700 2.200 4.500 5.4h-6.4c.1 1.4.9 2.2 2.1 2.2.9 0 1.5-.4 1.8-1.1h2.3c-.5 1.9-2.100 3-4.200 3-2.700 0-4.500-1.900-4.500-4.7S15 9 17.600 9Zm-1.900 3.800h3.800c-.1-1.200-.8-1.900-1.9-1.900s-1.800.7-1.9 1.900Z"/></svg></a></li>
+        <li><a href="mailto:vickeyyadav7575@gmail.com" aria-label="Email" data-hover><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></a></li>
+      </ul>
+      <p class="tfoot-copy"><span>&copy; 2026 Vikas Yadav.</span> <span>Designed and built by Vikas.</span></p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/loader-blob.js"></script>
+  <script src="js/story.js"></script>
+</body>
+</html>

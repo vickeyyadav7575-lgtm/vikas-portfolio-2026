@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoSystems Case Study | Vikas Yadav</title>
+  <meta name="description" content="UX case study: redesigning recovery workflows for RepoSystems, helping teams understand, decide and act.">
+  <meta name="theme-color" content="#050a14">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/YatraOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/case.css">
+</head>
+<body class="case">
+  <a class="cs-skip" href="#overview">Skip to case study</a>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav scrolled">
+    <a href="index.html" class="nav-logo" aria-label="Vikas Yadav, home">VY<span>.</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#impact">Impact</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="index.html#work" class="btn btn-ghost btn-sm">&larr; All work</a>
+  </header>
+
+  <div class="cs-layout">
+    <nav class="cs-toc" id="toc" aria-label="Case study sections">
+      <ol id="tocList">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#product">The Product</a></li>
+        <li><a href="#challenge">The Challenge</a></li>
+        <li><a href="#role">My Role</a></li>
+        <li><a href="#research">Research &amp; Discovery</a></li>
+        <li><a href="#process">Design Process</a></li>
+        <li><a href="#features">Key Features</a></li>
+        <li><a href="#designs">Final Designs</a></li>
+        <li><a href="#outcome">Outcome &amp; Learnings</a></li>
+        <li class="cs-marker" aria-hidden="true"></li>
+      </ol>
+    </nav>
+
+    <main class="cs-main">
+
+      <!-- 01 OVERVIEW -->
+      <section class="cs-section cs-hero" id="overview">
+        <img class="cs-mandala" src="assets/mandala-ring.webp" alt="" aria-hidden="true">
+        <p class="cs-kicker enter"><span>01</span>UX case study &middot; RepoSystems</p>
+        <h1 class="enter">Redesigning recovery workflows</h1>
+        <p class="cs-intro enter">Helping teams understand, decide and act. RepoSystems connects lenders, recovery vendors and operational teams across accounts, assignments, documents and field activity.</p>
+        <dl class="cs-meta enter">
+          <div><dt>Role</dt><dd>Product Designer</dd></div>
+          <div><dt>Platform</dt><dd>Web application</dd></div>
+          <div><dt>Scope</dt><dd>UX, UI &amp; implementation</dd></div>
+        </dl>
+        <!-- Hero visual: replace the src below with your own product screens at any time -->
+        <figure class="cs-cover enter" id="cover">
+          <img src="assets/reposystems%20cover%20image.png" alt="RepoSystems website shown on a tablet, surrounded by branded merchandise">
+        </figure>
+        <ol class="cs-phases reveal" aria-label="Project phases"><li>Discover</li><li>Define</li><li>Design</li><li>Deliver</li></ol>
+      </section>
+
+      <!-- 02 PRODUCT -->
+      <section class="cs-section" id="product">
+        <header class="cs-head reveal"><p class="cs-kicker"><span>02</span>The Product</p><h2>One platform for recovery work</h2><p class="cs-lead">RepoSystems is a web application for the vehicle repossession and recovery industry. It connects lenders, recovery vendors and operational teams.</p></header>
+        <ul class="cs-chips reveal"><li>Accounts</li><li>Assignments</li><li>Documents</li><li>Field activity</li></ul>
+        <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:1440/1160">
+                <span class="slot-note"><b>Platform overview screen</b><small>assets/reposystems/product-overview.png &middot; 1440&times;1160</small></span>
+                <img src="assets/reposystems/product-overview.png" alt="Platform overview screen" loading="lazy">
+              </div>
+            </div>
+            
+          </figure>
+      </section>
+
+      <!-- 03 CHALLENGE -->
+      <section class="cs-section" id="challenge">
+        <header class="cs-head reveal"><p class="cs-kicker"><span>03</span>The Challenge</p><h2>A powerful platform had accumulated complexity</h2></header>
+        <div class="cs-grid cs-grid-3">
+          <article class="cs-card reveal"><span class="cs-num">I</span><h3>Platform clarity</h3><p>Make important information and the next action easier to identify.</p></article>
+          <article class="cs-card reveal"><span class="cs-num">II</span><h3>LPR context</h3><p>Connect vehicle sightings with account information and recovery context.</p></article>
+          <article class="cs-card reveal"><span class="cs-num">III</span><h3>Vendor selection</h3><p>Help people identify a suitable vendor for the situation.</p></article>
+        </div>
+        <p class="cs-lead reveal">The three opportunities shared one need: relevant information at the point where users must act.</p>
+        <blockquote class="cs-quote reveal">How might we help recovery teams understand information, assess options and take the next action?</blockquote>
+      </section>
+
+      <!-- 04 ROLE -->
+      <section class="cs-section" id="role">
+        <header class="cs-head reveal"><p class="cs-kicker"><span>04</span>My Role</p><h2>Product Designer across UX, UI and implementation</h2></header>
+        <ul class="cs-roles">
+          <li class="reveal"><h3>Requirements and use cases</h3><p>Clarifying roles, tasks and dependencies.</p></li>
+          <li class="reveal"><h3>Workflow review</h3><p>Reviewing current work, handoffs and decisions.</p></li>
+          <li class="reveal"><h3>Hierarchy and navigation</h3><p>Highlighting task-relevant information and grouping related features and actions.</p></li>
+          <li class="reveal"><h3>Interface consistency</h3><p>Reusing recurring interface patterns.</p></li>
+          <li class="reveal"><h3>Concept exploration</h3><p>Proposing LPR context and vendor-comparison workflows.</p></li>
+          <li class="reveal"><h3>Delivery</h3><p>Development collaboration, handoff, design QA and UAT.</p></li>
+        </ul>
+      </section>
+
+      <!-- 05 RESEARCH -->
+      <section class="cs-section" id="research">
+        <header class="cs-head reveal"><p class="cs-kicker"><span>05</span>Research &amp; Discovery</p><h2>Understanding how the work happened</h2></header>
+        <div class="cs-grid cs-grid-2">
+          <article class="cs-card reveal"><h3>Requirements &amp; use cases</h3><p>Clarifying roles, tasks and dependencies.</p></article>
+          <article class="cs-card reveal"><h3>Workflow review</h3><p>Reviewing current work, handoffs and decisions.</p></article>
+        </div>
+        <h3 class="cs-sub reveal">Questions guiding the design</h3>
+        <div class="cs-grid cs-grid-3">
+          <article class="cs-card reveal"><h3>What matters for this task?</h3></article>
+          <article class="cs-card reveal"><h3>What context supports the decision?</h3></article>
+          <article class="cs-card reveal"><h3>What should happen next?</h3></article>
+        </div>
+        <div class="cs-grid cs-grid-2">
+          <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>Workflow review or user flows</b><small>assets/reposystems/research-flows.png &middot; 1600&times;1000</small></span>
+                <img src="assets/reposystems/research-flows.png" alt="Workflow review or user flows" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Illustrative: redrawn for this case study.</figcaption>
+          </figure>
+          <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>Reference study: documented examples and observations</b><small>assets/reposystems/research-reference.png &middot; 1600&times;1000</small></span>
+                <img src="assets/reposystems/research-reference.png" alt="Reference study: documented examples and observations" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Reference study</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 06 PROCESS -->
+      <section class="cs-section" id="process">
+        <header class="cs-head reveal"><p class="cs-kicker"><span>06</span>Design Process</p><h2>From structure to interface</h2></header>
+        <ol class="cs-timeline">
+          <li><div class="cs-step reveal"><h3>Early wireframes</h3></div>
+            <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>Wireframes</b><small>assets/reposystems/wireframes.png &middot; 1600&times;1000</small></span>
+                <img src="assets/reposystems/wireframes.png" alt="Wireframes" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Illustrative: redrawn for this case study.</figcaption>
+          </figure></li>
+          <li><div class="cs-step reveal"><h3>User flows</h3></div>
+            <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>User flows</b><small>assets/reposystems/user-flows.png &middot; 1600&times;1000</small></span>
+                <img src="assets/reposystems/user-flows.png" alt="User flows" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Illustrative: redrawn for this case study.</figcaption>
+          </figure></li>
+          <li><div class="cs-step reveal"><h3>Design explorations</h3></div>
+            <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>Sketches and concept explorations</b><small>assets/reposystems/explorations.png &middot; 1600&times;1000</small></span>
+                <img src="assets/reposystems/explorations.png" alt="Sketches and concept explorations" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Illustrative: redrawn for this case study.</figcaption>
+          </figure></li>
+          <li><div class="cs-step reveal"><h3>High-fidelity screens</h3></div>
+            <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>Final UI screens</b><small>assets/reposystems/hifi.png &middot; 1440&times;900</small></span>
+                <img src="assets/reposystems/hifi.png" alt="Final UI screens" loading="lazy">
+              </div>
+            </div>
+            
+          </figure></li>
+          <li><div class="cs-step reveal"><h3>Prototypes</h3></div>
+            <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>Prototype walkthrough</b><small>assets/reposystems/prototype.png &middot; 1440&times;900</small></span>
+                <img src="assets/reposystems/prototype.png" alt="Prototype walkthrough" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Illustrative: redrawn for this case study.</figcaption>
+          </figure></li>
+        </ol>
+        <h3 class="cs-sub reveal">The thinking behind the design</h3>
+        <div class="cs-grid cs-grid-3">
+          <article class="cs-card reveal"><h3>Why hierarchy first?</h3><p>Users need to recognise relevant information before acting.</p></article>
+          <article class="cs-card reveal"><h3>Why connect context?</h3><p>Related information helps users assess the next step.</p></article>
+          <article class="cs-card reveal"><h3>Why consistent patterns?</h3><p>Predictable interactions support movement across modules.</p></article>
+        </div>
+        <ol class="cs-phases reveal" aria-label="Delivery"><li>Development collaboration</li><li>Handoff</li><li>Design QA</li><li>UAT</li></ol>
+      </section>
+
+      <!-- 07 FEATURES -->
+      <section class="cs-section" id="features">
+        <header class="cs-head reveal"><p class="cs-kicker"><span>07</span>Key Features</p><h2>Make the next decision clear</h2></header>
+
+        <article class="cs-feature">
+          <div class="cs-feature-copy reveal"><p class="cs-tag">Platform improvement</p><h3>Turn complexity into clarity</h3>
+            <p>Organise information and interactions around what users need to understand and do.</p></div>
+          <div class="cs-grid cs-grid-3">
+            <article class="cs-card reveal"><h3>Hierarchy</h3><p>Highlight task-relevant information.</p></article>
+            <article class="cs-card reveal"><h3>Navigation</h3><p>Group related features and actions.</p></article>
+            <article class="cs-card reveal"><h3>Consistency</h3><p>Reuse recurring interface patterns.</p></article>
+          </div>
+          <div class="cs-grid cs-grid-2">
+            <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>Before: existing screen</b><small>assets/reposystems/feature-before.png &middot; 1440&times;900</small></span>
+                <img src="assets/reposystems/feature-before.png" alt="Before: existing screen" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Before</figcaption>
+          </figure>
+            <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>After: redesigned screen</b><small>assets/reposystems/feature-after.png &middot; 1440&times;900</small></span>
+                <img src="assets/reposystems/feature-after.png" alt="After: redesigned screen" loading="lazy">
+              </div>
+            </div>
+            <figcaption>After</figcaption>
+          </figure>
+          </div>
+        </article>
+
+        <article class="cs-feature">
+          <div class="cs-feature-copy reveal"><p class="cs-tag cs-tag-concept">Concept exploration</p><h3>A sighting is a starting point</h3>
+            <p>Explore how vehicle sightings can connect with account information and recovery context.</p>
+            <ul class="cs-chips"><li>Latest sighting</li><li>Location history</li><li>Vehicle details</li><li>Account status</li></ul></div>
+          <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:1440/1200">
+                <span class="slot-note"><b>LPR map with vehicle and account panel</b><small>assets/reposystems/lpr-concept.png &middot; 1440&times;1200</small></span>
+                <img src="assets/reposystems/lpr-concept.png" alt="LPR map with vehicle and account panel" loading="lazy">
+              </div>
+            </div>
+            
+          </figure>
+          <div class="cs-grid cs-grid-2">
+            <article class="cs-card reveal"><h3>Design intent</h3><p>Bring relevant context together before users act.</p></article>
+            <article class="cs-card reveal"><h3>To validate</h3><p>Can users understand the sighting and identify the next step?</p></article>
+          </div>
+        </article>
+
+        <article class="cs-feature">
+          <div class="cs-feature-copy reveal"><p class="cs-tag cs-tag-concept">Concept exploration</p><h3>Nearby doesn&rsquo;t always mean appropriate</h3>
+            <p>Bring relevant vendor information together before an assignment is made.</p>
+            <ul class="cs-chips"><li>Distance</li><li>Service coverage</li><li>Capabilities</li><li>Availability, when reliable</li></ul></div>
+          <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:1440/1370">
+                <span class="slot-note"><b>Vendor map with comparison cards</b><small>assets/reposystems/vendor-concept.png &middot; 1440&times;1370</small></span>
+                <img src="assets/reposystems/vendor-concept.png" alt="Vendor map with comparison cards" loading="lazy">
+              </div>
+            </div>
+            
+          </figure>
+          <div class="cs-grid cs-grid-2">
+            <article class="cs-card reveal"><h3>Design intent</h3><p>Make meaningful differences visible while keeping users in control.</p></article>
+            <article class="cs-card reveal"><h3>To validate</h3><p>Does the comparison support an informed selection?</p></article>
+          </div>
+        </article>
+      </section>
+
+      <!-- 08 FINAL DESIGNS -->
+      <section class="cs-section" id="designs">
+        <header class="cs-head reveal"><p class="cs-kicker"><span>08</span>Final Designs</p><h2>Platform experience</h2></header>
+        <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/9">
+                <span class="slot-note"><b>Platform experience, full width</b><small>assets/reposystems/final-hero.png &middot; 1920&times;1080</small></span>
+                <img src="assets/reposystems/final-hero.png" alt="Platform experience, full width" loading="lazy">
+              </div>
+            </div>
+            
+          </figure>
+        <div class="cs-grid cs-grid-2">
+          <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/10">
+                <span class="slot-note"><b>Accounts screen</b><small>assets/reposystems/final-accounts.png &middot; 1440&times;900</small></span>
+                <img src="assets/reposystems/final-accounts.png" alt="Accounts screen" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Concept screen with sample data.</figcaption>
+          </figure>
+          <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:1440/800">
+                <span class="slot-note"><b>Assignments screen</b><small>assets/reposystems/final-assignments.png &middot; 1440&times;800</small></span>
+                <img src="assets/reposystems/final-assignments.png" alt="Assignments screen" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Concept screen with sample data.</figcaption>
+          </figure>
+          <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:1440/800">
+                <span class="slot-note"><b>Documents screen</b><small>assets/reposystems/final-documents.png &middot; 1440&times;800</small></span>
+                <img src="assets/reposystems/final-documents.png" alt="Documents screen" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Concept screen with sample data.</figcaption>
+          </figure>
+          <figure class="shot shot-browser reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:1440/800">
+                <span class="slot-note"><b>Field activity screen</b><small>assets/reposystems/final-activity.png &middot; 1440&times;800</small></span>
+                <img src="assets/reposystems/final-activity.png" alt="Field activity screen" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Concept screen with sample data.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot shot-plain reveal">
+            <div class="frame">
+              <div class="slot" style="--ar:16/9">
+                <span class="slot-note"><b>Workflow or companion view</b><small>assets/reposystems/final-workflow.png &middot; 1920&times;1080</small></span>
+                <img src="assets/reposystems/final-workflow.png" alt="Workflow or companion view" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Illustrative: redrawn for this case study.</figcaption>
+          </figure>
+      </section>
+
+      <!-- 09 OUTCOME -->
+      <section class="cs-section" id="outcome">
+        <header class="cs-head reveal"><p class="cs-kicker"><span>09</span>Outcome &amp; Learnings</p><h2>Clearer information. More informed decisions.</h2></header>
+        <div class="cs-grid cs-grid-3">
+          <article class="cs-card reveal"><h3>Platform contribution</h3><p>Clearer hierarchy, structured navigation and reusable patterns.</p></article>
+          <article class="cs-card reveal"><h3>Exploration contribution</h3><p>Proposed LPR context and vendor-comparison workflows.</p></article>
+          <article class="cs-card reveal"><h3>Further validation</h3><p>Evaluate task completion, navigation and decision support.</p></article>
+        </div>
+        <p class="cs-note reveal">Quantitative results have not been provided.</p>
+        <div class="cs-learning reveal">
+          <img src="assets/lotus-divider.webp" alt="" aria-hidden="true">
+          <h3>Enterprise UX starts with understanding the operation.</h3>
+          <p>RepoSystems strengthened how I approach complex requirements, connected workflows and implementation constraints.</p>
+        </div>
+        <a class="cs-next reveal" href="dispatch.html">
+          <span>Next project</span><b>Work 02</b><small>Open the next case study &rarr;</small>
+        </a>
+        <div class="cs-actions reveal">
+          <a href="index.html#work" class="btn btn-ghost">&larr; All projects</a>
+          <a href="contact.html" class="btn btn-gold">Let&rsquo;s talk <i>&#8599;</i></a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="cs-foot">Vikas Yadav &middot; UI/UX &amp; Product Designer &middot; Thane, Mumbai</footer>
+  <script src="js/cursor.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# tools and editor files
+.claude/
+.vscode/
+Thumbs.db
+desktop.ini
+*.log

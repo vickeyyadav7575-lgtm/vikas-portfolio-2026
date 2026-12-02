@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vikas Yadav | UI/UX &amp; Product Designer</title>
+  <meta name="description" content="Vikas Yadav is a UI/UX and Product Designer based in Thane, Mumbai, turning complex workflows into clear, usable websites, apps and dashboards.">
+  <meta name="theme-color" content="#050a14">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/YatraOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/saint.webp" as="image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img class="loader-ring" src="assets/mandala-ring.webp" alt="">
+      <span class="loader-count" id="loaderCount">0</span>
+      <span class="loader-line"><i id="loaderBar"></i></span>
+    </div>
+  </div>
+
+  <!-- Custom cursor (mouse devices only) -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav-logo magnetic" data-hover aria-label="Vikas Yadav, home">VY<span>.</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about" data-hover>About</a>
+      <a href="#work" data-hover>Work</a>
+      <a href="#impact" data-hover>Impact</a>
+      <a href="#contact" data-hover>Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-gold btn-sm magnetic" data-hover>Hire me</a>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"><img src="assets/bg-courtyard.webp" alt="" fetchpriority="high"></div>
+      <div class="hero-shade"></div>
+      <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+
+      <p class="hero-kicker" data-hero-fade>UI/UX &amp; Product Designer</p>
+      <h1 class="hero-title" id="heroTitle">PORTFOLIO</h1>
+
+      <div class="stage" id="stage">
+        <div class="layer l-back" data-depth="14">
+          <div class="glow" id="glow"></div>
+          <img class="wheel" id="wheel" src="assets/chakra-wheel.webp" alt="">
+          <img class="halo" id="halo" src="assets/mandala-ring.webp" alt="">
+        </div>
+
+        <!-- four extra arms (behind the sage) -->
+        <div class="layer l-arms" data-depth="8">
+          <img class="arm arm-lu" src="assets/arm-e.webp" alt="">
+          <img class="arm arm-lm" src="assets/arm-c.webp" alt="">
+          <img class="arm arm-ru" src="assets/arm-f.webp" alt="">
+          <img class="arm arm-rm" src="assets/arm-b.webp" alt="">
+        </div>
+
+        <div class="layer l-saint" data-depth="3">
+          <img class="saint" id="saint" src="assets/saint.webp" alt="Sandstone sage seated in meditation with six arms" fetchpriority="high">
+        </div>
+
+        <!-- tool icons -->
+        <div class="layer l-icons" data-depth="22">
+          <span class="icon i-figma" data-hover title="Figma"><img src="assets/icon-figma.webp" alt="Figma"></span>
+          <span class="icon i-miro" data-hover title="Miro"><img src="assets/icon-miro.webp" alt="Miro"></span>
+          <span class="icon i-chatgpt" data-hover title="ChatGPT"><img src="assets/icon-chatgpt.webp" alt="ChatGPT"></span>
+          <span class="icon i-maze" data-hover title="Maze"><img src="assets/icon-maze.webp" alt="Maze"></span>
+          <span class="icon i-framer" data-hover title="Framer"><img src="assets/icon-framer.webp" alt="Framer"></span>
+          <span class="icon i-relume" data-hover title="Relume"><img src="assets/icon-relume.webp" alt="Relume"></span>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-name" data-hero-fade>Vikas Yadav &middot; Thane, Mumbai</p>
+        <a href="#about" class="scroll-cue" data-hero-fade data-hover><span>Scroll</span><i></i></a>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about section" id="about">
+      <img class="branch" src="assets/branch.webp" alt="" aria-hidden="true" loading="lazy">
+
+      <div class="about-copy">
+        <h2 class="display about-title split-words">Curious mind. Clear intent.</h2>
+        <p class="lead" data-reveal>
+          I&rsquo;m Vikas Yadav, a UI/UX &amp; Product Designer based in Thane, Mumbai. I bring 4+ years of experience turning complex workflows into clear, usable websites, apps and dashboards.
+        </p>
+      </div>
+
+      <figure class="portrait" data-reveal>
+        <img class="portrait-wheel" id="portraitWheel" src="assets/chakra-wheel.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="portrait-frame tilt">
+          <div class="ph-wrap">
+            <div class="ph ph-photo"><span>Add assets/photo.jpg</span></div>
+            <img class="asset" src="assets/photo.jpg" alt="Portrait of Vikas Yadav" width="600" height="760" loading="lazy">
+          </div>
+        </div>
+      </figure>
+
+      <div class="about-side">
+        <span class="badge" data-reveal>HFI Certified Usability Analyst</span>
+        <p class="manifesto" id="manifesto"><span>Observe.</span> <span>Understand.</span> <span>Create.</span></p>
+        <a href="assets/resume.pdf" class="btn btn-ghost magnetic" data-hover target="_blank" rel="noopener">My Resume <i>&#8599;</i></a>
+      </div>
+    </section>
+
+    <!-- ================= SELECTED WORK ================= -->
+    <section class="work section" id="work">
+      <div class="work-bg" aria-hidden="true"><img src="assets/bg-blue-rays.webp" alt="" loading="lazy"></div>
+      <img class="pillar pillar-l" src="assets/pillar-left.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="pillar pillar-r" src="assets/pillar-right.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="work-mark" id="workMark" aria-hidden="true">My work</div>
+
+      <div class="section-head center">
+        <p class="eyebrow" data-reveal>Selected work</p>
+      </div>
+
+      <div class="work-grid">
+        <!-- EDIT: replace titles/tags, add images to assets/, and link each card to its case study page -->
+        <a href="#" class="card tilt card-1" data-hover data-reveal>
+          <span class="year">2023&ndash;2026</span>
+          <div class="card-media">
+            <div class="ph-wrap">
+              <div class="ph ph-card"><span>Add assets/project-1.jpg</span></div>
+              <img class="asset" src="assets/project-1.jpg" alt="Project preview" width="1400" height="800" loading="lazy">
+            </div>
+          </div>
+          <div class="card-meta">
+            <div><span class="tag">Web &middot; Platform</span><h3>Powerful. Protected. Flexible.</h3></div>
+            <span class="arrow">&#8599;</span>
+          </div>
+        </a>
+
+        <a href="#" class="card tilt card-2" data-hover data-reveal>
+          <span class="year">2023&ndash;2026</span>
+          <div class="card-media">
+            <div class="ph-wrap">
+              <div class="ph ph-card"><span>Add assets/project-2.jpg</span></div>
+              <img class="asset" src="assets/project-2.jpg" alt="Project preview" width="1400" height="800" loading="lazy">
+            </div>
+          </div>
+          <div class="card-meta">
+            <div><span class="tag">Dashboard &middot; Dispatch</span><h3>Smarter Dispatch, Faster Recoveries</h3></div>
+            <span class="arrow">&#8599;</span>
+          </div>
+        </a>
+
+        <a href="#" class="card tilt card-3" data-hover data-reveal>
+          <div class="card-media">
+            <img src="assets/impact-showcase.webp" alt="Designs that make an impact: website and roll-up banner designs" width="915" height="1719" loading="lazy">
+          </div>
+          <div class="card-meta">
+            <div><span class="tag">Creative design</span><h3>Designs That Make an Impact</h3></div>
+            <span class="arrow">&#8599;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= IMPACT ================= -->
+    <section class="impact section" id="impact">
+      <img class="myth myth-l" src="assets/myth-trishula.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="myth myth-r" src="assets/myth-mace.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="archer" src="assets/archer.webp" alt="" aria-hidden="true" loading="lazy">
+
+      <div class="section-head center">
+        <h2 class="display split-words">My Impact in Numbers</h2>
+        <img class="divider" src="assets/lotus-divider.webp" alt="" aria-hidden="true" loading="lazy" data-reveal>
+      </div>
+
+      <div class="stats">
+        <div class="stat tilt s-years" data-reveal>
+          <span class="stat-num"><b data-count="4">0</b></span>
+          <div><h3>Years of Experience</h3><p>Designing websites, applications and dashboards for complex business workflows.</p></div>
+        </div>
+        <div class="stat tilt s-web" data-reveal>
+          <span class="stat-num stat-text">Web + Mobile</span>
+          <div><h3>Connected Experiences</h3><p>Bringing together operational dashboards and driver applications.</p></div>
+        </div>
+        <div class="stat stat-photo tilt s-photo" data-reveal>
+          <img src="assets/temple-tile.webp" alt="A stone temple on a hill at dusk" width="716" height="335" loading="lazy">
+        </div>
+        <div class="stat stat-gold tilt s-cta" data-reveal>
+          <h3 class="stat-big">Let&rsquo;s Build Meaningful Experiences.</h3>
+          <p>Have a product challenge? Let&rsquo;s create something clear, useful and thoughtful.</p>
+          <a href="#contact" class="btn btn-dark magnetic" data-hover>Contact Me <i>&#8599;</i></a>
+        </div>
+        <div class="stat tilt s-focus" data-reveal>
+          <span class="stat-num"><b data-count="3">0</b></span>
+          <div><h3>Core Focus Areas</h3><p>Websites, applications and dashboards&mdash;designed around people and their tasks.</p></div>
+        </div>
+        <div class="stat tilt s-e2e" data-reveal>
+          <span class="stat-num stat-text">End-to-End</span>
+          <div><h3>Product Design</h3><p>From requirements and user flows to polished interfaces and development support.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section class="products section" id="products">
+      <div class="parchment" aria-hidden="true"></div>
+      <img class="myth myth-garuda" src="assets/myth-garuda.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="myth myth-conch" src="assets/myth-conch.webp" alt="" aria-hidden="true" loading="lazy">
+
+      <div class="products-num" data-reveal><b data-count="7">0</b><span>+</span></div>
+      <div class="products-copy">
+        <h2 class="display split-words">Products &amp; Platforms</h2>
+        <!-- EDIT: describe your range in your own words -->
+        <p class="lead" data-reveal>Design experiences across booking, finance and vehicle recovery, from first sketch to polished, developer-ready screens.</p>
+        <div class="chips" data-reveal>
+          <span class="chip">Building &amp; Finance</span>
+          <span class="chip">Vehicle Recovery</span>
+        </div>
+      </div>
+      <!-- EDIT: swap this tile for your logo, e.g. <img src="assets/logo-rs.png"> -->
+      <div class="logo-tile tilt" data-reveal><span>RS</span></div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta section" id="contact">
+      <div class="cta-bg" aria-hidden="true"><img src="assets/bg-lotus-arch.webp" alt="" loading="lazy"></div>
+      <div class="cta-skyline" aria-hidden="true"></div>
+
+      <div class="cta-copy">
+        <p class="eyebrow" data-reveal>Contact</p>
+        <h2 class="display cta-title split-words">Have an idea worth building?</h2>
+        <p class="lead" data-reveal>Let&rsquo;s talk about your product, your users and what comes next.</p>
+        <div class="cta-actions" data-reveal>
+          <!-- EDIT: your real email and resume file -->
+          <a href="mailto:hello@yourmail.com" class="btn btn-gold magnetic" data-hover>Get in touch</a>
+          <a href="assets/resume.pdf" class="btn btn-ghost magnetic" data-hover target="_blank" rel="noopener">Read resume</a>
+        </div>
+      </div>
+
+      <div class="desk" id="desk" aria-hidden="true">
+        <img class="desk-arm desk-pen" id="armPen" src="assets/desk-arm-pen.webp" alt="" loading="lazy">
+        <img class="desk-arm desk-hand" id="armHand" src="assets/desk-arm-hand.webp" alt="" loading="lazy">
+        <img class="desk-saint" src="assets/desk-saint.webp" alt="" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-name">Vikas Yadav<span>UI/UX &amp; Product Designer &middot; Thane, Mumbai</span></div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#about" data-hover>About</a>
+      <a href="#work" data-hover>Work</a>
+      <a href="#contact" data-hover>Contact</a>
+    </nav>
+    <div class="footer-social">
+      <!-- EDIT: add your real profile links -->
+      <a href="#" data-hover>LinkedIn &#8599;</a>
+      <a href="#" data-hover>Behance &#8599;</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Vikas Yadav. All rights reserved.</p>
+  </footer>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
