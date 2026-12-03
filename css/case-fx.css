@@ -1,0 +1,54 @@
+/* Extra colour and motion for the RepoSystems and Dispatch case studies (loaded after case.css).
+   Everything stays visible by default; animations only play on top. */
+body.fx { --c1: #35c8ff; --c2: #7c6bff; --c3: #f0cf8a; --c4: #ff8a5c; overflow-x: hidden; }
+body.fx-dispatch { --c1: #2f9bff; --c2: #ff8a2a; --c3: #35e0c8; --c4: #f0cf8a; }
+
+.fx .progress { background: linear-gradient(90deg, var(--c1), var(--c2), var(--c4)); }
+.fx-spot { position: fixed; z-index: 0; width: 520px; height: 520px; left: -260px; top: -260px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c1) 18%, transparent), transparent 65%); }
+
+.fx .cs-main { overflow-x: clip; }
+.fx .cs-section { position: relative; isolation: isolate; --c: var(--c1); }
+.fx .cs-section:nth-of-type(4n+2) { --c: var(--c2); }
+.fx .cs-section:nth-of-type(4n+3) { --c: var(--c3); }
+.fx .cs-section:nth-of-type(4n) { --c: var(--c4); }
+.fx .cs-section::before { content: ""; position: absolute; z-index: -2; left: 8%; right: 8%; top: 18%; height: min(420px, 50%); border-radius: 50%; background: var(--c); opacity: .11; filter: blur(110px); pointer-events: none; }
+.fx .cs-kicker, .fx .cs-kicker span { color: var(--c); }
+
+/* hero: turning light ring and a slowly shifting headline */
+.fx-orb { position: absolute; z-index: -1; right: 0; top: 0; width: min(44vw, 520px); aspect-ratio: 1; pointer-events: none; }
+.fx-orb i { position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(transparent 0 18%, var(--c1) 32%, var(--c2) 50%, transparent 70%, var(--c3) 86%, transparent);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 6px)); mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 6px));
+  animation: fx-spin 16s linear infinite; }
+.fx-orb i + i { filter: blur(26px); opacity: .8; animation-duration: 24s; animation-direction: reverse; }
+@keyframes fx-spin { to { rotate: 360deg; } }
+.fx .cs-hero h1 { background: linear-gradient(100deg, #fff6dc, var(--c3), var(--c1), var(--c2), #fff6dc); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
+.fx .cs-hero h1.enter { animation: cs-enter 1s var(--ease) .08s both, fx-shift 10s linear infinite; }
+@keyframes fx-shift { from { background-position: 0 0; } to { background-position: -300% 0; } }
+
+/* screens: unfold on arrival, grow toward the middle of the screen, tilt to the pointer */
+.fx .shot { perspective: 1400px; }
+.fx .shot .frame { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)); transition: transform .35s ease-out, border-color .35s, box-shadow .35s; }
+.fx .shot .frame.fx-play { animation: fx-unfold 1.2s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes fx-unfold { from { opacity: 0; transform: perspective(1400px) rotateX(13deg) translateY(60px) scale(.93); } }
+@media (hover: hover) {
+  .fx .shot:hover .frame { border-color: var(--c, var(--c1)); box-shadow: 0 34px 80px rgba(0,0,0,.55), 0 0 60px -10px var(--c, var(--c1)); }
+  .fx .cs-card:hover, .fx .cs-roles li:hover { border-color: var(--c, var(--c1)); translate: 0 -5px; box-shadow: 0 18px 40px -14px var(--c, var(--c1)); }
+  .fx .cs-chips li:hover { border-color: var(--c, var(--c1)); translate: 0 -2px; }
+}
+
+/* cards and chips: a light that follows the pointer, and a staggered entrance */
+.fx .cs-card, .fx .cs-roles li { background-image: radial-gradient(260px circle at var(--mx, -300px) var(--my, -300px), color-mix(in srgb, var(--c, #35c8ff) 22%, transparent), transparent 70%), linear-gradient(165deg, #12294a, #0a1830 70%); }
+.fx .cs-chips li { transition: translate .3s, border-color .3s; }
+.fx .cs-grid > .reveal:nth-child(2), .fx .cs-roles > .reveal:nth-child(2) { transition-delay: .1s; }
+.fx .cs-grid > .reveal:nth-child(3), .fx .cs-roles > .reveal:nth-child(3) { transition-delay: .2s; }
+.fx .cs-grid > .reveal:nth-child(4), .fx .cs-roles > .reveal:nth-child(4) { transition-delay: .3s; }
+.fx .cs-quote { background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--c) 18%, transparent), transparent); background-size: 220% 100%; animation: fx-shift 12s linear infinite; }
+
+@media (max-width: 700px) { .fx-orb { width: 80vw; opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-orb i, .fx .cs-hero h1.enter, .fx .cs-quote, .fx .shot .frame.fx-play { animation: none; }
+  .fx .shot .frame { transform: none; transition: none; }
+  .fx-spot { display: none; }
+}
