@@ -33,30 +33,6 @@
 .ap-actions { margin-top: 26px; }
 .about-panel .portrait { position: relative; width: clamp(220px, 25vw, 400px); }
 
-/* ---------- work ---------- */
-.work-s { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #02050c; isolation: isolate; }
-.ws-bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 60% 70% at 38% 55%, rgba(25,60,110,.55), transparent 70%), radial-gradient(ellipse 40% 40% at 90% 90%, rgba(217,171,82,.1), transparent 70%); }
-.work-s .work-mark { position: absolute; top: auto; bottom: 4%; left: 0; right: auto; text-align: left; padding-left: 2vw; font-family: var(--display); font-size: clamp(90px, 21vw, 360px); line-height: .8;
-  color: transparent; -webkit-text-stroke: 1px rgba(217,171,82,.28); z-index: 0; white-space: nowrap; }
-.ring-wrap { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; display: grid; place-items: center; perspective: 1700px; z-index: 2; }
-.ring { --w: min(40vw, 560px); --R: calc(var(--w) * .92); position: relative; width: var(--w); aspect-ratio: 16 / 10; transform-style: preserve-3d; }
-.rcard { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; border: 1px solid rgba(217,171,82,.45); background: #0a1424;
-  transform: rotateY(calc(var(--i) * 90deg)) translateZ(var(--R)); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  box-shadow: 0 40px 100px rgba(0,0,0,.7), 0 0 80px rgba(217,171,82,.12); }
-.rc-media, .rc-media .ph-wrap { width: 100%; height: 100%; }
-.rc-media img.fit { width: 100%; height: 100%; object-fit: contain; background: #040a17; }
-.rc-media img.top { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.work-panel { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); width: min(34vw, 460px); z-index: 3; }
-.wp { position: absolute; top: 0; left: 0; right: 0; opacity: 0; transform: translateY(30px); pointer-events: none; transition: opacity .6s var(--ease), transform .8s var(--ease); }
-.wp.is-on { opacity: 1; transform: none; pointer-events: auto; position: relative; }
-.work-panel .eyebrow { margin-bottom: 26px; }
-.wp .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--gold-2); text-transform: uppercase; }
-.wp h3 { font-family: var(--display); font-size: clamp(30px, 3.8vw, 58px); line-height: 1.08; margin: 12px 0 18px; }
-.wp p { color: var(--muted); margin-bottom: 28px; font-size: clamp(15px, 1.3vw, 18px); }
-.dots { position: absolute; right: var(--pad); bottom: 11%; z-index: 3; display: flex; gap: 10px; }
-.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(217,171,82,.25); transition: all .4s var(--ease); }
-.dots i.on { background: var(--gold); width: 28px; border-radius: 8px; }
-
 /* ---------- impact + products: normal page flow, nothing clipped, nothing hidden again ---------- */
 .impact-s { position: relative; isolation: isolate; overflow: hidden; overflow: clip; padding: clamp(88px, 10vw, 140px) var(--pad) clamp(72px, 9vw, 120px);
   background: var(--bg); }
@@ -175,12 +151,6 @@
   .ap-copy .about-title { font-size: clamp(26px, 7vw, 40px); }
   .ap-actions { margin-top: 16px; }
 
-  .ring-wrap { width: 100%; height: 50%; bottom: auto; }
-  .ring { --w: min(78vw, 420px); }
-  .work-panel { left: var(--pad); right: var(--pad); top: 54%; transform: none; width: auto; }
-  .wp h3 { font-size: clamp(26px, 7vw, 40px); }
-  .dots { right: auto; left: var(--pad); bottom: 5%; }
-  .work-s .work-mark { font-size: 40vw; opacity: .6; }
 
   .chapter { display: none; }
 }
@@ -194,13 +164,7 @@
 .static .stage, .static .dim { display: none; }
 .static .hero-title { position: relative; top: auto; margin-top: 26vh; }
 .static .about-panel { position: relative; inset: auto; grid-area: auto; padding: 60px var(--pad); }
-.static .ring { transform: none !important; aspect-ratio: auto; width: 100%; display: grid; gap: 20px; }
-.static .rcard { position: relative; transform: none; aspect-ratio: 16/10; }
-.static .work-s { height: auto; padding: 80px var(--pad); }
-.static .ring-wrap { position: relative; width: 100%; height: auto; perspective: none; }
-.static .work-panel { position: relative; transform: none; width: 100%; margin-top: 30px; right: auto; top: auto; }
-.static .wp { position: relative; opacity: 1; transform: none; margin-bottom: 36px; }
-.static .dots, .static .chapter { display: none; }
+.static .chapter { display: none; }
 
 .flash { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0;
   background: radial-gradient(circle at 50% 50%, #fffdf3 0%, #ffeab0 35%, #e9b55a 70%, #8a5a14 100%); }

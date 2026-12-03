@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>/* a refresh always starts again at the top of the page */history.scrollRestoration="manual";(function(){var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)})})();</script>
+  <script>/* a refresh always starts again at the top of the page */history.scrollRestoration="manual";(function(){var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload"||location.hash==="#work")return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)})})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vikas Yadav | UI/UX &amp; Product Designer</title>
   <meta name="description" content="Vikas Yadav is a UI/UX and Product Designer based in Thane, Mumbai, turning complex workflows into clear, usable websites, apps and dashboards.">
@@ -15,6 +15,7 @@
   <link rel="preload" href="assets/saint.webp" as="image">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/story.css">
+  <link rel="stylesheet" href="css/work.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -179,57 +180,69 @@
       </div>
     </section>
 
-    <!-- ============ 02 WORK: rotating gallery, one project per scroll step ============ -->
-    <section class="work-s" id="work">
-      <div class="ws-bg" aria-hidden="true"></div>
-      <div class="work-mark" id="workMark" aria-hidden="true">My work</div>
-
-      <div class="ring-wrap" id="ringWrap">
-        <div class="ring" id="ring">
-          <!-- EDIT: change href to each case study page, -->
-          <a href="reposystems.html" class="rcard" style="--i:0" data-hover aria-label="RepoSystems case study">
-            <div class="rc-media"><img class="top" src="assets/reposystems%20cover%20image.png" alt="RepoSystems website shown on a tablet, surrounded by branded merchandise" width="746" height="495"></div>
-          </a>
-          <a href="dispatch.html" class="rcard" style="--i:1" data-hover aria-label="RepoDispatch case study">
-            <div class="rc-media"><img class="fit" src="assets/Dispatch%20cover%20image.png" alt="RS Dispatch dashboard and driver app" width="750" height="308"></div>
-          </a>
-          <a href="creative.html" class="rcard" style="--i:2" data-hover aria-label="Creative design work">
-            <div class="rc-media"><img class="top" src="assets/impact-showcase.webp" alt="Website and roll-up banner designs" width="915" height="1719"></div>
-          </a>
-          <a href="webdesigns.html" class="rcard" style="--i:3" data-hover aria-label="Web designs">
-            <div class="rc-media"><img class="top" src="assets/creative/web.png" alt="Website designs on laptop, tablet and phone" width="750" height="421"></div>
-          </a>
+    <!-- ============ 02 WORK: filterable project gallery (js/work.js, css/work.css) ============ -->
+    <section class="wg" id="work" aria-labelledby="workTitle">
+      <img class="wg-mandala" src="assets/mandala-ring.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="wg-inner">
+        <header class="wg-head">
+          <div><p class="eyebrow">Selected work</p><h2 id="workTitle">My Work</h2></div>
+          <p class="wg-lead">Case studies, design work and websites. Pick a category or open any project.</p>
+        </header>
+        <div class="wg-tabs" role="group" aria-label="Filter projects">
+          <span class="wg-ink" aria-hidden="true"></span>
+          <button type="button" class="wg-tab" data-filter="all" aria-pressed="true" data-hover>All Work</button>
+          <button type="button" class="wg-tab" data-filter="case" aria-pressed="false" data-hover>Case Studies</button>
+          <button type="button" class="wg-tab" data-filter="design" aria-pressed="false" data-hover>Design Work</button>
+          <button type="button" class="wg-tab" data-filter="web" aria-pressed="false" data-hover>Websites</button>
         </div>
+        <ul class="wg-grid">
+          <!-- To add a project: copy one <li>, set data-cat to case, design or web. -->
+          <li data-cat="case">
+            <a class="wg-card" href="reposystems.html" data-hover>
+              <div class="wg-media"><img src="assets/reposystems%20cover%20image.png" alt="RepoSystems website shown on a tablet" loading="lazy"></div>
+              <div class="wg-body">
+                <div class="wg-meta"><span>Case study</span><span>2023&ndash;2026</span></div>
+                <h3>RepoSystems</h3>
+                <p>A web platform where complex recovery workflows become clear, usable screens.</p>
+                <span class="wg-link">Explore case study<i aria-hidden="true">&#8599;</i></span>
+              </div>
+            </a>
+          </li>
+          <li data-cat="case">
+            <a class="wg-card" href="dispatch.html" data-hover>
+              <div class="wg-media"><img class="fit" src="assets/Dispatch%20cover%20image.png" alt="RS Dispatch dashboard and driver app" loading="lazy"></div>
+              <div class="wg-body">
+                <div class="wg-meta"><span>Case study</span><span>2023&ndash;2026</span></div>
+                <h3>RepoDispatch</h3>
+                <p>An operational dashboard and driver app working together, so teams can dispatch and recover vehicles faster.</p>
+                <span class="wg-link">Explore case study<i aria-hidden="true">&#8599;</i></span>
+              </div>
+            </a>
+          </li>
+          <li data-cat="design">
+            <a class="wg-card" href="creative.html" data-hover>
+              <div class="wg-media"><img src="assets/creative/cover.png" alt="Collage of website, banner and logo designs" loading="lazy"></div>
+              <div class="wg-body">
+                <div class="wg-meta"><span>Design work</span></div>
+                <h3>Designs That Make an Impact</h3>
+                <p>Social, web, kiosk, banner and logo designs built around one clear message.</p>
+                <span class="wg-link">View project<i aria-hidden="true">&#8599;</i></span>
+              </div>
+            </a>
+          </li>
+          <li data-cat="web">
+            <a class="wg-card" href="webdesigns.html" data-hover>
+              <div class="wg-media"><img src="assets/creative/web.png" alt="Website designs on laptop, tablet and phone" loading="lazy"></div>
+              <div class="wg-body">
+                <div class="wg-meta"><span>Websites</span></div>
+                <h3>Web Designs</h3>
+                <p>RepoSystems, RS Dispatch, MVTRAC and TitleMax websites, each with a link to the live site.</p>
+                <span class="wg-link">View websites<i aria-hidden="true">&#8599;</i></span>
+              </div>
+            </a>
+          </li>
+        </ul>
       </div>
-
-      <div class="work-panel" id="workPanel">
-        <p class="eyebrow"><span id="wpNum">01</span> / 04 &middot; Selected work</p>
-        <div class="wp is-on">
-          <span class="tag">Web &middot; Platform &middot; 2023&ndash;2026</span>
-          <h3>Powerful. Protected. Flexible.</h3>
-          <p>A web platform where complex workflows become clear, usable screens. <!-- EDIT: your one-line summary --></p>
-          <a href="reposystems.html" class="btn btn-gold magnetic" data-hover>View case study <i>&#8599;</i></a>
-        </div>
-        <div class="wp">
-          <span class="tag">Dashboard &middot; Dispatch &middot; 2023&ndash;2026</span>
-          <h3>Smarter Dispatch, Faster Recoveries</h3>
-          <p>An operational dashboard and driver app working together, so teams can dispatch and recover vehicles faster.</p>
-          <a href="dispatch.html" class="btn btn-gold magnetic" data-hover>View case study <i>&#8599;</i></a>
-        </div>
-        <div class="wp">
-          <span class="tag">Creative design</span>
-          <h3>Designs That Make an Impact</h3>
-          <p>Website and roll-up banner designs built around one clear message.</p>
-          <a href="creative.html" class="btn btn-gold magnetic" data-hover>View project <i>&#8599;</i></a>
-        </div>
-        <div class="wp">
-          <span class="tag">Web design</span>
-          <h3>Websites I have designed</h3>
-          <p>A selection of websites, each with a short note on what it needed to do.</p>
-          <a href="webdesigns.html" class="btn btn-gold magnetic" data-hover>View websites <i>&#8599;</i></a>
-        </div>
-      </div>
-      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </section>
 
     <!-- ============ 03 IMPACT + PRODUCTS ============ -->
@@ -288,6 +301,7 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/loader-blob.js"></script>
+  <script src="js/work.js"></script>
   <script src="js/story.js"></script>
 </body>
 </html>

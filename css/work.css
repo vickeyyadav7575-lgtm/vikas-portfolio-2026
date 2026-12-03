@@ -1,0 +1,57 @@
+/* Work gallery: filter tabs + two-column project cards, in normal page flow.
+   Cards are visible by default; animations only play on top of that, so nothing can get stuck hidden. */
+.wg { position: relative; isolation: isolate; overflow: hidden; background: #02050c; min-height: 100vh; min-height: 100svh;
+  padding: 96px var(--pad) clamp(64px, 8vw, 110px); }
+.wg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 55% 45% at 18% 12%, rgba(25,60,110,.55), transparent 70%), radial-gradient(ellipse 40% 35% at 92% 88%, rgba(217,171,82,.11), transparent 70%); }
+.wg-mandala { position: absolute; z-index: -1; width: min(560px, 55vw); right: -180px; top: -150px; opacity: .13; pointer-events: none; }
+.wg-inner { max-width: 1120px; margin: 0 auto; }
+
+.wg-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; }
+.wg-head .eyebrow { margin-bottom: 8px; }
+.wg-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1.15; }
+.wg-head p.wg-lead { color: var(--muted); font-size: 15.5px; max-width: 40ch; }
+
+.wg-tabs { position: relative; display: flex; gap: 6px; margin: 22px 0 28px; padding: 5px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  border: 1px solid rgba(217,171,82,.24); border-radius: 99px; background: rgba(12,22,42,.7); }
+.wg-tabs::-webkit-scrollbar { display: none; }
+.wg-tab { position: relative; z-index: 1; flex: none; border: 0; background: none; color: var(--muted); font: 500 14px/1 var(--body); padding: 11px 20px; border-radius: 99px; transition: color .3s; }
+.wg-tab:hover { color: var(--ink); }
+.wg-tab[aria-pressed="true"] { color: #1a1204; background: linear-gradient(135deg, var(--gold-2), var(--gold)); }
+.wg-tabs.has-ink .wg-tab[aria-pressed="true"] { background: none; }
+.wg-ink { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 99px; background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  transition: transform .45s var(--ease), width .45s var(--ease); }
+.wg-tab:focus-visible { outline: 2px solid var(--gold-2); outline-offset: -2px; }
+
+.wg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px); }
+.wg-grid > li { min-width: 0; }
+.wg-grid > li[hidden] { display: none; }
+.wg-card { display: flex; flex-direction: column; height: 100%; border-radius: 20px; overflow: hidden; border: 1px solid rgba(217,171,82,.24);
+  background: linear-gradient(180deg, rgba(16,28,52,.82), rgba(8,14,28,.92)); transition: transform .4s var(--ease), border-color .3s, box-shadow .4s; }
+.wg-media { aspect-ratio: 16 / 9; overflow: hidden; background: #040a17; border-bottom: 1px solid rgba(217,171,82,.14); }
+.wg-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.wg-media img.fit { object-fit: contain; }
+.wg-body { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 18px 22px 20px; }
+.wg-meta { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+.wg-meta span + span { color: #8b99b2; }
+.wg-body h3 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.2; color: var(--ink); }
+.wg-body p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.wg-link { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 500; color: var(--gold-2); }
+.wg-link i { display: inline-block; font-style: normal; margin-left: 6px; transition: transform .3s var(--ease); }
+.wg-card:hover, .wg-card:focus-visible { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 22px 50px rgba(0,0,0,.45), 0 0 32px rgba(217,171,82,.16); }
+.wg-card:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+.wg-card:hover .wg-media img { transform: scale(1.04); }
+.wg-card:hover .wg-link i { transform: translate(4px, -2px); }
+
+.wg-grid > li.wg-in { animation: wg-rise .6s var(--ease) backwards; animation-delay: var(--d, 0s); }
+.wg-inner.wg-in { animation: wg-rise .7s var(--ease) backwards; }
+@keyframes wg-rise { from { opacity: 0; transform: translateY(18px); } }
+
+@media (max-width: 760px) {
+  .wg { padding-top: 84px; }
+  .wg-grid { grid-template-columns: minmax(0, 1fr); }
+  .wg-tab { padding: 11px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg *, .wg { animation: none !important; transition: none !important; }
+}

@@ -47,7 +47,7 @@
 
   /* ---------- 2. Smooth scroll ---------- */
   let lenis = null;
-  const VIDEOS = { journey: "", work: "" }; // see README: e.g. journey: "assets/video/journey.mp4"
+  const VIDEOS = { journey: "" }; // see README: e.g. journey: "assets/video/journey.mp4"
   if (window.Lenis) {
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
@@ -273,11 +273,11 @@
   function goTo(id, instant) {
     let y = null;
     if (id === "top") y = 0;
+    // Work: stop exactly at the start of the section (its top padding clears the fixed nav)
+    else if (id === "work") y = Math.ceil($("#work").getBoundingClientRect().top + scrollY);
     else if (id === "about" && st("journey")) y = st("journey").start + (st("journey").end - st("journey").start) * (st("journey").animation.labels.about / st("journey").animation.duration());
     else if (st(id)) y = st(id).start + 2;
     if (y === null) { const t = $("#" + id); if (!t) return; lenis ? lenis.scrollTo(t, { duration: 1.6, immediate: instant }) : t.scrollIntoView({ behavior: instant ? "auto" : "smooth" }); return; }
-    // land a little inside the Work scene so its first project is already on screen
-    if (instant && id === "work" && st("work")) y = st("work").start + (st("work").end - st("work").start) * 0.17;
     lenis ? lenis.scrollTo(y, { duration: 2, immediate: instant }) : scrollTo({ top: y, behavior: instant ? "auto" : "smooth" });
   }
 
@@ -383,34 +383,6 @@
   }
   gsap.to("#portraitWheel", { rotation: 360, duration: 80, ease: "none", repeat: -1 });
 
-  /* ---- 02 WORK: ring turns one project per scroll step ---- */
-  const wVideo = scrubVideo("work", $("#work"));
-  const wps = $$(".wp"), dots = $$("#dots i"), wpNum = $("#wpNum");
-  let cur = 0;
-  const setActive = (i) => {
-    if (i === cur) return; cur = i;
-    wps.forEach((p, k) => p.classList.toggle("is-on", k === i));
-    dots.forEach((d, k) => d.classList.toggle("on", k === i));
-    wpNum.textContent = "0" + (i + 1);
-  };
-  const W = gsap.timeline({
-    defaults: { ease: "none" },
-    scrollTrigger: { trigger: "#work", start: "top top", end: "+=640%", pin: true, scrub: 1, id: "work",
-      onUpdate: (s) => {
-        wVideo(s.progress);
-        setActive(Math.max(0, Math.min(3, Math.round(-gsap.getProperty("#ring", "rotationY") / 90))));
-      } },
-  });
-  gsap.set("#ring", { rotationY: 0 });
-  W.fromTo("#ringWrap", { opacity: 0, scale: 0.7, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0)
-   .fromTo("#workMark", { xPercent: 10, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 0)
-   .fromTo("#workPanel", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 0.3)
-   .to("#ring", { rotationY: -90, duration: 1.2, ease: "power2.inOut" }, 1.6)
-   .to("#ring", { rotationY: -180, duration: 1.2, ease: "power2.inOut" }, 3.8)
-   .to("#ring", { rotationY: -270, duration: 1.2, ease: "power2.inOut" }, 6)
-   .to("#workMark", { xPercent: -14, duration: 8.6 }, 0.9)
-   .to({}, { duration: 1 }, 8.2);
-
   /* ---- 03 IMPACT + PRODUCTS: normal flow; each piece reveals once and stays ---- */
   const impact = $("#impact");
   if ("IntersectionObserver" in window) {
@@ -454,6 +426,7 @@
     });
   }
   // the fixed chapter marker would sit on top of the cards, so hide it here
+  ScrollTrigger.create({ trigger: "#work", start: "top 60%", end: "bottom 60%", onToggle: (s) => $("#chapter").classList.toggle("is-off", s.isActive) });
   ScrollTrigger.create({ trigger: impact, start: "top 80%", end: "bottom 60%", onToggle: (s) => $("#chapter").classList.toggle("is-off", s.isActive) });
   gsap.to(".myth-garuda", { y: -18, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
   gsap.to(".myth-conch", { y: 16, rotation: 4, duration: 4, ease: "sine.inOut", yoyo: true, repeat: -1 });
