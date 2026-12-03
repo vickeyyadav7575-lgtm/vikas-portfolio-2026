@@ -48,7 +48,8 @@
 
 /* numbers */
 .ab-stats { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.ab-num { font-family: var(--display); font-size: clamp(64px, 7vw, 100px); line-height: 1.1; color: var(--gold) !important; margin-bottom: 10px; }
+/* two classes so the general card paragraph rule (.cs-card p) can't shrink the number */
+.ab-stats .ab-num { font-family: var(--display); font-size: clamp(64px, 7vw, 100px); line-height: 1.1; color: var(--gold); margin-bottom: 10px; }
 .ab-num b { font-weight: 400; }
 .ab .cs-card h3 { font-family: var(--body); font-weight: 600; font-size: 18px; line-height: 1.4; }
 
