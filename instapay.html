@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instapay Rebranding Concept | Vikas Yadav</title>
+  <meta name="description" content="A conceptual rebrand of Instapay: speed arrows become felucca sails, for a payment brand that feels effortless and human.">
+  <meta name="theme-color" content="#BFE4EE">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/instapay.css">
+</head>
+<body>
+  <a class="skip" href="#intro">Skip to case study</a>
+
+  <!-- Shared artwork. Colours come from CSS variables: --a rear sail, --b front sail, --o overlap, --h hull -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <path id="p-a" d="M22 78V15q0-7 6-4c27 13 45 37 50 61q1 6-5 6z"/>
+      <path id="p-b" d="M54 78V35q0-7 6-4c22 10 38 25 43 41q2 6-5 6z"/>
+      <path id="p-h" d="M15 87h92q6 0 4 6c-6 14-25 21-50 21s-44-7-50-21q-2-6 4-6z"/>
+      <clipPath id="c-a"><use href="#p-a"/></clipPath>
+    </defs>
+    <symbol id="boat" viewBox="0 0 122 122">
+      <use href="#p-a" style="fill:var(--a)"/>
+      <use href="#p-b" style="fill:var(--b)"/>
+      <g clip-path="url(#c-a)"><use href="#p-b" style="fill:var(--o)"/></g>
+      <use href="#p-h" style="fill:var(--h)"/>
+    </symbol>
+    <symbol id="sail" viewBox="20 8 60 72"><use href="#p-a" fill="currentColor"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-request" viewBox="0 0 24 24"><path d="M18 6 6 18M6 8v10h10"/></symbol>
+    <symbol id="i-donate" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.300C20 15 12 20 12 20z"/></symbol>
+    <symbol id="i-bills" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5"/></symbol>
+  </svg>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <nav class="bar" aria-label="Main">
+      <a href="index.html" aria-label="Vikas Yadav, home">Vikas Yadav</a>
+      <span><a href="index.html#work">All work</a><a href="contact.html">Contact</a></span>
+    </nav>
+    <div class="sun" aria-hidden="true"></div>
+    <h1>
+      <span class="wm hero-wm" role="img" aria-label="Instapay"><span aria-hidden="true"><span class="wm-i">&#305;<svg><use href="#sail"/></svg></span>nstapay</span></span>
+      <span class="hero-sub">Conceptual rebranding and visual identity refresh</span>
+    </h1>
+    <svg class="boat hero-boat" aria-hidden="true"><use href="#boat"/></svg>
+    <div class="water water-back" aria-hidden="true"></div>
+    <div class="water water-front" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- ============ INTRO ============ -->
+    <section class="intro" id="intro">
+      <h2>Payments that move like water</h2>
+      <div class="intro-copy">
+        <p class="big">Instapay is quick, easy and built for what comes next. Its identity should feel the same way.</p>
+        <p>This concept gives it a new visual language drawn from the Nile: calm on the surface, always moving. It pairs technology with trust, and keeps things simple without making them plain.</p>
+      </div>
+    </section>
+
+    <!-- ============ CHALLENGE ============ -->
+    <section class="challenge" id="challenge">
+      <div class="challenge-head">
+        <h2>The challenge: from speed to ease</h2>
+        <div>
+          <p class="big">The original brand was all about speed, told through sharp letters and forward arrows.</p>
+          <p>Fast is now the minimum. People also want a payment app they can trust, that anyone can use, and that feels like it&rsquo;s on their side. So the brief was to turn a fast platform into an everyday companion.</p>
+        </div>
+      </div>
+      <ol class="evolve">
+        <li>
+          <svg viewBox="0 0 122 122" aria-hidden="true"><path d="M14 20h24l28 41-28 41H14l28-41zM56 20h24l28 41-28 41H56l28-41z"/></svg>
+          <h3>Push</h3><p>Two hard arrows. Fast, but nobody is on board.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 122 122" aria-hidden="true"><use href="#p-a" transform="translate(-4 24) scale(.82)"/><use href="#p-a" transform="translate(48 24) scale(.82)"/></svg>
+          <h3>Soften</h3><p>The arrows keep their direction and fill with wind.</p>
+        </li>
+        <li>
+          <svg class="boat on-light" aria-hidden="true"><use href="#boat"/></svg>
+          <h3>Carry</h3><p>Two sails and a hull. A felucca, still heading forward.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ IDENTITY ============ -->
+    <section class="identity" id="identity">
+      <h2>Rebuilding the core identity</h2>
+      <div class="lockup" role="img" aria-label="New Instapay logo: a two-sailed boat beside a lowercase wordmark">
+        <svg class="boat" aria-hidden="true"><use href="#boat"/></svg>
+        <span class="wm" aria-hidden="true"><span class="wm-i">&#305;<svg><use href="#sail"/></svg></span>nstapay</span>
+      </div>
+      <ul class="parts">
+        <li>
+          <svg class="boat only-sails" aria-hidden="true"><use href="#boat"/></svg>
+          <h3>Two sails</h3><p>One for the person sending, one for the person receiving. Where they overlap, the payment happens.</p>
+        </li>
+        <li>
+          <svg class="boat only-hull" aria-hidden="true"><use href="#boat"/></svg>
+          <h3>A hull that smiles</h3><p>It holds everything up and gives the symbol a friendly face, even at the size of an app icon.</p>
+        </li>
+        <li>
+          <span class="wm part-wm" aria-hidden="true"><span class="wm-i">&#305;<svg><use href="#sail"/></svg></span>n</span>
+          <h3>A lowercase voice</h3><p>The shouting capitals are gone. A small sail dots the i, so the name carries the symbol wherever it goes.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ COLOUR ============ -->
+    <section class="colour" id="colour">
+      <div class="colour-head">
+        <h2>Colour you can find on the riverbank</h2>
+        <p>The purple and orange make way for five colours from an ordinary day in Egypt. They&rsquo;re used flat, with no gradients, and each band below is as deep as its share of the brand.</p>
+      </div>
+      <ul class="bands">
+        <li style="--c:#BFE4EE;--t:#05332F;--s:3"><b>Sky</b><span>Backgrounds and open space</span><button type="button" data-hex="#BFE4EE">#BFE4EE</button></li>
+        <li style="--c:#E3EE8A;--t:#05332F;--s:1.5"><b>Sugarcane</b><span>Highlights and good news</span><button type="button" data-hex="#E3EE8A">#E3EE8A</button></li>
+        <li style="--c:#D7263D;--t:#FFFFFF;--s:1"><b>Karkadeh</b><span>Hibiscus tea red, for what matters most</span><button type="button" data-hex="#D7263D">#D7263D</button></li>
+        <li style="--c:#006B60;--t:#FFFFFF;--s:4"><b>Nile</b><span>The lead colour</span><button type="button" data-hex="#006B60">#006B60</button></li>
+        <li style="--c:#05332F;--t:#FFFFFF;--s:2"><b>Deep water</b><span>Text and night mode</span><button type="button" data-hex="#05332F">#05332F</button></li>
+      </ul>
+      <p class="sr" id="copied" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ TYPE ============ -->
+    <section class="type" id="type">
+      <p class="hello"><span>hello payments</span> <span>hello instapay</span></p>
+      <p class="hello hello-ar" lang="ar" dir="rtl">أهلاً إنستاباي</p>
+      <div class="type-copy">
+        <h2>One typeface, two scripts</h2>
+        <p>Alexandria is a clean, sturdy sans-serif drawn for Arabic and Latin together. Neither language looks like a translation of the other, and both stay clear from a phone screen to a street hoarding.</p>
+      </div>
+    </section>
+
+    <!-- ============ ACTIONS (interactive) ============ -->
+    <section class="actions" id="actions">
+      <div class="actions-head">
+        <h2>Four actions, one river</h2>
+        <p id="actionText" aria-live="polite">Send: one push and it&rsquo;s across.</p>
+      </div>
+      <div class="pills" role="group" aria-label="Play an action">
+        <button type="button" class="pill p-send" data-act="send" aria-pressed="true"><svg><use href="#i-send"/></svg>Send</button>
+        <button type="button" class="pill p-request" data-act="request" aria-pressed="false"><svg><use href="#i-request"/></svg>Request</button>
+        <button type="button" class="pill p-donate" data-act="donate" aria-pressed="false"><svg><use href="#i-donate"/></svg>Donate</button>
+        <button type="button" class="pill p-bills" data-act="bills" aria-pressed="false"><svg><use href="#i-bills"/></svg>Bills</button>
+      </div>
+      <div class="river" id="river" aria-hidden="true">
+        <div class="bank bank-l"><span>You</span></div>
+        <div class="bank bank-r"><span id="bankTo">Mariam</span></div>
+        <svg class="boat rb" style="--x:72;--y:30;--z:1"><use href="#boat"/></svg>
+        <svg class="boat rb" style="--x:20;--y:8;--z:.6"><use href="#boat"/></svg>
+        <svg class="boat rb" style="--x:20;--y:52;--z:.7"><use href="#boat"/></svg>
+        <svg class="boat rb" style="--x:20;--y:20;--z:.5"><use href="#boat"/></svg>
+        <svg class="boat rb" style="--x:20;--y:60;--z:.5"><use href="#boat"/></svg>
+      </div>
+    </section>
+
+    <!-- ============ PATTERN ============ -->
+    <section class="pattern" aria-label="Brand pattern made by turning one sail four ways">
+      <svg width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <path id="q" d="M0 100V0c52 8 92 48 100 100z"/>
+          <pattern id="fleet" width="400" height="300" patternUnits="userSpaceOnUse">
+            <rect width="400" height="300" fill="#006B60"/>
+            <rect x="100" width="100" height="100" fill="#BFE4EE"/><rect x="300" width="100" height="100" fill="#E3EE8A"/>
+            <rect y="100" width="100" height="100" fill="#D7263D"/><rect x="200" y="100" width="100" height="100" fill="#BFE4EE"/>
+            <rect x="100" y="200" width="100" height="100" fill="#05332F"/><rect x="300" y="200" width="100" height="100" fill="#FFFFFF"/>
+            <use href="#q" fill="#E3EE8A"/>
+            <use href="#q" fill="#006B60" transform="rotate(90 50 50) translate(0 -100)"/>
+            <use href="#q" fill="#FFFFFF" transform="translate(200)"/>
+            <use href="#q" fill="#D7263D" transform="translate(300) rotate(180 50 50)"/>
+            <use href="#q" fill="#FFFFFF" transform="translate(0 100) rotate(270 50 50)"/>
+            <use href="#q" fill="#BFE4EE" transform="translate(100 100)"/>
+            <use href="#q" fill="#05332F" transform="translate(200 100) rotate(180 50 50)"/>
+            <use href="#q" fill="#E3EE8A" transform="translate(300 100) rotate(90 50 50)"/>
+            <use href="#q" fill="#BFE4EE" transform="translate(0 200) rotate(180 50 50)"/>
+            <use href="#q" fill="#E3EE8A" transform="translate(100 200)"/>
+            <use href="#q" fill="#D7263D" transform="translate(200 200) rotate(270 50 50)"/>
+            <use href="#q" fill="#006B60" transform="translate(300 200)"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#fleet)"/>
+      </svg>
+    </section>
+
+    <!-- ============ OUT IN THE CITY ============ -->
+    <section class="city" id="city">
+      <div class="city-head"><h2>Out in the city</h2><p>Flat colour and one large sail make the brand easy to spot from across a busy street.</p></div>
+      <div class="street" role="img" aria-label="Street hoarding reading: One app for all your payments">
+        <div class="fence" aria-hidden="true"></div>
+        <div class="poster" aria-hidden="true">
+          <svg class="poster-sails" viewBox="20 8 86 72"><use href="#p-a" fill="#FFFFFF"/><use href="#p-b" fill="#D7263D"/><g clip-path="url(#c-a)"><use href="#p-b" fill="#E3EE8A"/></g></svg>
+          <div class="poster-water"></div>
+          <p class="poster-line">One app for all your payments.</p>
+          <p class="poster-ar" lang="ar" dir="rtl">تطبيق واحد لكل مدفوعاتك</p>
+          <span class="wm poster-wm"><span class="wm-i">&#305;<svg><use href="#sail"/></svg></span>nstapay</span>
+        </div>
+        <div class="fence" aria-hidden="true"></div>
+        <div class="pavement" aria-hidden="true"></div>
+      </div>
+      <div class="items">
+        <figure><div class="stage st-icon"><div class="appicon"><svg class="boat" aria-hidden="true"><use href="#boat"/></svg></div></div><figcaption>App icon</figcaption></figure>
+        <figure><div class="stage st-sign"><div class="sign"><b>Pay here</b><b lang="ar" dir="rtl">ادفع هنا</b><svg class="boat on-light" aria-hidden="true"><use href="#boat"/></svg></div></div><figcaption>Shop counter sign</figcaption></figure>
+        <figure><div class="stage st-card"><div class="card"><svg viewBox="20 8 86 72" aria-hidden="true"><use href="#p-a" fill="#BFE4EE"/><use href="#p-b" fill="#E3EE8A"/><g clip-path="url(#c-a)"><use href="#p-b" fill="#FFFFFF"/></g></svg><span class="wm" aria-hidden="true"><span class="wm-i">&#305;<svg><use href="#sail"/></svg></span>nstapay</span></div></div><figcaption>Payment card</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ APP ============ -->
+    <section class="app" id="app">
+      <div class="app-head"><h2>In the app, the river stays calm</h2><p>The welcome screen sets the mood. After that the brand steps back, so the balance, the four actions and recent payments are easy to find.</p></div>
+      <div class="phones" tabindex="0" role="group" aria-label="App screens">
+        <figure>
+          <div class="phone"><div class="screen s-welcome">
+            <div class="status"><span>9:41</span></div>
+            <div class="s-sun"></div>
+            <span class="wm" role="img" aria-label="instapay"><span aria-hidden="true"><span class="wm-i">&#305;<svg><use href="#sail"/></svg></span>nstapay</span></span>
+            <p>One app and one account for all your payments.</p>
+            <svg class="boat" aria-hidden="true"><use href="#boat"/></svg>
+            <div class="s-water"><span class="cta">Get started</span></div>
+          </div></div>
+          <figcaption>Welcome</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><div class="screen s-home">
+            <div class="status"><span>9:41</span></div>
+            <div class="s-top"><small>Total balance</small><strong>24,860.50 <i>EGP</i></strong></div>
+            <div class="accts"><div><small>Everyday account</small><b>18,240.50 <i>EGP</i></b></div><div><small>Savings</small><b>6,620 <i>EGP</i></b></div></div>
+            <div class="quick">
+              <span class="q-send"><i><svg><use href="#i-send"/></svg></i>Send</span><span class="q-request"><i><svg><use href="#i-request"/></svg></i>Request</span><span class="q-donate"><i><svg><use href="#i-donate"/></svg></i>Donate</span><span class="q-bills"><i><svg><use href="#i-bills"/></svg></i>Bills</span>
+            </div>
+            <div class="feed"><h3>Recent</h3>
+              <div><span><b>Mariam</b><small>Sent today, 3:44 PM</small></span><em>&minus;350</em></div>
+              <div><span><b>Omar</b><small>Received today, 11:10 AM</small></span><em class="in">+1,200</em></div>
+              <div><span><b>Electricity bill</b><small>Paid yesterday</small></span><em>&minus;415</em></div>
+              <div><span><b>Food bank</b><small>Donated Sunday</small></span><em>&minus;200</em></div>
+              <div><span><b>Nour</b><small>Received Saturday</small></span><em class="in">+80</em></div>
+            </div>
+          </div></div>
+          <figcaption>Home</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><div class="screen s-sent">
+            <div class="status"><span>9:41</span></div>
+            <svg class="boat" aria-hidden="true"><use href="#boat"/></svg>
+            <div class="s-sea"><strong>350 <i>EGP</i></strong><p>Mariam has your money.</p><span class="cta">Done</span><span class="ghost">Share receipt</span></div>
+          </div></div>
+          <figcaption>Payment sent</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ CLOSE ============ -->
+  <footer class="close">
+    <svg class="boat" aria-hidden="true"><use href="#boat"/></svg>
+    <h2>Human, seamless and bold.</h2>
+    <p>Thank you for scrolling.</p>
+    <p class="close-links"><a href="index.html#work">See all work</a><a href="contact.html">Get in touch</a></p>
+    <p class="credit">Unofficial concept, not affiliated with Instapay. Based on <a href="https://www.behance.net/gallery/224170763/Instapay-conceptual-rebranding" target="_blank" rel="noopener">Instapay conceptual rebranding by Moe Slah</a>, reinterpreted with a new symbol, palette and artwork.</p>
+  </footer>
+
+  <script src="js/instapay.js"></script>
+</body>
+</html>
