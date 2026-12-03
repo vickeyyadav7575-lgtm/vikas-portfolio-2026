@@ -5,7 +5,7 @@ body { margin: 0; background: #050507; color: #f4f5fa; font-family: Inter, syste
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, p, dl, dd, figure { margin: 0; }
-.grad { background: linear-gradient(90deg, #35c8ff, #8f7bff, #d46bff, #35c8ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fn-shift 8s linear infinite; }
+.grad { background: linear-gradient(90deg, #35c8ff, #8f7bff, #d46bff, #35c8ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes fn-shift { to { background-position: -300% 0; } }
 
 .fn-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 20; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #35c8ff, #b35cff, #ff6b8f); }
@@ -21,9 +21,9 @@ h1, h2, p, dl, dd, figure { margin: 0; }
 .fn-orb i { position: absolute; inset: 0; border-radius: 50%;
   background: conic-gradient(from 0deg, transparent 0 18%, #35c8ff 30%, #7c6bff 44%, #d46bff 55%, transparent 72%, #ff6b8f 86%, transparent);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 7px)); mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 7px));
-  animation: fn-spin 14s linear infinite; }
-.fn-orb i:nth-child(2) { inset: 1.5%; filter: blur(14px); animation-duration: 19s; }
-.fn-orb i:nth-child(3) { inset: -2%; filter: blur(44px); opacity: .7; animation: fn-spin 26s linear infinite reverse; }
+  animation: fn-spin 14s linear infinite; will-change: transform; }
+.fn-orb i + i { display: none; }
+.fn-orb::after { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, transparent 64%, rgba(124,107,255,.22) 80%, transparent); }
 @keyframes fn-spin { to { rotate: 360deg; } }
 .fn-kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #35c8ff; font-weight: 600; margin-bottom: 20px; }
 .fn-hero h1 { font-size: clamp(42px, 7.4vw, 112px); line-height: 1.04; letter-spacing: -.04em; font-weight: 700; }
@@ -40,10 +40,10 @@ h1, h2, p, dl, dd, figure { margin: 0; }
 .fn-lead { animation-delay: .24s !important; }
 .fn-meta { animation-delay: .36s !important; }
 .fn-cue { animation-delay: .5s !important; }
-@keyframes fn-in { from { opacity: 0; transform: translateY(34px); filter: blur(8px); } }
+@keyframes fn-in { from { opacity: 0; transform: translateY(34px); } }
 
 .fn-sec { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: clamp(56px, 9vw, 130px) clamp(16px, 3vw, 36px) 0; }
-.fn-sec::before { content: ""; position: absolute; z-index: -1; left: 10%; right: 10%; top: 34%; bottom: 8%; border-radius: 50%; background: var(--c); opacity: .12; filter: blur(120px); }
+.fn-sec::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 20%; bottom: 0; background: radial-gradient(closest-side, var(--c), transparent); opacity: .12; }
 .fn-copy { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px 48px; align-items: end; margin-bottom: 30px; }
 .fn-copy p { grid-column: 1 / -1; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--c); font-weight: 600; }
 .fn-copy h2 { font-size: clamp(28px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
@@ -74,3 +74,6 @@ figure.fn-play { animation-name: fn-unfold; animation-duration: 1.2s; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .fn-spot { display: none; }
 }
+
+.fn-orb.is-off i { animation-play-state: paused; }
+.fn-spot { will-change: transform; }

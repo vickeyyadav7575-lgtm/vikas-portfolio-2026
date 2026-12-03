@@ -29,6 +29,8 @@
   if (reduce) return;
 
   if ("IntersectionObserver" in window) {
+    const orb = document.querySelector(".fn-orb");
+    new IntersectionObserver(([e]) => orb.classList.toggle("is-off", !e.isIntersecting)).observe(orb);
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
       e.target.classList.add("fn-play");

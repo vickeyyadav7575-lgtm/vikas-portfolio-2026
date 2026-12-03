@@ -13,6 +13,7 @@
     orb.setAttribute("aria-hidden", "true");
     orb.append(document.createElement("i"), document.createElement("i"));
     hero.prepend(orb);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => orb.classList.toggle("is-off", !e.isIntersecting)).observe(orb);
   }
   if (reduce) return;
 
