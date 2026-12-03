@@ -1,0 +1,76 @@
+/* Figma reimagined concept page. Everything is visible by default; motion is added on top. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #050507; color: #f4f5fa; font-family: Inter, system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, p, dl, dd, figure { margin: 0; }
+.grad { background: linear-gradient(90deg, #35c8ff, #8f7bff, #d46bff, #35c8ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fn-shift 8s linear infinite; }
+@keyframes fn-shift { to { background-position: -300% 0; } }
+
+.fn-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 20; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #35c8ff, #b35cff, #ff6b8f); }
+.fn-spot { position: fixed; z-index: 0; width: 560px; height: 560px; left: -280px; top: -280px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(circle, rgba(124,107,255,.2), transparent 65%); }
+.fn-bar { position: absolute; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; gap: 16px; padding: 24px clamp(20px, 5vw, 72px); font-size: 14px; }
+.fn-bar a { text-decoration: none; opacity: .75; transition: opacity .3s; }
+.fn-bar a:hover { opacity: 1; }
+.fn-bar span { display: flex; gap: 24px; }
+
+.fn-hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 110px clamp(20px, 7vw, 112px) 72px; overflow: hidden; isolation: isolate; }
+.fn-orb { position: absolute; z-index: -1; right: -12vw; top: 50%; width: min(70vw, 86svh); aspect-ratio: 1; translate: 0 -50%; }
+.fn-orb i { position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 18%, #35c8ff 30%, #7c6bff 44%, #d46bff 55%, transparent 72%, #ff6b8f 86%, transparent);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 7px)); mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 7px));
+  animation: fn-spin 14s linear infinite; }
+.fn-orb i:nth-child(2) { inset: 1.5%; filter: blur(14px); animation-duration: 19s; }
+.fn-orb i:nth-child(3) { inset: -2%; filter: blur(44px); opacity: .7; animation: fn-spin 26s linear infinite reverse; }
+@keyframes fn-spin { to { rotate: 360deg; } }
+.fn-kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #35c8ff; font-weight: 600; margin-bottom: 20px; }
+.fn-hero h1 { font-size: clamp(42px, 7.4vw, 112px); line-height: 1.04; letter-spacing: -.04em; font-weight: 700; }
+.fn-hero h1 span { display: block; }
+.fn-lead { max-width: 46ch; margin-top: 26px; color: #aab0c2; font-size: clamp(16px, 1.5vw, 21px); }
+.fn-meta { display: flex; flex-wrap: wrap; gap: 20px 56px; margin-top: 48px; }
+.fn-meta dt { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #6f768b; }
+.fn-meta dd { font-weight: 500; }
+.fn-cue { margin-top: 56px; align-self: flex-start; text-decoration: none; font-size: 13px; color: #aab0c2; }
+.fn-cue i { display: inline-block; font-style: normal; margin-left: 8px; animation: fn-bob 1.8s ease-in-out infinite; }
+@keyframes fn-bob { 50% { transform: translateY(6px); } }
+.fn-hero > :not(.fn-orb) { animation: fn-in 1s cubic-bezier(.2,.7,.2,1) backwards; }
+.fn-hero h1 { animation-delay: .12s !important; }
+.fn-lead { animation-delay: .24s !important; }
+.fn-meta { animation-delay: .36s !important; }
+.fn-cue { animation-delay: .5s !important; }
+@keyframes fn-in { from { opacity: 0; transform: translateY(34px); filter: blur(8px); } }
+
+.fn-sec { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: clamp(56px, 9vw, 130px) clamp(16px, 3vw, 36px) 0; }
+.fn-sec::before { content: ""; position: absolute; z-index: -1; left: 10%; right: 10%; top: 34%; bottom: 8%; border-radius: 50%; background: var(--c); opacity: .12; filter: blur(120px); }
+.fn-copy { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px 48px; align-items: end; margin-bottom: 30px; }
+.fn-copy p { grid-column: 1 / -1; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--c); font-weight: 600; }
+.fn-copy h2 { font-size: clamp(28px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+.fn-copy span { color: #aab0c2; max-width: 52ch; }
+.fn-sec figure { perspective: 1400px; }
+.fn-sec img { width: 100%; border-radius: clamp(10px, 1.6vw, 22px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 90px rgba(0,0,0,.55);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)); transition: transform .35s ease-out, border-color .4s, box-shadow .4s; }
+.fn-sec figure:hover img { border-color: var(--c); box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 60px -12px var(--c); }
+
+.fn-play { animation: fn-rise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+figure.fn-play { animation-name: fn-unfold; animation-duration: 1.2s; }
+@keyframes fn-rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes fn-unfold { from { opacity: 0; transform: perspective(1400px) rotateX(14deg) translateY(70px) scale(.93); clip-path: inset(18% 6% 0 6% round 22px); } to { clip-path: inset(-20% -20% -20% -20% round 22px); } }
+
+.fn-foot { position: relative; z-index: 1; text-align: center; padding: clamp(90px, 12vw, 170px) 20px 60px; }
+.fn-foot h2 { font-size: clamp(30px, 5vw, 68px); letter-spacing: -.035em; line-height: 1.15; }
+.fn-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.fn-links a { text-decoration: none; padding: 12px 26px; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); transition: transform .3s, border-color .3s, box-shadow .3s; }
+.fn-links a:hover { transform: translateY(-3px); border-color: #7c6bff; box-shadow: 0 12px 34px -10px #7c6bff; }
+.fn-credit { max-width: 62ch; margin: 56px auto 0; font-size: 13px; color: #7b8296; }
+
+@media (max-width: 760px) {
+  .fn-copy { grid-template-columns: minmax(0, 1fr); }
+  .fn-orb { right: -55%; width: 130vw; opacity: .6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fn-spot { display: none; }
+}
