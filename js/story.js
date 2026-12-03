@@ -194,9 +194,11 @@
 
   Promise.all([ready, minTime]).then(() => {
     if (done) return;
-    // arriving from another page (e.g. index.html#work) or coming back within the same visit: no intro
+    // arriving at a section (e.g. index.html#work), or coming back from another page in the same visit: no intro
     const target = location.hash.slice(1);
-    if ((target && document.getElementById(target)) || seen) { skipIntro(); return; }
+    const nav0 = performance.getEntriesByType("navigation")[0];
+    const refreshed = !!nav0 && nav0.type === "reload";   // a refresh replays the intro
+    if ((target && document.getElementById(target)) || (seen && !refreshed)) { skipIntro(); return; }
     done = true; mark();
     finishLoader();
   });
