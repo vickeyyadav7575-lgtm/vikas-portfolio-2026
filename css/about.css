@@ -155,3 +155,12 @@
 }
 
 [hidden] { display: none !important; }
+
+/* my clients: logos on light tiles so dark and coloured marks stay readable */
+.ab-clients { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ab-clients li { display: grid; place-items: center; height: 116px; padding: 18px 22px; border-radius: 16px; background: #fff; border: 1px solid rgba(217,171,82,.45);
+  transition: transform .35s ease, box-shadow .35s ease; }
+.ab-clients li:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,.4), 0 0 26px rgba(217,171,82,.2); }
+.ab-clients img { max-width: 100%; max-height: 70px; width: auto; height: auto; object-fit: contain; }
+.ab-client-name { font-size: 24px; font-weight: 700; color: #14284b; }
+@media (max-width: 900px) { .ab-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
