@@ -242,3 +242,52 @@ p { text-wrap: pretty; max-width: 58ch; }
   html { scroll-behavior: auto; }
   .hero-boat, .water::before { animation: none; }
 }
+
+/* ---------- extra app screens (after "Payment sent") ---------- */
+@media (min-width: 821px) {
+  .phones { flex-wrap: wrap; row-gap: clamp(40px, 5vw, 72px); max-width: 1340px; margin-inline: auto; }
+}
+.screen > .x-head, .screen > ul, .screen > div, .screen > p, .screen > span { margin: 0; }
+.screen.x-screen { display: flex; flex-direction: column; color: var(--deep); }
+.x-screen > .status { position: static; flex: none; min-height: 13cqw; }
+.screen > .x-head { padding: 3cqw 7cqw 5cqw; }
+.x-head h3 { margin: 0; font-size: 8.4cqw; line-height: 1.15; letter-spacing: -.03em; }
+.x-head p { margin: 1cqw 0 0; font-size: 4.2cqw; }
+.screen > .x-btn { margin: auto 7cqw 8cqw; padding: 4cqw; border-radius: 99px; background: var(--nile); color: #fff; text-align: center; font-weight: 600; font-size: 4.8cqw; }
+.x-receipt { background: var(--sky); }
+.screen > .x-ticket { margin: 0 6cqw; padding: 6cqw; border-radius: 7cqw; background: #fff; text-align: center; }
+.x-ticket .boat { width: 26cqw; }
+.x-ticket strong { display: block; font-size: 13cqw; letter-spacing: -.045em; margin: 2cqw 0 3cqw; }
+.x-ticket dl { margin: 0; text-align: left; font-size: 4cqw; }
+.x-ticket dl div { display: flex; justify-content: space-between; gap: 3cqw; padding: 3cqw 0; border-top: 1px dashed rgb(5 51 47 / .22); }
+.x-ticket dd { margin: 0; font-weight: 600; }
+.x-request, .x-bills, .x-activity { background: #fff; }
+.screen > .x-who { display: flex; align-items: center; gap: 4cqw; margin: 0 7cqw; }
+.x-who b { width: 12cqw; height: 12cqw; border-radius: 50%; background: var(--cane); display: grid; place-items: center; }
+.x-who small, .x-list small, .x-cause small { display: block; font-size: 3.6cqw; opacity: .7; }
+.screen > .x-amount { text-align: center; font-weight: 700; font-size: 17cqw; letter-spacing: -.05em; margin-top: 5cqw; line-height: 1.1; }
+.screen > .x-note { margin: 3cqw 7cqw; text-align: center; font-size: 4.2cqw; }
+.screen > .x-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; margin: 2cqw 9cqw; text-align: center; font-size: 6.4cqw; font-weight: 500; }
+.x-keys span { padding: 2.4cqw 0; }
+.screen > .x-list { list-style: none; padding: 0 7cqw; }
+.x-list li { display: flex; justify-content: space-between; align-items: center; gap: 3cqw; padding: 4cqw 0; border-bottom: 1px solid rgb(5 51 47 / .12); font-weight: 600; }
+.x-list em { font-style: normal; }
+.x-list em.in { color: var(--nile); }
+.x-donate { background: var(--cane); }
+.screen > .x-cause { margin: 0 6cqw; padding: 8cqw 6cqw; border-radius: 7cqw; background: var(--nile); color: #fff; text-align: center; }
+.x-cause .boat { width: 40cqw; margin: 0 auto 4cqw; display: block; }
+.x-cause b { font-size: 7cqw; }
+.screen > .x-chips { display: flex; justify-content: center; gap: 3cqw; margin-top: 8cqw; }
+.x-chips span { padding: 3cqw 6cqw; border-radius: 99px; background: #fff; font-weight: 600; }
+.x-chips span.on { background: var(--kark); color: #fff; }
+.screen > .x-bars { display: flex; align-items: flex-end; gap: 3cqw; height: 38cqw; margin: 0 7cqw 4cqw; }
+.x-bars i { flex: 1; height: calc(var(--v) * 100%); border-radius: 99px 99px 2cqw 2cqw; background: var(--nile); }
+.x-bars i:nth-child(4) { background: var(--kark); }
+.screen.x-night { background: var(--deep); color: #fff; }
+.screen .x-head .x-big { font-size: 10.5cqw; }
+.screen > .x-quick { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 5cqw 4cqw; text-align: center; font-size: 3.6cqw; }
+.x-quick i { display: grid; place-items: center; width: 14cqw; height: 14cqw; margin: 0 auto 2cqw; border-radius: 50%; background: var(--cane); color: var(--deep); font-size: 1em; }
+.x-quick svg { width: 6cqw; height: 6cqw; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.x-night .x-list li { border-color: rgb(255 255 255 / .14); }
+.x-night .x-list em.in { color: var(--cane); }
+.screen > .x-nightboat { width: 46cqw; margin: auto auto 6cqw; }
