@@ -43,6 +43,15 @@
 .wg-card:hover .wg-media img { transform: scale(1.04); }
 .wg-card:hover .wg-link i { transform: translate(4px, -2px); }
 
+/* an odd card out fills the last row (js/work.js keeps the class right when filtering) */
+@media (min-width: 761px) {
+  .wg-grid > li.wg-wide { grid-column: 1 / -1; }
+  .wg-wide .wg-card { flex-direction: row; }
+  .wg-wide .wg-media { flex: none; width: 58%; border-bottom: 0; border-right: 1px solid rgba(217,171,82,.14); }
+  .wg-wide .wg-body { justify-content: center; padding: 24px clamp(22px, 3vw, 40px); }
+  .wg-wide .wg-link { margin-top: 0; }
+}
+
 .wg-grid > li.wg-in { animation: wg-rise .6s var(--ease) backwards; animation-delay: var(--d, 0s); }
 .wg-inner.wg-in { animation: wg-rise .7s var(--ease) backwards; }
 @keyframes wg-rise { from { opacity: 0; transform: translateY(18px); } }

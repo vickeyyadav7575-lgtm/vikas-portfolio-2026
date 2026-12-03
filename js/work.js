@@ -30,7 +30,9 @@
   const apply = (filter) => {
     tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.filter === filter)));
     items.forEach((li) => (li.hidden = filter !== "all" && li.dataset.cat !== filter));
-    play(items.filter((li) => !li.hidden));
+    const shown = items.filter((li) => !li.hidden);
+    items.forEach((li) => li.classList.toggle("wg-wide", shown.length > 1 && shown.length % 2 === 1 && li === shown[shown.length - 1]));
+    play(shown);
     moveInk();
     // the page height changed: let the scroll animations further down re-measure
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
