@@ -2,350 +2,263 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>/* a refresh always starts again at the top of the page */history.scrollRestoration="manual";(function(){var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)})})();</script>
+  <script>/* a refresh always starts again at the top of the page */history.scrollRestoration="manual";(function(){var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0)})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RepoDispatch Case Study | Vikas Yadav</title>
   <meta name="description" content="UX case study: designing a connected dispatch workspace for recovery operations.">
-  <meta name="theme-color" content="#050a14">
-
+  <meta name="theme-color" content="#06110f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="preload" href="fonts/YatraOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/case.css">
-  <link rel="stylesheet" href="css/case-fx.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dispatch.css">
 </head>
-<body class="case fx fx-dispatch">
-  <a class="cs-skip" href="#overview">Skip to case study</a>
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<body>
+  <a class="skip" href="#overview">Skip to case study</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <header class="nav scrolled">
-    <a href="index.html" class="nav-logo" aria-label="Vikas Yadav, home">VY<span>.</span></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="index.html#work">Work</a>
-      <a href="contact.html">Contact</a>
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Vikas Yadav, home">Vikas Yadav</a>
+    <nav class="toc" id="toc" aria-label="Case study sections">
+      <a href="#overview">Overview</a><a href="#product">Product</a><a href="#challenge">Challenge</a><a href="#role">Role</a><a href="#research">Research</a><a href="#process">Process</a><a href="#features">Features</a><a href="#designs">Designs</a><a href="#outcome">Outcome</a>
     </nav>
-    <a href="index.html#work" class="btn btn-ghost btn-sm">&larr; All work</a>
+    <a class="back" href="index.html#work">&larr; All work</a>
   </header>
 
-  <div class="cs-layout">
-    <nav class="cs-toc" id="toc" aria-label="Case study sections">
-      <ol id="tocList">
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#product">The Product</a></li>
-        <li><a href="#challenge">The Challenge</a></li>
-        <li><a href="#role">My Role</a></li>
-        <li><a href="#research">Research &amp; Discovery</a></li>
-        <li><a href="#process">Design Process</a></li>
-        <li><a href="#features">Key Features</a></li>
-        <li><a href="#designs">Final Designs</a></li>
-        <li><a href="#outcome">Outcome &amp; Learnings</a></li>
-        <li class="cs-marker" aria-hidden="true"></li>
-      </ol>
-    </nav>
+  <!-- ============ OPENING: a route is dispatched ============ -->
+  <section class="intro" id="intro" aria-label="RepoDispatch introduction">
+    <svg class="map" id="map" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="streets">
+        <path d="M0 90H1200M0 210H1200M0 330H1200M0 450H1200M0 570H1200M110 0V640M270 0V640M430 0V640M590 0V640M750 0V640M910 0V640M1070 0V640M0 640 640 0M420 640 1060 0"/>
+      </g>
+      <path class="route-base" d="M-40 570H270V450H590V570H750V330H910V450H1070V210H910V90H750"/>
+      <path class="route-live" id="route" d="M-40 570H270V450H590V570H750V330H910V450H1070V210H910V90H750"/>
+      <g class="stops" id="stops">
+        <g transform="translate(270 450)"><circle r="15"/><text y="5">1</text></g>
+        <g transform="translate(590 570)"><circle r="15"/><text y="5">2</text></g>
+        <g transform="translate(910 330)"><circle r="15"/><text y="5">3</text></g>
+        <g transform="translate(1070 210)"><circle r="15"/><text y="5">4</text></g>
+        <g transform="translate(750 90)"><circle r="19"/><text y="6">&#10003;</text></g>
+      </g>
+      <g id="truck" transform="translate(750 90) rotate(180)">
+        <circle class="halo" r="34"/>
+        <rect x="-30" y="-14" width="38" height="28" rx="4" fill="#ff7a1a"/><rect x="10" y="-13" width="20" height="26" rx="6" fill="#f6f3ea"/><rect x="19" y="-9" width="7" height="18" rx="2" fill="#173b36"/>
+        <rect x="-22" y="-5" width="20" height="10" rx="2" fill="#06110f" opacity=".45"/><path d="M30 -9 62 -22V22L30 9Z" fill="#fff3c4" opacity=".28"/>
+      </g>
+    </svg>
+    <div class="intro-copy">
+      <p class="mono live"><i aria-hidden="true"></i>UX case study &middot; RepoDispatch</p>
+      <h1><span class="name"><span>Repo</span><span class="hot">Dispatch</span></span><span class="tagline">Designing a connected workspace for recovery operations</span></h1>
+      <p class="support">Bringing assignments, drivers, routes and field activity together to help dispatchers understand operations and coordinate the next action.</p>
+      <a class="cta" href="#overview">Explore the case study <i aria-hidden="true">&darr;</i></a>
+    </div>
+    <ol class="feed mono" aria-hidden="true"><li>Assignment selected</li><li>Driver chosen</li><li>Route built</li><li>Route dispatched</li></ol>
+    <button type="button" class="replay mono" id="replay">&#8635; Replay</button>
+  </section>
 
-    <main class="cs-main">
+  <div class="ticker" aria-hidden="true"><div><span>Dispatcher &rarr; Assignment &rarr; Driver &rarr; Route &rarr; Recovery &rarr; Reporting &rarr;</span><span>Dispatcher &rarr; Assignment &rarr; Driver &rarr; Route &rarr; Recovery &rarr; Reporting &rarr;</span></div></div>
 
-      <!-- 01 OVERVIEW -->
-      <section class="cs-section cs-hero" id="overview">
-        <img decoding="async" class="cs-mandala" src="assets/mandala-ring.webp" alt="" aria-hidden="true">
-        <p class="cs-kicker enter"><span>01</span>UX case study &middot; RepoDispatch</p>
-        <h1 class="enter is-long">Designing a connected workspace for recovery operations</h1>
-        <p class="cs-intro enter">Bringing assignments, drivers, routes and field activity together to help dispatchers understand operations and coordinate the next action.</p>
-        <dl class="cs-meta enter">
+  <main>
+    <section class="sec cream" id="overview">
+      <div class="wrap">
+        <p class="num">01 <span>Overview</span></p>
+        <h2 class="huge" data-in>Designing a connected workspace for recovery operations</h2>
+        <dl class="meta" data-in>
           <div><dt>Role</dt><dd>Product Designer</dd></div>
           <div><dt>Platform</dt><dd>Web, iOS &amp; Android</dd></div>
           <div><dt>Product</dt><dd>Dispatch for recovery teams</dd></div>
         </dl>
-        <figure class="cs-cover enter" id="cover">
-          <img decoding="async" src="assets/Dispatch%20cover%20image.png" alt="RS Dispatch: dispatch dashboard on a tablet beside the driver app on a phone">
-        </figure>
-        <ol class="cs-phases reveal" aria-label="Dispatch cycle"><li>Dispatcher</li><li>Assignment</li><li>Driver</li><li>Route</li><li>Recovery</li><li>Reporting</li></ol>
-      </section>
+        <figure class="shot" data-mask><img src="assets/Dispatch%20cover%20image.png" alt="RS Dispatch: dispatch dashboard on a tablet beside the driver app on a phone" decoding="async" width="752" height="308"></figure>
+        <ol class="cycle" aria-label="Dispatch cycle" data-in><li>Dispatcher</li><li>Assignment</li><li>Driver</li><li>Route</li><li>Recovery</li><li>Reporting</li></ol>
+      </div>
+    </section>
 
-      <!-- 02 PRODUCT -->
-      <section class="cs-section" id="product">
-        <header class="cs-head reveal"><p class="cs-kicker"><span>02</span>The Product</p><h2>A new dispatch experience, designed from the ground up</h2><p class="cs-lead">RepoDispatch is a focused operational product for repossession teams. It connects the people planning recovery work with the drivers carrying it out in the field.</p></header>
-        <h3 class="cs-sub reveal">Dispatch is a continuous cycle of decisions</h3>
-        <p class="cs-lead reveal">What work is pending? Which drivers are available? Where are they? How should stops be organised? What has happened since the route was dispatched?</p>
-        <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot loaded" style="--ar:16/9">
-                <video src="assets/dispatch/dispatch-video.mp4" poster="assets/Dispatch%20cover%20image.png" controls muted loop playsinline preload="none" aria-label="RepoDispatch product video"></video>
-              </div>
-            </div>
-            <figcaption>RepoDispatch in motion</figcaption>
-          </figure>
-      </section>
-
-      <!-- 03 CHALLENGE -->
-      <section class="cs-section" id="challenge">
-        <header class="cs-head reveal"><p class="cs-kicker"><span>03</span>The Challenge</p><h2>Enough information to decide, without the overload</h2></header>
-        <blockquote class="cs-quote reveal">Design a workspace that supports quick overviews and changing field conditions, giving dispatchers enough information to make decisions without overwhelming them with every operational detail at once.</blockquote>
-        <p class="cs-lead reveal">A decision about one assignment can affect a driver&rsquo;s workload, a route sequence and the field activity that follows. Those relationships are the foundation of the product.</p>
-      </section>
-
-      <!-- 04 ROLE -->
-      <section class="cs-section" id="role">
-        <header class="cs-head reveal"><p class="cs-kicker"><span>04</span>My Role</p><h2>Product Designer, from requirements to interface</h2><p class="cs-lead">My responsibility covered the product journey, from translating operational requirements into information architecture and user flows to designing the interface.</p></header>
-        <ul class="cs-roles">
-          <li class="reveal"><h3>Workflow definition</h3><p>Turning operational requirements into workflows and user flows.</p></li>
-          <li class="reveal"><h3>Navigation and architecture</h3><p>Organising the product into connected workspaces.</p></li>
-          <li class="reveal"><h3>Interaction design</h3><p>Dashboard, live tracking, route planning, driver management and reporting.</p></li>
-          <li class="reveal"><h3>High-fidelity interfaces</h3><p>Designing the screens of the operational product.</p></li>
-          <li class="reveal"><h3>Reusable components</h3><p>Developing the interface language alongside the workflows.</p></li>
-          <li class="reveal"><h3>Prototyping</h3><p>Demonstrating the intended experience.</p></li>
+    <section class="sec night" id="product">
+      <div class="wrap">
+        <p class="num">02 <span>The Product</span></p>
+        <h2 class="huge" data-in>A new dispatch experience, designed from the ground up</h2>
+        <p class="lead" data-in>RepoDispatch is a focused operational product for repossession teams. It connects the people planning recovery work with the drivers carrying it out in the field.</p>
+        <h3 class="sub" data-in>Dispatch is a continuous cycle of decisions</h3>
+        <ul class="asks">
+          <li data-in>What work is pending?</li><li data-in>Which drivers are available?</li><li data-in>Where are they?</li><li data-in>How should stops be organised?</li><li data-in>What has happened since the route was dispatched?</li>
         </ul>
-      </section>
+        <figure class="video" data-mask>
+          <video src="assets/dispatch/dispatch-video.mp4" poster="assets/Dispatch%20cover%20image.png" controls muted loop playsinline preload="none" aria-label="RepoDispatch product video"></video>
+          <figcaption>RepoDispatch in motion</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <!-- 05 RESEARCH -->
-      <section class="cs-section" id="research">
-        <header class="cs-head reveal"><p class="cs-kicker"><span>05</span>Research &amp; Discovery</p><h2>Designing around connected decisions</h2><p class="cs-lead">I started by considering the relationships between drivers, assignments, locations, routes and recovery activity. These could not be treated independently.</p></header>
-        <h3 class="cs-sub reveal">Three questions guided the structure</h3>
-        <div class="cs-grid cs-grid-3">
-          <article class="cs-card reveal"><h3>What is happening now?</h3><p>Give dispatchers an overview of current activity, driver availability and pending work.</p></article>
-          <article class="cs-card reveal"><h3>What needs a decision?</h3><p>Make relevant assignments, route details and operational status easier to identify.</p></article>
-          <article class="cs-card reveal"><h3>What should happen next?</h3><p>Connect information with actions such as reviewing a driver, adjusting a route or dispatching work.</p></article>
-        </div>
-        <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:16/10">
-                <span class="slot-note"><b>Map of drivers, assignments, routes and activity</b><small>assets/dispatch/relationships.jpg &middot; 1600&times;1000</small></span>
-                <img decoding="async" src="assets/dispatch/relationships.jpg" alt="Map of drivers, assignments, routes and activity" loading="lazy">
-              </div>
-            </div>
-            <figcaption>Illustrative: redrawn for this case study.</figcaption>
-          </figure>
-      </section>
+    <section class="sec orange" id="challenge">
+      <div class="wrap">
+        <p class="num">03 <span>The Challenge</span></p>
+        <h2 class="huge" data-in>Enough information to decide, without the overload</h2>
+        <blockquote data-in>Design a workspace that supports quick overviews and changing field conditions, giving dispatchers enough information to make decisions without overwhelming them with every operational detail at once.</blockquote>
+        <ol class="chain" data-in><li>An assignment</li><li>A driver&rsquo;s workload</li><li>A route sequence</li><li>Field activity</li></ol>
+        <p class="lead" data-in>A decision about one assignment can affect a driver&rsquo;s workload, a route sequence and the field activity that follows. Those relationships are the foundation of the product.</p>
+      </div>
+    </section>
 
-      <!-- 06 PROCESS -->
-      <section class="cs-section" id="process">
-        <header class="cs-head reveal"><p class="cs-kicker"><span>06</span>Design Process</p><h2>From requirements to interface</h2></header>
-        <ol class="cs-timeline">
-          <li><div class="cs-step reveal"><h3>Understand</h3><p>Clarify operational requirements, user responsibilities and the information needed at each stage.</p></div></li>
-          <li><div class="cs-step reveal"><h3>Structure</h3><p>Organise the product into connected areas with clear ownership of information and actions.</p></div></li>
-          <li><div class="cs-step reveal"><h3>Map user flows</h3><p>Define how users move from reviewing work to assigning, planning, dispatching and monitoring it.</p></div>
-            <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:16/10">
-                <span class="slot-note"><b>User flows</b><small>assets/dispatch/user-flows.png &middot; 1600&times;1000</small></span>
-                <img decoding="async" src="assets/dispatch/user-flows.png" alt="User flows" loading="lazy">
-              </div>
-            </div>
-            <figcaption>Illustrative: redrawn for this case study.</figcaption>
-          </figure></li>
-          <li><div class="cs-step reveal"><h3>Explore wireframes</h3><p>Establish hierarchy and screen relationships before investing in detailed visual design.</p></div>
-            <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:16/10">
-                <span class="slot-note"><b>Wireframes</b><small>assets/dispatch/wireframes.png &middot; 1600&times;1000</small></span>
-                <img decoding="async" src="assets/dispatch/wireframes.png" alt="Wireframes" loading="lazy">
-              </div>
-            </div>
-            <figcaption>Illustrative: redrawn for this case study.</figcaption>
-          </figure></li>
-          <li><div class="cs-step reveal"><h3>Design and prototype</h3><p>Develop interfaces, reusable patterns and interactions that demonstrate the intended experience.</p></div>
-            <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:16/10">
-                <span class="slot-note"><b>Prototype</b><small>assets/dispatch/prototype.png &middot; 1440&times;900</small></span>
-                <img decoding="async" src="assets/dispatch/prototype.png" alt="Prototype" loading="lazy">
-              </div>
-            </div>
-            <figcaption>Illustrative: redrawn for this case study.</figcaption>
-          </figure></li>
-          <li><div class="cs-step reveal"><h3>Validate and refine</h3><p>Review the design against requirements, discuss feedback and refine key interactions.</p></div></li>
+    <section class="sec cream" id="role">
+      <div class="wrap">
+        <p class="num">04 <span>My Role</span></p>
+        <h2 class="huge" data-in>Product Designer, from requirements to interface</h2>
+        <p class="lead" data-in>My responsibility covered the product journey, from translating operational requirements into information architecture and user flows to designing the interface.</p>
+        <ul class="cards three numbered">
+          <li data-in><h4>Workflow definition</h4><p>Turning operational requirements into workflows and user flows.</p></li>
+          <li data-in><h4>Navigation and architecture</h4><p>Organising the product into connected workspaces.</p></li>
+          <li data-in><h4>Interaction design</h4><p>Dashboard, live tracking, route planning, driver management and reporting.</p></li>
+          <li data-in><h4>High-fidelity interfaces</h4><p>Designing the screens of the operational product.</p></li>
+          <li data-in><h4>Reusable components</h4><p>Developing the interface language alongside the workflows.</p></li>
+          <li data-in><h4>Prototyping</h4><p>Demonstrating the intended experience.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec night grid-bg" id="research">
+      <div class="wrap">
+        <p class="num">05 <span>Research &amp; Discovery</span></p>
+        <h2 class="huge" data-in>Designing around connected decisions</h2>
+        <p class="lead" data-in>I started by considering the relationships between drivers, assignments, locations, routes and recovery activity. These could not be treated independently.</p>
+        <h3 class="sub" data-in>Three questions guided the structure</h3>
+        <ul class="cards three">
+          <li data-in><h4>What is happening now?</h4><p>Give dispatchers an overview of current activity, driver availability and pending work.</p></li>
+          <li data-in><h4>What needs a decision?</h4><p>Make relevant assignments, route details and operational status easier to identify.</p></li>
+          <li data-in><h4>What should happen next?</h4><p>Connect information with actions such as reviewing a driver, adjusting a route or dispatching work.</p></li>
+        </ul>
+        <figure class="shot" data-mask><img src="assets/dispatch/relationships.jpg" alt="Map of drivers, assignments, routes and activity" loading="lazy" decoding="async" width="1600" height="1000"><figcaption>Illustrative: redrawn for this case study.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec cream" id="process">
+      <div class="wrap">
+        <p class="num">06 <span>Design Process</span></p>
+        <h2 class="huge" data-in>From requirements to interface</h2>
+        <ol class="timeline" id="timeline">
+          <li><div data-in><h3>Understand</h3><p>Clarify operational requirements, user responsibilities and the information needed at each stage.</p></div></li>
+          <li><div data-in><h3>Structure</h3><p>Organise the product into connected areas with clear ownership of information and actions.</p></div></li>
+          <li><div data-in><h3>Map user flows</h3><p>Define how users move from reviewing work to assigning, planning, dispatching and monitoring it.</p></div>
+            <figure class="shot" data-mask><img src="assets/dispatch/user-flows.png" alt="User flows" loading="lazy" decoding="async" width="1600" height="1000"><figcaption>Illustrative: redrawn for this case study.</figcaption></figure></li>
+          <li><div data-in><h3>Explore wireframes</h3><p>Establish hierarchy and screen relationships before investing in detailed visual design.</p></div>
+            <figure class="shot" data-mask><img src="assets/dispatch/wireframes.png" alt="Wireframes" loading="lazy" decoding="async" width="1600" height="1000"><figcaption>Illustrative: redrawn for this case study.</figcaption></figure></li>
+          <li><div data-in><h3>Design and prototype</h3><p>Develop interfaces, reusable patterns and interactions that demonstrate the intended experience.</p></div>
+            <figure class="shot" data-mask><img src="assets/dispatch/prototype.png" alt="Prototype" loading="lazy" decoding="async" width="1600" height="1000"><figcaption>Illustrative: redrawn for this case study.</figcaption></figure></li>
+          <li><div data-in><h3>Validate and refine</h3><p>Review the design against requirements, discuss feedback and refine key interactions.</p></div></li>
         </ol>
-        <h3 class="cs-sub reveal">Give each workspace a clear purpose</h3>
-        <ul class="cs-chips reveal"><li>Dashboard</li><li>Live Tracking</li><li>Route Builder</li><li>Driver Management</li><li>Reports &amp; History</li></ul>
-      </section>
+        <h3 class="sub" data-in>Give each workspace a clear purpose</h3>
+        <ul class="chips" data-in><li>Dashboard</li><li>Live Tracking</li><li>Route Builder</li><li>Driver Management</li><li>Reports &amp; History</li></ul>
+      </div>
+    </section>
 
-      <!-- 07 FEATURES -->
-      <section class="cs-section" id="features">
-        <header class="cs-head reveal"><p class="cs-kicker"><span>07</span>Key Features</p><h2>Five workspaces and a driver app</h2></header>
-
-        <article class="cs-feature">
-          <div class="cs-feature-copy reveal"><p class="cs-tag">Dashboard</p><h3>Everything happening in the field, in one place</h3>
-            <p>An entry point into daily operations, organised around signals such as active drivers, pending work, LPR matches, recovered vehicles, driver status and live field activity.</p></div>
-          <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:1549/1015">
-                <span class="slot-note"><b>Operations dashboard</b><small>assets/dispatch/dashboard.jpg &middot; 1440&times;900</small></span>
-                <img decoding="async" src="assets/dispatch/dashboard.jpg" alt="Operations dashboard" loading="lazy">
-              </div>
-            </div>
-            
-          </figure>
-          <div class="cs-grid cs-grid-3">
-            <article class="cs-card reveal"><h3>Start with an overview</h3><p>Dispatchers should understand the current picture before opening individual records.</p></article>
-            <article class="cs-card reveal"><h3>Keep related information together</h3><p>Driver status means more when viewed alongside assignments and location.</p></article>
-            <article class="cs-card reveal"><h3>Provide a path into detail</h3><p>The dashboard should lead into the relevant workflow when something needs attention.</p></article>
-          </div>
-        </article>
-
-        <article class="cs-feature">
-          <div class="cs-feature-copy reveal"><p class="cs-tag">Live field tracking</p><h3>A location becomes useful when it explains the work</h3>
-            <p>Selecting a driver connects the map with details such as current status, assigned route, next stop, ETA and remaining stops.</p></div>
-          <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:1536/1024">
-                <span class="slot-note"><b>Live tracking map with driver details</b><small>assets/dispatch/live-tracking.jpg &middot; 1440&times;900</small></span>
-                <img decoding="async" src="assets/dispatch/live-tracking.jpg" alt="Live tracking map with driver details" loading="lazy">
-              </div>
-            </div>
-            
-          </figure>
-          <div class="cs-grid cs-grid-4">
-            <article class="cs-card reveal"><h3>Current position</h3><p>Where is the driver now?</p></article>
-            <article class="cs-card reveal"><h3>Operational status</h3><p>What are they currently doing?</p></article>
-            <article class="cs-card reveal"><h3>Route context</h3><p>Which route and next stop are theirs?</p></article>
-            <article class="cs-card reveal"><h3>Remaining work</h3><p>What activity is still ahead?</p></article>
-          </div>
-        </article>
-
-        <article class="cs-feature">
-          <div class="cs-feature-copy reveal"><p class="cs-tag">Route builder</p><h3>Connecting planning with execution</h3>
-            <p>A map-based workspace where dispatchers plan, review and dispatch, seeing stops alongside location, proximity and relevant LPR information.</p>
-            <ul class="cs-chips"><li>Select driver</li><li>Review stops</li><li>Build route</li><li>Optimise</li><li>Adjust</li><li>Save &amp; dispatch</li></ul></div>
-          <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:1536/1024">
-                <span class="slot-note"><b>Route Builder</b><small>assets/dispatch/route-builder.jpg &middot; 1440&times;900</small></span>
-                <img decoding="async" src="assets/dispatch/route-builder.jpg" alt="Route Builder" loading="lazy">
-              </div>
-            </div>
-            
-          </figure>
-          <div class="cs-grid cs-grid-2">
-            <article class="cs-card reveal"><h3>Establish responsibility</h3><p>Keep the selected driver visible so users know who the route is for.</p></article>
-            <article class="cs-card reveal"><h3>Connect the list with the map</h3><p>Relate the stop sequence to its geographic arrangement.</p></article>
-            <article class="cs-card reveal"><h3>Support deliberate adjustments</h3><p>Let dispatchers inspect the proposed route and change it before dispatching.</p></article>
-            <article class="cs-card reveal"><h3>Make commitment clear</h3><p>Distinguish preparing a route from saving and dispatching the final plan.</p></article>
-          </div>
-          <div class="cs-card reveal"><h3>Why keep manual review in the workflow?</h3><p>Route optimisation can support planning, but the dispatcher still needs to assess the arrangement against operational context. Optimisation is an input to the decision, so the route can be reviewed before work is committed to the field.</p></div>
-        </article>
-
-        <article class="cs-feature">
-          <div class="cs-feature-copy reveal"><p class="cs-tag">Driver management</p><h3>Understand availability alongside current activity</h3>
-            <p>A consistent view of the field team, organised by status, showing each driver&rsquo;s current location, assigned route and last update.</p>
-            <ul class="cs-chips"><li>Active</li><li>On break</li><li>Offline</li></ul></div>
-          <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:1536/1024">
-                <span class="slot-note"><b>Driver Management list</b><small>assets/dispatch/driver-management.jpg &middot; 1440&times;900</small></span>
-                <img decoding="async" src="assets/dispatch/driver-management.jpg" alt="Driver Management list" loading="lazy">
-              </div>
-            </div>
-            
-          </figure>
-          <p class="cs-lead reveal">A driver list becomes more useful when it explains availability and responsibility: who is ready for new work, who is already following a route and who is unavailable.</p>
-        </article>
-
-        <article class="cs-feature">
-          <div class="cs-feature-copy reveal"><p class="cs-tag">Reports &amp; history</p><h3>Turn completed activity into a reviewable record</h3>
-            <p>Live tracking shows what is happening now. Reporting helps teams understand what happened across completed work.</p></div>
-          <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:1536/1024">
-                <span class="slot-note"><b>Reports and History</b><small>assets/dispatch/reports.jpg &middot; 1440&times;900</small></span>
-                <img decoding="async" src="assets/dispatch/reports.jpg" alt="Reports and History" loading="lazy">
-              </div>
-            </div>
-            
-          </figure>
-          <div class="cs-grid cs-grid-3">
-            <article class="cs-card reveal"><h3>Review individual activity</h3><p>Inspect the details of a particular driver, route or outcome.</p></article>
-            <article class="cs-card reveal"><h3>Understand activity in context</h3><p>Relate completed work to when and where it happened.</p></article>
-            <article class="cs-card reveal"><h3>Move between summary and detail</h3><p>Start with an overview, then examine the records behind it.</p></article>
-          </div>
-        </article>
-        <article class="cs-feature">
-          <div class="cs-feature-copy reveal"><p class="cs-tag">Driver app</p><h3>The same route, from the driver&rsquo;s side</h3>
-            <p>The route a dispatcher builds arrives on the driver&rsquo;s phone as a short list of stops. Each stop opens to the details needed on the spot, and a status update takes a few taps.</p></div>
-          <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:1600/1000">
-                <span class="slot-note"><b>Driver app screens</b><small>assets/dispatch/driver-app.png</small></span>
-                <img decoding="async" src="assets/dispatch/driver-app.png" alt="Driver app: assigned route, stop details and status update" loading="lazy">
-              </div>
-            </div>
-            <figcaption>Concept screens with sample data.</figcaption>
-          </figure>
-          <div class="cs-grid cs-grid-3">
-            <article class="cs-card reveal"><h3>One list, one next step</h3><p>Today&rsquo;s stops in order, with a single clear action to start.</p></article>
-            <article class="cs-card reveal"><h3>Details at the stop</h3><p>Vehicle, location and navigation together, so nothing is looked up elsewhere.</p></article>
-            <article class="cs-card reveal"><h3>Quick status updates</h3><p>Preset outcomes with an optional note and photo, sent straight back to the dispatcher.</p></article>
-          </div>
-        </article>
-      </section>
-
-      <!-- 08 FINAL DESIGNS -->
-      <section class="cs-section" id="designs">
-        <header class="cs-head reveal"><p class="cs-kicker"><span>08</span>Final Designs</p><h2>Consistency built in as the product grows</h2><p class="cs-lead">Because RepoDispatch was built from scratch, I developed the interface language alongside the workflows, with reusable patterns for dense data, map interactions, forms and status changes.</p></header>
-        <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:3/2">
-                <span class="slot-note"><b>Final product</b><small>assets/dispatch/final-photo.jpg</small></span><img decoding="async" src="assets/dispatch/final-photo.jpg" alt="Dispatch driver holding the RS Dispatch app in the field" loading="lazy">
-              </div>
-            </div>
-            
-          </figure>
-        <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:1672/941">
-                <span class="slot-note"><b>Component sheet: type, buttons, status, tables, inputs, map controls</b><small>assets/dispatch/components.jpg &middot; 1600&times;1000</small></span>
-                <img decoding="async" src="assets/dispatch/components.jpg" alt="Component sheet: type, buttons, status, tables, inputs, map controls" loading="lazy">
-              </div>
-            </div>
-            <figcaption>Interface components</figcaption>
-          </figure>
-        <div class="cs-grid cs-grid-3">
-          <article class="cs-card reveal"><h3>Typography and hierarchy</h3><p>Clear differences between headings, operational values, supporting information and body content.</p></article>
-          <article class="cs-card reveal"><h3>Actions and buttons</h3><p>A consistent distinction between primary, secondary and contextual actions.</p></article>
-          <article class="cs-card reveal"><h3>Status indicators</h3><p>Labels combined with colour so status stays understandable.</p></article>
-          <article class="cs-card reveal"><h3>Tables and forms</h3><p>Consistent spacing, alignment, labels and interaction patterns.</p></article>
-          <article class="cs-card reveal"><h3>Map controls and markers</h3><p>Location tools that stay visually related to the rest of the application.</p></article>
-          <article class="cs-card reveal"><h3>Cards, navigation and modals</h3><p>Repeatable structures that support new screens.</p></article>
+    <!-- ============ 07 FEATURES ============ -->
+    <div id="features">
+      <section class="sec night">
+        <div class="wrap">
+          <p class="num">07 <span>Key Features</span></p>
+          <h2 class="huge" data-in>Five workspaces and a driver app</h2>
         </div>
       </section>
 
-      <!-- 09 OUTCOME -->
-      <section class="cs-section" id="outcome">
-        <header class="cs-head reveal"><p class="cs-kicker"><span>09</span>Outcome &amp; Learnings</p><h2>From a blank canvas to a connected dispatch experience</h2><p class="cs-lead">The design brought operational overview, live tracking, route planning, driver management and reporting into one connected product structure.</p></header>
-        <div class="cs-learning reveal">
-          <img decoding="async" src="assets/lotus-divider.webp" alt="" aria-hidden="true">
-          <h3>Operational products require thinking between screens.</h3>
-          <p>An assignment affects a route. A route affects a driver&rsquo;s activity. Field activity creates information dispatchers need to monitor and review. The most valuable design work was making those relationships understandable.</p>
-        </div>
-                <figure class="shot shot-plain reveal">
-            <div class="frame">
-              <div class="slot" style="--ar:1600/1000">
-                <span class="slot-note"><b>Connected cycle</b><small>assets/dispatch/connected-cycle.png</small></span>
-                <img decoding="async" src="assets/dispatch/connected-cycle.png" alt="Dispatcher, driver app, live tracking and reports as one connected cycle" loading="lazy">
-              </div>
-            </div>
-            <figcaption>Illustrative: redrawn for this case study.</figcaption>
-          </figure>
-        <div class="cs-card reveal"><h3>What I would measure next</h3><p>The time to prepare, assign and dispatch a route, the effort needed to locate relevant information, and usability issues encountered during operational tasks.</p></div>
-        <a class="cs-next reveal" href="creative.html">
-          <span>Next project</span><b>Designs That Make an Impact</b><small>Open Work 03 &rarr;</small>
-        </a>
-        <div class="cs-actions reveal">
-          <a href="reposystems.html" class="btn btn-ghost">&larr; RepoSystems case study</a>
-          <a href="contact.html" class="btn btn-gold">Let&rsquo;s talk <i>&#8599;</i></a>
-        </div>
+      <section class="sec feature teal">
+        <div class="wrap"><span class="ghost" aria-hidden="true">01</span><p class="tag">Dashboard</p><h3 class="title" data-in>Everything happening in the field, in one place</h3>
+          <p class="lead" data-in>An entry point into daily operations, organised around signals such as active drivers, pending work, LPR matches, recovered vehicles, driver status and live field activity.</p></div>
+        <div class="stage"><div class="device" data-tilt><img src="assets/dispatch/dashboard.jpg" alt="Operations dashboard" loading="lazy" decoding="async" width="1549" height="1015"></div></div>
+        <div class="wrap"><ul class="cards three">
+          <li data-in><h4>Start with an overview</h4><p>Dispatchers should understand the current picture before opening individual records.</p></li>
+          <li data-in><h4>Keep related information together</h4><p>Driver status means more when viewed alongside assignments and location.</p></li>
+          <li data-in><h4>Provide a path into detail</h4><p>The dashboard should lead into the relevant workflow when something needs attention.</p></li>
+        </ul></div>
       </section>
-    </main>
-  </div>
 
-  <footer class="cs-foot">Vikas Yadav &middot; UI/UX &amp; Product Designer &middot; Thane, Mumbai</footer>
-  <script src="js/cursor.js"></script>
-  <script src="js/case.js"></script>
-  <script src="js/case-fx.js"></script>
+      <section class="sec feature night grid-bg">
+        <div class="wrap"><span class="ghost" aria-hidden="true">02</span><p class="tag">Live field tracking</p><h3 class="title" data-in>A location becomes useful when it explains the work</h3>
+          <p class="lead" data-in>Selecting a driver connects the map with details such as current status, assigned route, next stop, ETA and remaining stops.</p></div>
+        <div class="stage"><div class="device" data-tilt><img src="assets/dispatch/live-tracking.jpg" alt="Live tracking map with driver details" loading="lazy" decoding="async" width="1536" height="1024"></div></div>
+        <div class="wrap"><ul class="cards four">
+          <li data-in><h4>Current position</h4><p>Where is the driver now?</p></li>
+          <li data-in><h4>Operational status</h4><p>What are they currently doing?</p></li>
+          <li data-in><h4>Route context</h4><p>Which route and next stop are theirs?</p></li>
+          <li data-in><h4>Remaining work</h4><p>What activity is still ahead?</p></li>
+        </ul></div>
+      </section>
+
+      <section class="sec feature cream">
+        <div class="wrap"><span class="ghost" aria-hidden="true">03</span><p class="tag">Route builder</p><h3 class="title" data-in>Connecting planning with execution</h3>
+          <p class="lead" data-in>A map-based workspace where dispatchers plan, review and dispatch, seeing stops alongside location, proximity and relevant LPR information.</p>
+          <ol class="chain" data-in><li>Select driver</li><li>Review stops</li><li>Build route</li><li>Optimise</li><li>Adjust</li><li>Save &amp; dispatch</li></ol></div>
+        <div class="stage"><div class="device" data-tilt><img src="assets/dispatch/route-builder.jpg" alt="Route Builder" loading="lazy" decoding="async" width="1536" height="1024"></div></div>
+        <div class="wrap"><ul class="cards two-up">
+          <li data-in><h4>Establish responsibility</h4><p>Keep the selected driver visible so users know who the route is for.</p></li>
+          <li data-in><h4>Connect the list with the map</h4><p>Relate the stop sequence to its geographic arrangement.</p></li>
+          <li data-in><h4>Support deliberate adjustments</h4><p>Let dispatchers inspect the proposed route and change it before dispatching.</p></li>
+          <li data-in><h4>Make commitment clear</h4><p>Distinguish preparing a route from saving and dispatching the final plan.</p></li>
+        </ul>
+          <div class="why" data-in><h4>Why keep manual review in the workflow?</h4><p>Route optimisation can support planning, but the dispatcher still needs to assess the arrangement against operational context. Optimisation is an input to the decision, so the route can be reviewed before work is committed to the field.</p></div></div>
+      </section>
+
+      <section class="sec feature orange">
+        <div class="wrap"><span class="ghost" aria-hidden="true">04</span><p class="tag">Driver management</p><h3 class="title" data-in>Understand availability alongside current activity</h3>
+          <p class="lead" data-in>A consistent view of the field team, organised by status, showing each driver&rsquo;s current location, assigned route and last update.</p>
+          <ul class="chips status" data-in><li>Active</li><li>On break</li><li>Offline</li></ul></div>
+        <div class="stage"><div class="device" data-tilt><img src="assets/dispatch/driver-management.jpg" alt="Driver Management list" loading="lazy" decoding="async" width="1536" height="1024"></div></div>
+        <div class="wrap"><p class="lead" data-in>A driver list becomes more useful when it explains availability and responsibility: who is ready for new work, who is already following a route and who is unavailable.</p></div>
+      </section>
+
+      <section class="sec feature night">
+        <div class="wrap"><span class="ghost" aria-hidden="true">05</span><p class="tag">Reports &amp; history</p><h3 class="title" data-in>Turn completed activity into a reviewable record</h3>
+          <p class="lead" data-in>Live tracking shows what is happening now. Reporting helps teams understand what happened across completed work.</p></div>
+        <div class="stage"><div class="device" data-tilt><img src="assets/dispatch/reports.jpg" alt="Reports and History" loading="lazy" decoding="async" width="1536" height="1024"></div></div>
+        <div class="wrap"><ul class="cards three">
+          <li data-in><h4>Review individual activity</h4><p>Inspect the details of a particular driver, route or outcome.</p></li>
+          <li data-in><h4>Understand activity in context</h4><p>Relate completed work to when and where it happened.</p></li>
+          <li data-in><h4>Move between summary and detail</h4><p>Start with an overview, then examine the records behind it.</p></li>
+        </ul></div>
+      </section>
+
+      <section class="sec feature teal">
+        <div class="wrap"><span class="ghost" aria-hidden="true">06</span><p class="tag">Driver app</p><h3 class="title" data-in>The same route, from the driver&rsquo;s side</h3>
+          <p class="lead" data-in>The route a dispatcher builds arrives on the driver&rsquo;s phone as a short list of stops. Each stop opens to the details needed on the spot, and a status update takes a few taps.</p></div>
+        <div class="wrap"><figure class="shot" data-mask><img src="assets/dispatch/driver-app.png" alt="Driver app: assigned route, stop details and status update" loading="lazy" decoding="async" width="1600" height="1000"><figcaption>Concept screens with sample data.</figcaption></figure>
+          <ul class="cards three">
+            <li data-in><h4>One list, one next step</h4><p>Today&rsquo;s stops in order, with a single clear action to start.</p></li>
+            <li data-in><h4>Details at the stop</h4><p>Vehicle, location and navigation together, so nothing is looked up elsewhere.</p></li>
+            <li data-in><h4>Quick status updates</h4><p>Preset outcomes with an optional note and photo, sent straight back to the dispatcher.</p></li>
+          </ul></div>
+      </section>
+    </div>
+
+    <section class="sec cream" id="designs">
+      <div class="wrap">
+        <p class="num">08 <span>Final Designs</span></p>
+        <h2 class="huge" data-in>Consistency built in as the product grows</h2>
+        <p class="lead" data-in>Because RepoDispatch was built from scratch, I developed the interface language alongside the workflows, with reusable patterns for dense data, map interactions, forms and status changes.</p>
+        <figure class="shot" data-mask><img src="assets/dispatch/final-photo.jpg" alt="Dispatch driver holding the RS Dispatch app in the field" loading="lazy" decoding="async" width="1536" height="1024"></figure>
+        <figure class="shot" data-mask><img src="assets/dispatch/components.jpg" alt="Component sheet: type, buttons, status, tables, inputs, map controls" loading="lazy" decoding="async" width="1672" height="941"><figcaption>Interface components</figcaption></figure>
+        <ul class="cards three">
+          <li data-in><h4>Typography and hierarchy</h4><p>Clear differences between headings, operational values, supporting information and body content.</p></li>
+          <li data-in><h4>Actions and buttons</h4><p>A consistent distinction between primary, secondary and contextual actions.</p></li>
+          <li data-in><h4>Status indicators</h4><p>Labels combined with colour so status stays understandable.</p></li>
+          <li data-in><h4>Tables and forms</h4><p>Consistent spacing, alignment, labels and interaction patterns.</p></li>
+          <li data-in><h4>Map controls and markers</h4><p>Location tools that stay visually related to the rest of the application.</p></li>
+          <li data-in><h4>Cards, navigation and modals</h4><p>Repeatable structures that support new screens.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec night grid-bg" id="outcome">
+      <div class="wrap">
+        <p class="num">09 <span>Outcome &amp; Learnings</span></p>
+        <h2 class="huge" data-in>From a blank canvas to a <em>connected dispatch experience</em></h2>
+        <p class="lead" data-in>The design brought operational overview, live tracking, route planning, driver management and reporting into one connected product structure.</p>
+        <div class="closing" data-in><h3>Operational products require thinking between screens.</h3><p>An assignment affects a route. A route affects a driver&rsquo;s activity. Field activity creates information dispatchers need to monitor and review. The most valuable design work was making those relationships understandable.</p></div>
+        <figure class="shot" data-mask><img src="assets/dispatch/connected-cycle.png" alt="Dispatcher, driver app, live tracking and reports as one connected cycle" loading="lazy" decoding="async" width="1600" height="1000"><figcaption>Illustrative: redrawn for this case study.</figcaption></figure>
+        <div class="why dark" data-in><h4>What I would measure next</h4><p>The time to prepare, assign and dispatch a route, the effort needed to locate relevant information, and usability issues encountered during operational tasks.</p></div>
+        <a class="next" href="creative.html" data-in><span class="mono">Next project</span><b>Designs That Make an Impact</b><i aria-hidden="true">&rarr;</i></a>
+        <p class="actions"><a href="reposystems.html">&larr; RepoSystems case study</a><a class="solid" href="contact.html">Let&rsquo;s talk &#8599;</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">Vikas Yadav &middot; UI/UX &amp; Product Designer &middot; Thane, Mumbai</footer>
+  <script src="js/dispatch.js"></script>
 </body>
 </html>
