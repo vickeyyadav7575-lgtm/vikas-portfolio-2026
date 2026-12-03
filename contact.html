@@ -42,8 +42,9 @@
     </header>
 
     <div class="ct-main">
-      <!-- EDIT: data-email is where the form's message is addressed -->
-      <form class="ct-form enter" id="form" data-email="vickeyyadav7575@gmail.com">
+      <!-- EDIT: data-email receives the form by email; data-whatsapp is the WhatsApp number with country code -->
+      <form class="ct-form enter" id="form" data-email="vickeyyadav7575@gmail.com" data-whatsapp="918369222826">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <label><span>Name</span><input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>
         <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
         <label><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></label>
@@ -59,7 +60,8 @@
         <label><span>Timeline <em>(optional)</em></span><input name="timeline" type="text" placeholder="When would you like to start?"></label>
         <label class="ct-wide"><span>Message</span><textarea name="message" rows="5" placeholder="Tell me about your idea" required></textarea></label>
         <div class="ct-wide ct-send">
-          <button type="submit" class="btn btn-gold">Send message <i aria-hidden="true">&#8599;</i></button>
+          <div class="ct-buttons"><button type="submit" class="btn btn-gold">Send message <i aria-hidden="true">&#8599;</i></button>
+            <button type="button" class="btn btn-ghost" id="waSend">Send on WhatsApp</button></div>
           <p id="status" role="status"></p>
         </div>
       </form>

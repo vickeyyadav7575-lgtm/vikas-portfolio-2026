@@ -65,3 +65,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ct-ring, .ct-shell { animation: none; }
 }
+
+.ct-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.ct-send #status a { color: var(--gold-2); text-decoration: underline; }
+.ct-form button:disabled { opacity: .6; }
