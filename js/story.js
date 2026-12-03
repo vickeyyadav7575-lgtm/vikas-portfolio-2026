@@ -198,7 +198,7 @@
     const target = location.hash.slice(1);
     const nav0 = performance.getEntriesByType("navigation")[0];
     const refreshed = !!nav0 && nav0.type === "reload";   // a refresh replays the intro
-    if ((target && document.getElementById(target)) || (seen && !refreshed)) { skipIntro(); return; }
+    if ((target && document.getElementById(target)) || (seen && !refreshed && !window.fromOutside)) { skipIntro(); return; }
     done = true; mark();
     finishLoader();
   });
