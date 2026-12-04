@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>/* a refresh always starts again at the top of the page */history.scrollRestoration="manual";(function(){var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)})})();</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' mailto:">
+  <script src="js/boot.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Vikas Yadav</title>
   <meta name="description" content="Contact Vikas Yadav, UI/UX and Product Designer in Thane, Mumbai.">
@@ -45,9 +46,9 @@
       <!-- EDIT: data-email receives the form by email; data-whatsapp is the WhatsApp number with country code -->
       <form class="ct-form enter" id="form" data-email="vickeyyadav7575@gmail.com" data-whatsapp="918369222826">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-        <label><span>Name</span><input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>
-        <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-        <label><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></label>
+        <label><span>Name</span><input name="name" maxlength="100" type="text" autocomplete="name" placeholder="Your full name" required></label>
+        <label><span>Email</span><input name="email" maxlength="254" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label><span>Phone <em>(optional)</em></span><input name="phone" maxlength="20" type="tel" autocomplete="tel" placeholder="Your phone number"></label>
         <label><span>What do you need?</span>
           <select name="need">
             <option value="">Choose one&hellip;</option>
@@ -56,9 +57,9 @@
             <option>Dashboard design</option>
             <option>Something else</option>
           </select></label>
-        <label><span>Company or product <em>(optional)</em></span><input name="company" type="text" autocomplete="organization" placeholder="Where do you work?"></label>
-        <label><span>Timeline <em>(optional)</em></span><input name="timeline" type="text" placeholder="When would you like to start?"></label>
-        <label class="ct-wide"><span>Message</span><textarea name="message" rows="5" placeholder="Tell me about your idea" required></textarea></label>
+        <label><span>Company or product <em>(optional)</em></span><input name="company" maxlength="150" type="text" autocomplete="organization" placeholder="Where do you work?"></label>
+        <label><span>Timeline <em>(optional)</em></span><input name="timeline" maxlength="100" type="text" placeholder="When would you like to start?"></label>
+        <label class="ct-wide"><span>Message</span><textarea name="message" maxlength="3000" rows="5" placeholder="Tell me about your idea" required></textarea></label>
         <div class="ct-wide ct-send">
           <div class="ct-buttons"><button type="submit" class="btn btn-gold">Send message <i aria-hidden="true">&#8599;</i></button>
             <button type="button" class="btn btn-ghost" id="waSend">Send on WhatsApp</button></div>

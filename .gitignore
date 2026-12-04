@@ -6,3 +6,16 @@ desktop.ini
 *.log
 behance-banner/
 resume/
+
+# never publish secrets, backups or private files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.bak
+*.zip
+*.docx
+node_modules/
+SECURITY_AUDIT_REPORT.md

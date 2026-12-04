@@ -1,0 +1,1 @@
+/* a refresh always starts again at the top of the page */history.scrollRestoration="manual";(function(){var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)})})();
