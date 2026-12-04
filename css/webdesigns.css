@@ -17,3 +17,5 @@
 .wd-meta i { font-style: normal; display: inline-block; transition: transform .3s; }
 .wd-card:hover .wd-meta i { transform: translate(3px, -3px); }
 @media (max-width: 900px) { .wd-layout .cs-toc { display: none; } }
+#concepts .cs-head { margin-bottom: clamp(28px, 3vw, 44px); }
+#concepts .cs-head p { margin-top: 14px; max-width: 62ch; color: #aab6cb; line-height: 1.6; }
