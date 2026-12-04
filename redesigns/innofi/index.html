@@ -10,16 +10,16 @@
   <meta property="og:title" content="InnoFi homepage: a concept redesign by Vikas Yadav">
   <meta property="og:description" content="An unofficial redesign concept for the InnoFi Auto Finance homepage.">
   <meta property="og:url" content="https://vickeyyadav7575-lgtm.github.io/vikas-portfolio-2026/redesigns/innofi/">
-  <meta property="og:image" content="https://vickeyyadav7575-lgtm.github.io/vikas-portfolio-2026/redesigns/innofi/preview.jpg">
+  <meta property="og:image" content="https://vickeyyadav7575-lgtm.github.io/vikas-portfolio-2026/redesigns/innofi/preview.jpg?v=2">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="756">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2A66F0">
+  <meta name="theme-color" content="#060A1C">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -41,96 +41,112 @@
     <a href="#help">Customer help</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="btn btn-white nav-pay" href="https://innofi.com/customer-login" target="_blank" rel="noopener">Make a payment</a>
+  <a class="btn btn-blue btn-sm" href="https://innofi.com/customer-login" target="_blank" rel="noopener">Make a payment</a>
   <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
 </header>
 
 <main id="main">
 
   <section class="hero" id="top">
+    <canvas id="trails" aria-hidden="true"></canvas>
     <div class="hero-copy">
       <h1><span>From the lot to</span> <span>the road, faster.</span></h1>
-      <p>InnoFi finances cars for credit-challenged buyers through partner dealers. Decisions take minutes, and paperwork gets done on a phone.</p>
-      <div class="hero-cta">
-        <a class="btn btn-yellow" href="#contact">Partner with us</a>
-        <a class="btn btn-line" href="#how">See how it works</a>
+      <p>Car financing for credit-challenged buyers, through the dealers they already visit.</p>
+      <div class="cta">
+        <a class="btn btn-blue" href="#contact">Partner with us</a>
+        <a class="btn btn-glass" href="#how">See how it works</a>
       </div>
     </div>
 
-    <div class="scene">
-      <svg class="scene-bg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <path fill="#5E90FB" d="M0 190 130 120 220 160 360 60 470 140 560 110 700 190 830 130 930 165 1080 40 1210 130 1300 95 1440 170V300H0Z"/>
-        <path fill="#1E4FD0" d="M0 230C200 190 420 215 640 222S1100 190 1440 225V800H0Z"/>
-        <path fill="#1B2550" d="M700 216H740L1500 800H-60Z"/>
-        <path fill="#fff" d="M702 216H704.500L20 800H-20ZM735.500 216H738L1460 800H1420Z"/>
-        <g id="dashes" fill="#FFCB2E"></g>
-      </svg>
-
-      <figure class="board board-l">
-        <img src="https://images.unsplash.com/photo-1794208709907-d34f3540d076?w=900&h=620&fit=crop&crop=faces&q=75&auto=format" width="900" height="620" alt="A smiling driver in the front seat of a silver car">
-      </figure>
-      <figure class="board board-r">
-        <img src="https://images.unsplash.com/photo-1727893512947-8bdc773ceb02?w=900&h=620&fit=crop&q=75&auto=format" width="900" height="620" alt="A car key being handed to its new owner">
-      </figure>
-
-      <div class="phone" role="group" aria-label="Example of the phone paperwork step. Try it.">
+    <div class="rig" id="rig">
+      <div class="glass glass-l" aria-hidden="true">
+        <span class="tick on"></span>
+        <p><b>Approved</b>The dealer has your answer</p>
+      </div>
+      <div class="phone" id="phone" role="group" aria-label="Example of the phone paperwork step. Try it.">
         <div class="screen">
-          <div class="scr-top"><svg viewBox="0 0 1062 341" aria-hidden="true"><use href="#logo"/></svg></div>
-          <div class="scr-head">
-            <p class="scr-title" id="scrTitle">One thing left to send</p>
-            <p class="scr-sub" id="scrSub">It takes 2 minutes or less.</p>
-            <div class="scr-bar" aria-hidden="true"><i id="scrBar"></i></div>
+          <div class="status" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 44 14"><path fill="currentColor" d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="23" y="1" width="17" height="11" rx="3.500" fill="none" stroke="currentColor" stroke-width="1.200"/><rect x="25" y="3" width="13" height="7" rx="1.800" fill="currentColor"/><path fill="currentColor" d="M41.500 4.500v4c1.500-.5 1.500-3.500 0-4z"/></svg></div>
+          <svg class="scr-logo" viewBox="0 0 1062 341" aria-hidden="true"><use href="#logo"/></svg>
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="ringFill" class="fill" cx="60" cy="60" r="52" pathLength="100"/></svg>
+            <span id="ringNum">2 of 3</span>
           </div>
+          <p class="scr-title" id="scrTitle">One thing left to send</p>
+          <p class="scr-sub" id="scrSub">It takes 2 minutes or less.</p>
           <ul class="scr-list">
-            <li class="done"><span class="tick"></span><b>Driver&rsquo;s license</b><em>Sent</em></li>
-            <li class="done"><span class="tick"></span><b>Proof of income</b><em>Sent</em></li>
-            <li id="lastDoc"><span class="tick"></span><b>Proof of address</b><em id="lastState">Needed</em></li>
+            <li><span class="tick on"></span><b>Driver&rsquo;s license</b><em>Sent</em></li>
+            <li><span class="tick on"></span><b>Proof of income</b><em>Sent</em></li>
+            <li><span class="tick" id="lastTick"></span><b>Proof of address</b><em id="lastState">Needed</em></li>
           </ul>
           <button type="button" class="scr-btn" id="scrBtn">Add a photo</button>
           <p class="sr" role="status" id="scrLive"></p>
         </div>
       </div>
+      <div class="glass glass-r" aria-hidden="true">
+        <span class="tick on"></span>
+        <p><b>Ready to fund</b>Nothing left to chase</p>
+      </div>
     </div>
   </section>
 
-  <section class="exits" aria-labelledby="exitsTitle">
-    <h2 id="exitsTitle">Where are you headed?</h2>
-    <div class="signs">
-      <article class="sign sign-blue">
+  <section class="say" aria-label="What InnoFi does">
+    <p id="say">Decisions in minutes. Paperwork from a phone. Funding without the wait. InnoFi helps dealers say yes to more buyers, and helps those buyers drive away sooner.</p>
+  </section>
+
+  <section class="paths" aria-labelledby="pathsTitle">
+    <h2 id="pathsTitle">Where are you headed?</h2>
+    <div class="tiles">
+      <article class="tile tile-buy">
+        <img src="https://images.unsplash.com/photo-1794208709907-d34f3540d076?w=1300&h=1300&fit=crop&crop=faces&q=78&auto=format" width="1300" height="1300" loading="lazy" alt="A smiling driver in the front seat of a silver car">
+        <div>
+          <h3>I want to buy a car</h3>
+          <p>InnoFi loans start at the dealership. Visit a partner dealer and they will set up your financing with us.</p>
+          <a class="btn btn-white" href="#how">See the four steps</a>
+        </div>
+      </article>
+      <article class="tile tile-loan">
         <h3>I have an InnoFi loan</h3>
         <ul>
           <li><a href="https://innofi.com/customer-login" target="_blank" rel="noopener"><b>Pay online</b><span>Open 24/7</span></a></li>
           <li><a href="tel:+18008929925"><b>Pay by phone</b><span>1-800-892-9925</span></a></li>
-          <li><a href="#help"><b>Get help with my account</b><span>Payoff quotes, due dates, accidents</span></a></li>
+          <li><a href="#help"><b>Get account help</b><span>Payoffs, due dates, accidents</span></a></li>
         </ul>
       </article>
-      <article class="sign sign-white">
-        <h3>I want to buy a car</h3>
-        <p>InnoFi loans start at the dealership. Visit a partner dealer and they will set up your financing with us.</p>
-        <a class="btn btn-blue" href="#how">See the four steps</a>
-      </article>
-      <article class="sign sign-yellow">
-        <h3>I run a dealership</h3>
-        <p>Say yes to more buyers, with fast approvals, fast fundings and competitive subprime rates.</p>
-        <a class="btn btn-ink" href="#dealers">See what you get</a>
+      <article class="tile tile-deal">
+        <img src="https://images.unsplash.com/photo-1794208709761-f93b6b787ed0?w=1300&h=900&fit=crop&q=78&auto=format" width="1300" height="900" loading="lazy" alt="A dealer and a buyer shaking hands beside a car">
+        <div>
+          <h3>I run a dealership</h3>
+          <a class="btn btn-white" href="#dealers">See what you get</a>
+        </div>
       </article>
     </div>
   </section>
 
   <section class="dealers" id="dealers" aria-labelledby="dealersTitle">
-    <div class="dealers-top">
-      <h2 id="dealersTitle">Decisions in minutes, not hours.</h2>
-      <p>A buyer who has to wait can walk off the lot. Our streamlined process helps you close the deal while they are still with you.</p>
+    <h2 id="dealersTitle">Decisions in minutes, not hours.</h2>
+    <p class="lede">A buyer who has to wait can walk off the lot. Our streamlined process helps you close the deal while they are still with you.</p>
+    <div class="gauge" id="gauge" aria-hidden="true">
+      <svg viewBox="0 0 1000 560">
+        <defs>
+          <linearGradient id="gNeedle" x1="0" x2="1"><stop offset="0" stop-color="#B98700"/><stop offset=".5" stop-color="#FFE08A"/><stop offset="1" stop-color="#E0A800"/></linearGradient>
+          <radialGradient id="gHub" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#5A6696"/><stop offset=".55" stop-color="#1B2550"/><stop offset="1" stop-color="#080D24"/></radialGradient>
+          <linearGradient id="gFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16205A"/><stop offset="1" stop-color="#060A1C"/></linearGradient>
+        </defs>
+        <path fill="url(#gFace)" d="M40 520A460 460 0 0 1 960 520Z"/>
+        <path fill="none" stroke="#3D4B86" stroke-width="1.500" d="M40 520A460 460 0 0 1 960 520"/>
+        <g id="ticks" stroke-linecap="round"></g>
+        <text x="196" y="500">Hours</text>
+        <text x="804" y="500" text-anchor="end">Minutes</text>
+        <g id="needle"><path fill="url(#gNeedle)" d="M494 520 498.500 150Q500 144 501.500 150L506 520Z"/></g>
+        <circle cx="500" cy="520" r="38" fill="url(#gHub)" stroke="#4A5890" stroke-width="1.500"/>
+      </svg>
     </div>
-    <div class="dealers-body">
-      <img src="https://images.unsplash.com/photo-1794208709761-f93b6b787ed0?w=1300&h=1100&fit=crop&q=75&auto=format" width="1300" height="1100" loading="lazy" alt="A dealer and a buyer shaking hands beside a car">
-      <dl>
-        <div><dt>Fast fundings</dt><dd>Quick funding turnaround, so approved deals don&rsquo;t sit on your desk.</dd></div>
-        <div><dt>Competitive rates</dt><dd>Attractive subprime financing options to offer your customers.</dd></div>
-        <div><dt>Dedicated support</dt><dd>An experienced team that gives you personal support and guidance.</dd></div>
-        <div><dt>More sales</dt><dd>Serve credit-challenged buyers with confidence and widen your customer base.</dd></div>
-      </dl>
-    </div>
+    <dl>
+      <div><dt>Fast fundings</dt><dd>Quick turnaround, so approved deals don&rsquo;t sit on your desk.</dd></div>
+      <div><dt>Competitive rates</dt><dd>Attractive subprime financing options to offer your customers.</dd></div>
+      <div><dt>Dedicated support</dt><dd>An experienced team for personal support and guidance.</dd></div>
+      <div><dt>More sales</dt><dd>Serve credit-challenged buyers with confidence.</dd></div>
+    </dl>
   </section>
 
   <section class="how" id="how" aria-labelledby="howTitle">
@@ -165,12 +181,13 @@
     </div>
   </section>
 
-  <section class="about" aria-labelledby="aboutTitle">
-    <img src="https://images.unsplash.com/photo-1473655587843-eda8944061e8?w=1800&h=1100&fit=crop&q=75&auto=format" width="1800" height="1100" loading="lazy" alt="A driver leaning out of the window of a white van, smiling">
-    <div class="about-card">
-      <h2 id="aboutTitle">A new lender, built from the ground up.</h2>
-      <p>InnoFi is a startup in indirect subprime auto lending. We use modern technology to take the usual pain points out of car financing.</p>
-      <p>Dealers and customers both get fast approvals, digital paperwork and clear communication.</p>
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <div class="about-frame" id="aboutFrame">
+      <img src="https://images.unsplash.com/photo-1560042387-7fd50f9f7a62?w=2200&q=78&auto=format" width="2200" height="1467" loading="lazy" alt="A blue car moving at speed against a deep blue background">
+      <div class="about-copy">
+        <h2 id="aboutTitle">A new lender, built from the ground up.</h2>
+        <p>InnoFi is a startup in indirect subprime auto lending. We use modern technology to take the usual pain points out of car financing, with digital paperwork and clear communication for dealers and customers.</p>
+      </div>
     </div>
   </section>
 
@@ -193,27 +210,25 @@
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contactTitle">
-    <div class="contact-sign">
-      <h2 id="contactTitle">Dealers, let&rsquo;s finance your next deal.</h2>
-      <div class="contact-row">
-        <div>
-          <p>Talk to our dealer relations team about becoming a partner.</p>
-          <a class="btn btn-ink" href="https://innofi.com/dealers" target="_blank" rel="noopener">Request information</a>
-        </div>
-        <address>
-          <a class="bigtel" href="tel:+18445363446">1-844-536-3446</a>
-          <span>Monday to Friday, 8 AM to 6 PM MT</span>
-          <a class="txt" href="mailto:dealersuccess@innofi.com">DealerSuccess@Innofi.com</a>
-          <span>We respond within 24 hours</span>
-        </address>
+    <img src="https://images.unsplash.com/photo-1793359075150-178374343637?w=2200&q=78&auto=format" width="2200" height="1467" loading="lazy" alt="">
+    <div class="contact-in">
+      <h2 id="contactTitle">Let&rsquo;s finance your next deal.</h2>
+      <p class="lede">Talk to our dealer relations team about becoming a partner.</p>
+      <div class="cta">
+        <a class="btn btn-blue" href="https://innofi.com/dealers" target="_blank" rel="noopener">Request information</a>
+        <a class="btn btn-glass" href="tel:+18445363446">Call 1-844-536-3446</a>
       </div>
+      <p class="fine">Monday to Friday, 8 AM to 6 PM MT. Or email <a href="mailto:dealersuccess@innofi.com">DealerSuccess@Innofi.com</a> and we&rsquo;ll respond within 24 hours.</p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="foot-top">
-    <address>InnoFi Auto Finance, LLC<br>11456 S Temple Dr Ste 201<br>South Jordan, UT 84095</address>
+    <div>
+      <svg class="foot-logo" viewBox="0 0 1062 341" role="img" aria-label="InnoFi"><use href="#logo"/></svg>
+      <address>InnoFi Auto Finance, LLC<br>11456 S Temple Dr Ste 201<br>South Jordan, UT 84095</address>
+    </div>
     <nav aria-label="Footer">
       <a href="#dealers">Dealers</a>
       <a href="#how">How it works</a>
@@ -226,9 +241,8 @@
       <a href="https://innofi.com/sms-terms" target="_blank" rel="noopener">SMS terms</a>
     </nav>
   </div>
-  <svg class="foot-logo" viewBox="0 0 1062 341" role="img" aria-label="InnoFi"><use href="#logo"/></svg>
-  <p class="foot-note">Unofficial concept by <a href="../../index.html">Vikas Yadav</a>, not affiliated with or endorsed by InnoFi Auto Finance, LLC. The InnoFi name and logo belong to their owner. Photos from Unsplash. The phone screen is an illustration.</p>
+  <p class="foot-note">Unofficial concept by <a href="../../index.html">Vikas Yadav</a>, not affiliated with or endorsed by InnoFi Auto Finance, LLC. The InnoFi name and logo belong to their owner. Photos from Unsplash. The phone screen, status cards and dial are illustrations.</p>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
