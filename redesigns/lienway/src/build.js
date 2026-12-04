@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path");
 const C = require("./content"), F = require("./fragments");
 const { photo, P, stages, solutions, industries, faq } = C;
-const OUT = path.resolve(__dirname, ".."), V = 8;
+const OUT = path.resolve(__dirname, ".."), V = 9;
 const BASE = "https://vickeyyadav7575-lgtm.github.io/vikas-portfolio-2026/redesigns/lienway/";
 const DESC = "Lienway manages vehicle recovery, storage and resale for lenders, and keeps every step in one record.";
 

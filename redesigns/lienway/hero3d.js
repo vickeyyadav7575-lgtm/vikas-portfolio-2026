@@ -172,7 +172,7 @@ const start = async () => {
   };
 
   /* ---------- View: drag, arrow keys and a little cursor movement ---------- */
-  const BASE = .98; let yaw = BASE + (still ? 0 : .9), yawTo = BASE, pitch = .17, pitchTo = .17, mx = 0, my = 0, sx = 0, sy = 0, W = 1, H = 1, drag = null, offset = 0, speed = 0, t = 0, textW = 600;
+  const BASE = .98; let yaw = BASE + (still ? 0 : .22), yawTo = BASE, pitch = .17, pitchTo = .17, mx = 0, my = 0, sx = 0, sy = 0, W = 1, H = 1, drag = null, offset = 0, speed = 0, t = 0, textW = 600;
   const say = () => { const deg = Math.round(((yawTo - BASE) * 180 / Math.PI % 360 + 360) % 360); box.setAttribute("aria-valuenow", deg); box.setAttribute("aria-valuetext", `Turned ${deg} degrees`); };
   box.addEventListener("pointerdown", e => { if (e.button) return; drag = { x: e.clientX, y: e.clientY }; box.setPointerCapture(e.pointerId); box.classList.add("drag"); hero.classList.add("turned"); });
   box.addEventListener("pointermove", e => { if (!drag) return; yawTo += (e.clientX - drag.x) * (W < 700 ? .009 : .0062); if (e.pointerType === "mouse") pitchTo = clamp(pitchTo + (e.clientY - drag.y) * .003, .06, .62); drag = { x: e.clientX, y: e.clientY }; say(); wake(); });
@@ -207,7 +207,7 @@ const start = async () => {
   let on = true, run = false, last = 0, quiet = 0;
   const frame = now => {
     if (!on || document.hidden) { run = false; return; }
-    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
+    const dt = last ? clamp((now - last) / 1000, 0, .05) : 0; last = now; /* never negative: the first frame can be stamped before the scene finished starting */ t += dt;
     const k = 1 - Math.exp(-dt * 5);
     if (goal > q) q = Math.min(1, q + dt / 5.6); else if (speed < .4) q = Math.max(goal, q - dt / 5.6); /* stop before unloading */
     yaw += (yawTo - yaw) * k * (t < 3 && !hero.classList.contains("turned") ? .28 : 1); pitch += (pitchTo - pitch) * k; sx += (mx - sx) * k * .6; sy += (my - sy) * k * .6;
@@ -217,7 +217,7 @@ const start = async () => {
     if (quiet > 2) { run = false; return; }
     requestAnimationFrame(frame);
   };
-  function wake() { if (!run) { run = true; quiet = 0; last = performance.now(); requestAnimationFrame(frame); } }
+  function wake() { if (!run) { run = true; quiet = 0; last = 0; requestAnimationFrame(frame); } }
 
   const el = renderer.domElement; el.setAttribute("aria-hidden", "true"); box.prepend(el);
   el.addEventListener("webglcontextlost", () => { on = false; fallback(); });
