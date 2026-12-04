@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path");
 const C = require("./content"), F = require("./fragments");
 const { photo, P, stages, solutions, industries, faq } = C;
-const OUT = path.resolve(__dirname, ".."), V = 1;
+const OUT = path.resolve(__dirname, ".."), V = 8;
 const BASE = "https://vickeyyadav7575-lgtm.github.io/vikas-portfolio-2026/redesigns/lienway/";
 const DESC = "Lienway manages vehicle recovery, storage and resale for lenders, and keeps every step in one record.";
 
@@ -43,6 +43,7 @@ function page(file, o) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${R}style.css?v=${V}">
 <script>document.documentElement.classList.add("js")</script>
@@ -65,9 +66,10 @@ ${body}
 <footer class="foot"><div class="wrap"><div class="foot-top"><div class="foot-brand"><a class="logo" href="#top" aria-label="Lienway, top of page">${logo}Lienway</a><p>${DESC}</p>${btn("#contact", "Request a consultation", "g")}</div>
 <nav aria-label="Footer"><div><h2>Solutions</h2><ul>${[["Collateral recovery","recovery"],["Repossession management","management"],["Skip tracing and location","tracing"],["Remarketing and auctions","remarketing"],["Compliance and vendors","compliance"],["Financial institutions","industries"]].map(([a,c]) => `<li><a href="#${c}">${a}</a></li>`).join("")}</ul></div>
 <div><h2>Explore</h2><ul>${nav.map(([n, p]) => `<li><a href="${p}">${n}</a></li>`).join("")}<li><a href="#contact">Contact</a></li></ul></div></nav></div>
-<details class="about"><summary>About this concept, privacy and accessibility</summary><div><p>Lienway is a fictional company. File numbers, vendors, vehicles and figures on the page are samples. There are no customer quotes, partner logos or coverage claims, because there are no real ones to show. Nothing here is legal advice. The general rules mentioned come from the <a href="https://consumer.ftc.gov/articles/vehicle-repossession" target="_blank" rel="noopener">Federal Trade Commission</a> and the <a href="https://www.law.cornell.edu/ucc/9/part_6" target="_blank" rel="noopener">Uniform Commercial Code</a>.</p><p>The form runs only in your browser and sends nothing. The page sets no cookies. Photos load from Unsplash and the typeface from Google Fonts, so those services receive your IP address. The page is designed for keyboard, screen reader and reduced motion use, but has not had a formal audit.</p></div></details>
+<details class="about"><summary>About this concept, privacy and accessibility</summary><div><p>Lienway is a fictional company. File numbers, vendors, vehicles and figures on the page are samples. There are no customer quotes, partner logos or coverage claims, because there are no real ones to show. Nothing here is legal advice. The general rules mentioned come from the <a href="https://consumer.ftc.gov/articles/vehicle-repossession" target="_blank" rel="noopener">Federal Trade Commission</a> and the <a href="https://www.law.cornell.edu/ucc/9/part_6" target="_blank" rel="noopener">Uniform Commercial Code</a>.</p><p>The form runs only in your browser and sends nothing. The page sets no cookies. Photos load from Unsplash the typeface from Google Fonts and the 3D library from jsDelivr, so those services receive your IP address. The page is designed for keyboard, screen reader and reduced motion use, but has not had a formal audit.</p></div></details>
 <div class="foot-end"><p>A design concept by <a href="../../">Vikas Yadav</a>. Vehicles and people in the photos have no connection with it.</p></div></div></footer>
 <script src="${R}app.js?v=${V}" defer></script>
+<script type="module" src="${R}hero3d.js?v=${V}"></script>
 </body>
 </html>
 `;
@@ -89,11 +91,13 @@ const process = () => `<div class="proc" data-proc>
 /* ---------- Home ---------- */
 const HOME = () => page("index.html", { title: "Vehicle recovery for lenders, in one record", over: true, body: R => `
 <section class="hero" id="hero">
-<div class="hero-img" data-heroimg><img src="${photo(P.hauler, 2000, 0, "&sat=-88&exp=-1&con=8")}" srcset="${[900, 1400, 2000].map(w => `${photo(P.hauler, w, 0, "&sat=-88&exp=-1&con=8")} ${w}w`).join(", ")}" sizes="100vw" width="2000" height="1333" alt="Car hauler loaded with an SUV, an off-roader and a sedan at dusk" fetchpriority="high"></div>
-<div class="hero-pin" data-pin aria-hidden="true"><span><b>File LW-20418</b>Stage 5 of 8, on the way to storage</span></div>
+<div class="hero-img"><img data-src="${photo(P.hauler, 2000, 0, "&sat=-88&exp=-1&con=8")}" alt=""><noscript><img src="${photo(P.hauler, 2000, 0, "&sat=-88&exp=-1&con=8")}" alt=""></noscript></div>
+<div class="stage3d" id="stage3d" role="slider" tabindex="0" aria-label="3D recovery truck carrying a blue car. Use the left and right arrow keys to turn it." aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></div>
+<div class="hero-pin" data-pin aria-hidden="true"><span><b>File LW-20418</b><i>Stage 4 of 8, being loaded</i></span></div>
 <div class="wrap hero-t"><h1><span class="ln"><span>Moving asset</span></span> <span class="ln"><span>recovery forward.</span></span></h1>
 <p>${DESC}</p>
 <div class="acts">${btn("#contact", "Request a consultation")}${btn("#solutions", "Explore solutions", "g")}</div></div>
+<div class="ctl"><span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M6 2L1.5 7 6 12M22 2l4.5 5L22 12M2 7h24"/></svg>Drag to look around</span><button class="btn btn-g btn-sm" type="button" id="loadBtn">Unload the car</button></div>
 <a class="cue" href="#process"><span class="sr">Scroll to the process</span><i></i></a>
 </section>
 

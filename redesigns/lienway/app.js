@@ -19,25 +19,25 @@
   });
 
   /* Scroll: solid navigation and gentle parallax */
-  const par = $$("[data-par]"), heroImg = $("[data-heroimg]"), pin = $("[data-pin]");
+  const par = $$("[data-par]");
   const onScroll = () => {
     nav.classList.toggle("solid", scrollY > 60);
     if (still) return;
-    if (heroImg && scrollY < innerHeight * 1.2) { const y = scrollY * .12; heroImg.style.transform = `translateY(${y}px)`; if (pin) pin.style.translate = `0 ${y}px`; }
     par.forEach(p => { const r = p.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) p.style.transform = `translateY(${(clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1) * -.05 * r.height).toFixed(1)}px)`; });
   };
   let q = false;
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; onScroll(); }); } }, { passive: true });
   onScroll();
 
-  /* The label in the hero points at one vehicle, wherever the photo crop puts it */
-  if (pin) {
-    const place = () => {
-      const W = heroImg.clientWidth, H = heroImg.clientHeight, k = Math.max(W / 3, H / 2), w = 3 * k, h = 2 * k;
-      const x = (W - w) * .5 + w * .9, y = (H - h) * .84 + h * .395;
-      pin.style.left = x + "px"; pin.style.top = heroImg.offsetTop + y - 110 + "px"; pin.classList.toggle("on", y > 10);
-    };
-    place(); new ResizeObserver(place).observe(heroImg);
+  /* Depth: the product window stands up as it arrives, and cards lean towards the cursor */
+  const app = $(".app"), lean = $$(".lot, .vendor");
+  if (!still) {
+    const rise = () => { const r = app.parentElement.getBoundingClientRect(), p = clamp((innerHeight - app.getBoundingClientRect().top) / (innerHeight * .62), 0, 1); if (r.bottom > 0 && r.top < innerHeight) app.style.setProperty("--up", (1 - p).toFixed(3)); };
+    addEventListener("scroll", rise, { passive: true }); rise();
+    if (matchMedia("(hover: hover)").matches) lean.forEach(c => {
+      c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 12 + "deg"); c.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 9 + "deg"); });
+      c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+    });
   }
 
   /* Mark the current section in the navigation */
