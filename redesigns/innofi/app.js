@@ -40,6 +40,7 @@
   const words = say.textContent.split(" ").map((w, i) => {
     const s = document.createElement("span");
     s.textContent = w;
+    if (w === "InnoFi") s.className = "brand";
     if (!i) say.textContent = ""; else say.append(" ");
     say.append(s);
     return s;
