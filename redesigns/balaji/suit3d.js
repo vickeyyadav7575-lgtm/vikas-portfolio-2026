@@ -537,8 +537,7 @@ export function start(box, opts = {}) {
     { p: .18, dist: 5.6, ty: .98, yaw: .3, pitch: .05, ox: -.2 },
     { p: .32, dist: 3.9, ty: 1.02, yaw: .06, pitch: .04, ox: -.2 },
     { p: .54, dist: 4.2, ty: 1.0, yaw: -1.35, pitch: .07, ox: -.21 },
-    { p: .8, dist: 1.3, ty: 1.48, yaw: .42, pitch: .02, ox: -.17 },
-    { p: 1, dist: 1.05, ty: 1.5, yaw: .55, pitch: .0, ox: -.17 }
+    { p: .68, dist: 4.2, ty: 1.0, yaw: -1.5, pitch: .07, ox: -.21 }
   ];
   const at = p => { let i = 0; while (i < K.length - 2 && p > K[i + 1].p) i++; const a = K[i], b = K[i + 1], t = ease(clamp((p - a.p) / (b.p - a.p), 0, 1)); const o = {}; for (const k in a) o[k] = mix(a[k], b[k], t); return o; };
 
@@ -556,7 +555,7 @@ export function start(box, opts = {}) {
   }
   function draw() {
     const v = at(prog), far = narrow ? clamp(1.25 / (W / H), 1.15, 2.1) : 1;
-    const dist = v.dist * (narrow ? mix(far, 1.15, clamp((prog - .5) / .3, 0, 1)) : 1), yaw = v.yaw + sx * .1, pitch = v.pitch + sy * .04;
+    const dist = v.dist * (narrow ? far : 1), yaw = v.yaw + sx * .1, pitch = v.pitch + sy * .04;
     camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, v.ty + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
     camera.lookAt(0, v.ty, 0);
     const ox = narrow ? 0 : v.ox, oy = narrow ? -H * mix(.2, .04, clamp((prog - .18) / .14, 0, 1)) : 0;

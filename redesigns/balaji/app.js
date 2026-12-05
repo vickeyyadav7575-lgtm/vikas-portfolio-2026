@@ -50,7 +50,7 @@ secs.forEach(([, x]) => x && spy.observe(x));
 
 /* ---------- 3D stage and scroll story ---------- */
 const xp = $(".xp"), stage = $("#stage"), hero = $("#hero"), drag = $("#drag"), cue = $(".scroll-cue"), note = $(".model-note");
-const chaps = [[$(".c1"), matchMedia("(max-width: 900px)").matches ? .31 : .18, matchMedia("(max-width: 900px)").matches ? .42 : .38], [$(".c2"), .42, .62], [$(".c3"), .66, .9]];
+const chaps = [[$(".c1"), matchMedia("(max-width: 900px)").matches ? .31 : .18, matchMedia("(max-width: 900px)").matches ? .42 : .38], [$(".c2"), .42, .62]];
 
 /* The headline types itself in, one letter at a time, once the loader has gone. Screen readers get the plain text. */
 const h1 = $("h1", hero);
@@ -88,7 +88,7 @@ for (const [id, b] of Object.entries(hots)) {
 
 function story() {
   const r = xp.getBoundingClientRect(), span = r.height - innerHeight;
-  p = clamp(-r.top / span, 0, 1);
+  p = clamp(-r.top / span, 0, 1) * .68; // the story ends after chapter two
   xp.style.setProperty("--p", p.toFixed(4));
   const h = ramp(p, .04, .13);
   hero.style.opacity = 1 - h; hero.style.translate = `0 ${-h * 40}px`; hero.style.visibility = h >= 1 ? "hidden" : "";
@@ -100,15 +100,15 @@ function story() {
   drag.style.opacity = !dragged && full ? 1 : 0;
   const rv = full; revealUi.style.opacity = rv ? 1 : 0; revealUi.style.visibility = rv ? "" : "hidden";
   cue.style.opacity = p < .03 ? 1 : 0;
-  note.style.opacity = p > .31 && p < .9 ? 1 : 0;
-  const out = ramp(p, .9, 1), cv = $("canvas", stage);
+  note.style.opacity = p > .31 && p < .63 ? 1 : 0;
+  const out = ramp(p, .63, .68), cv = $("canvas", stage);
   if (cv) { cv.style.filter = out > 0 ? `blur(${out * 14}px) brightness(${1 - out * .5})` : ""; }
   scene && scene.setProgress(p);
 }
 addEventListener("scroll", () => requestAnimationFrame(story), { passive: true });
 addEventListener("resize", story);
 
-import("./suit3d.js").then(m => {
+import("./suit3d.js?v=3").then(m => {
   step();
   try {
     scene = m.start(stage, { reduced, onReady: step, onFrame: placeTips, onDrag: () => { dragged = true; drag.style.opacity = 0; }, onReveal: showReveal });

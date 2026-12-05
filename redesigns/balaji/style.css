@@ -74,7 +74,7 @@ h2 { font-weight: 600; font-size: clamp(34px, 5.3vw, 86px); line-height: .92; le
 .burger[aria-expanded="true"] i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 
 /* The 3D stage */
-.xp { position: relative; height: 420vh; }
+.xp { position: relative; height: 320vh; }
 .xp-s { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; touch-action: pan-y; }
 .xp-s canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; transition: filter .2s linear; }
 .xp-s.grab { cursor: grabbing; }
@@ -295,7 +295,7 @@ address b { display: block; color: var(--wh); font-weight: 500; }
   #menu a { font-size: 22px; padding: 12px 0; color: var(--wh); }
   .burger { display: block; }
   .nav { background: rgba(8, 10, 13, .55); backdrop-filter: blur(14px); }
-  .xp { height: 380vh; }
+  .xp { height: 290vh; }
   .xp-shade { background: linear-gradient(180deg, rgba(8, 10, 13, .9) 0%, rgba(8, 10, 13, .5) 34%, transparent 52%), linear-gradient(0deg, rgba(8, 10, 13, .95) 0%, rgba(8, 10, 13, .6) 26%, transparent 46%); }
   .hero { top: calc(76px + 4vh); transform: none; width: auto; right: var(--pad); }
   h1 { font-size: clamp(40px, 11vw, 80px); margin-bottom: 18px; }
