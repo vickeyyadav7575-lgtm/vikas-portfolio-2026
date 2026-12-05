@@ -1,6 +1,9 @@
-/* The aluminised proximity suit, modelled in code from the catalogue photo, in a dark works hall.
-   start(box, opts) returns { setProgress(p), turn(d), dispose() } or throws when WebGL is missing. */
+/* The aluminised proximity suit in a dark works hall, with a person inside it.
+   Hover (or tap) the suit and it dissolves piece by piece, visor first, to show the person who wears it.
+   Real GLB models listed in models/models.json replace the stand-ins built here in code.
+   start(box, opts) returns { setProgress, turn, reveal, toggle, models, dispose } or throws when WebGL is missing. */
 import * as THREE from "three";
+import { gsap } from "gsap";
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -73,11 +76,11 @@ function limb(points, radii, seg = 40, rings = 0) {
       uv.push(j / seg * 1.4, t * len * 3);
     }
   }
-  for (let i = 0; i < n; i++) for (let j = 0; j < seg; j++) { const a = i * (seg + 1) + j, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  for (let i = 0; i < n; i++) for (let j = 0; j < seg; j++) { const a = i * (seg + 1) + j, b = a + seg + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-  g.setIndex(idx);
+  g.setIndex(idx); g.computeVertexNormals();
   return g;
 }
 /* A lathe with denser rows, so folds have vertices to live on. */
@@ -143,7 +146,8 @@ function smokeTex() {
    loose trousers over boot covers, and five-finger gauntlet gloves. */
 function buildSuit(m) {
   const suit = new THREE.Group();
-  const add = (g, mat, name) => { const o = new THREE.Mesh(g, mat); o.name = name || ""; o.castShadow = o.receiveShadow = true; suit.add(o); return o; };
+  let P = "jacket";
+  const add = (g, mat, name) => { const o = new THREE.Mesh(g, mat); o.name = name || ""; o.userData.part = P; o.castShadow = o.receiveShadow = true; suit.add(o); return o; };
   const cloth = (g, k = 1) => grime(g, k);
 
   // Coat: elliptical, flared hem, long drape folds from the waist down and bunching at the waist.
@@ -168,8 +172,10 @@ function buildSuit(m) {
 
   // Trousers: loose, bunching at the knee and above the boot.
   for (const s of [-1, 1]) {
+    P = "trousers";
     add(cloth(folds(limb([[s * .102, .84, 0], [s * .11, .62, .012], [s * .118, .44, .006], [s * .122, .3, -.004], [s * .124, .26, -.004]], [.116, .112, .108, .104, .112], 44), .0075, { rings: [[.5, .08, .9], [.3, .06, 1]], freq: 40, base: .12, fine: .55, tilt: .9, crease: .45, drape: .5, drapeFrom: .9, drapeTo: .5, lobes: 5, cx: s * .12 })), m.foil, "leg");
     // Boot cover over a dark rubber boot.
+    P = "boots";
     add(cloth(folds(limb([[s * .124, .3, -.006], [s * .125, .18, 0], [s * .126, .09, .004]], [.1, .097, .096], 40), .008, { rings: [[.2, .05, .8]], freq: 60, base: .25 }), 1.3), m.foil, "boot");
     const foot = add(cloth(folds(limb([[s * .126, .088, -.085], [s * .127, .085, .01], [s * .128, .066, .12], [s * .128, .05, .172], [s * .128, .046, .19]], [.078, .086, .074, .05, .001], 36), .006, { freq: 70, base: .3 }), 1.4), m.foil);
     foot.scale.y = .86;
@@ -179,8 +185,10 @@ function buildSuit(m) {
 
   // Sleeves: bunching at elbow and wrist.
   for (const s of [-1, 1]) {
+    P = "jacket";
     add(cloth(folds(limb([[s * .2, 1.37, -.012], [s * .3, 1.25, 0], [s * .325, 1.07, .028], [s * .328, .92, .07], [s * .326, .85, .086]], [.098, .102, .094, .09, .09], 44), .008, { rings: [[1.07, .07, 1], [.88, .06, .8]], freq: 40, base: .1, fine: .55, tilt: .9, crease: .45 })), m.foil, "arm");
     // Gauntlet glove with a bound edge.
+    P = "gloves";
     add(cloth(folds(limb([[s * .326, .87, .082], [s * .328, .8, .1], [s * .329, .745, .112]], [.1, .085, .068], 40), .007, { freq: 60, base: .35 })), m.foil, "glove");
     // Palm: flattened, thumb side forward.
     const palm = limb([[s * .329, .752, .114], [s * .33, .71, .118], [s * .33, .67, .118], [s * .33, .655, .117]], [.05, .056, .054, .05], 32);
@@ -195,6 +203,7 @@ function buildSuit(m) {
   }
 
   // Hood: crown, face and a wide bib over the shoulders, with long drape folds in the bib.
+  P = "hood";
   const hood = [[.0, 1.905], [.09, 1.895], [.16, 1.86], [.206, 1.79], [.221, 1.69], [.222, 1.58], [.229, 1.51], [.266, 1.455], [.322, 1.41], [.356, 1.35], [.364, 1.27], [.356, 1.2], [.342, 1.175]];
   const hg = lathe(hood.slice().reverse(), 128, .8, Math.PI, Math.PI * 2, 6);
   { const p = hg.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), x = p.getX(i), z = p.getZ(i); if (y < 1.47) { const k = (1.47 - y) / .3; p.setZ(i, z * (1 - .25 * k * (Math.abs(x) > .2 ? 1 : .2))); if (Math.abs(z) < .2 && z > 0) p.setY(i, y - k * .04); } } }
@@ -202,12 +211,126 @@ function buildSuit(m) {
   // Crown seam and bib binding.
   add(seam([...Array(25)].map((_, i) => { const a = -1.05 + i / 24 * 2.1 + Math.PI / 2; const R = .222 + .004; return [0, 1.69 + Math.sin(a) * .2 * (a > 0 ? 1 : 1), Math.cos(a) * R * .8]; }).filter(p => p[1] > 1.6), .004), m.seam);
   // Visor: dark rubber frame with screws, a dark cavity behind, and gold glass in front.
+  P = "visor";
   const frame = add(new THREE.CylinderGeometry(.236, .236, .19, 64, 1, true, -.7, 1.4), m.rim); frame.scale.z = .82; frame.position.y = 1.635;
   const cavity = add(new THREE.CylinderGeometry(.222, .222, .15, 48, 1, true, -.6, 1.2), m.cavity); cavity.scale.z = .8; cavity.position.y = 1.635;
   const glass = add(new THREE.CylinderGeometry(.24, .24, .148, 64, 1, true, -.6, 1.2), m.visor); glass.scale.z = .82; glass.position.y = 1.635; glass.castShadow = false;
   for (const [a, y] of [[-.64, 1.72], [0, 1.722], [.64, 1.72], [-.64, 1.55], [0, 1.548], [.64, 1.55]]) { const b = add(new THREE.SphereGeometry(.0065, 10, 8), m.steel); b.position.set(Math.sin(a) * .244, y, Math.cos(a) * .244 * .82); }
   return suit;
 }
+
+/* Stand-in person who wears the suit: same height, same stance, built to fit inside it.
+   Plain dark uniform and work boots. Replace with a real model through models/models.json. */
+function buildPerson(m) {
+  const me = new THREE.Group();
+  const add = (g, mat, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, mat); o.position.set(x, y, z); o.castShadow = false; o.receiveShadow = true; me.add(o); return o; };
+  const ell = (r, sx, sy, sz, mat, x, y, z) => { const o = add(new THREE.SphereGeometry(r, 48, 32), mat, x, y, z); o.scale.set(sx, sy, sz); return o; };
+  // Fitted T-shirt over the chest and shoulders, tucked into work trousers.
+  add(lathe([[0, .84], [.15, .84], [.158, .9], [.162, 1.0], [.168, 1.1], [.182, 1.22], [.188, 1.3], [.17, 1.37], [.12, 1.41], [.07, 1.43], [0, 1.432]].reverse(), 72, .64), m.tee);
+  add(lathe([[0, .925], [.157, .925], [.165, .88], [.164, .84], [.15, .78], [0, .76]], 72, .66), m.pants);
+  add(lathe([[.163, .9], [.166, .87], [.163, .84]], 72, .67), m.belt);
+  for (const s of [-1, 1]) {
+    // Arms hang along the same line as the suit sleeves.
+    add(limb([[s * .165, 1.37, -.01], [s * .245, 1.29, 0], [s * .268, 1.18, .01]], [.062, .06, .056], 32), m.tee);
+    add(limb([[s * .258, 1.2, .008], [s * .29, 1.06, .028], [s * .305, .93, .06], [s * .312, .82, .085]], [.044, .04, .036, .03], 32), m.skin);
+    const hand = ell(.05, .44, 1, .8, m.skin, s * .318, .76, .1); hand.rotation.x = -.15;
+    add(limb([[s * .312, .79, .14], [s * .31, .755, .148], [s * .306, .73, .142]], [.014, .013, .011], 12), m.skin);
+    // Work trousers and boots.
+    add(limb([[s * .09, .86, 0], [s * .1, .62, .01], [s * .112, .4, .004], [s * .118, .16, -.004]], [.082, .074, .066, .06], 36), m.pants);
+    add(limb([[s * .12, .2, -.004], [s * .122, .1, 0], [s * .123, .05, .004]], [.06, .058, .058], 28), m.boot);
+    ell(.05, 1, .72, 2.4, m.boot, s * .124, .05, .045);
+    add(new THREE.BoxGeometry(.1, .026, .27), m.sole, s * .124, .014, .045);
+  }
+  // Neck and head. Simple features: this is a placeholder, not a portrait.
+  add(limb([[0, 1.4, -.005], [0, 1.47, 0], [0, 1.53, .005]], [.056, .05, .048], 28), m.skin);
+  ell(.1, .84, 1.06, .96, m.skin, 0, 1.63, .008);
+  const hair = ell(.104, .86, .82, .98, m.hair, 0, 1.665, -.004); hair.geometry = new THREE.SphereGeometry(.104, 48, 24, 0, Math.PI * 2, 0, Math.PI * .52); hair.rotation.x = -.32;
+  for (const s of [-1, 1]) {
+    ell(.02, .5, 1, .8, m.skin, s * .084, 1.625, -.004);
+    ell(.0105, 1, .8, .5, m.eye, s * .031, 1.648, .092);
+    const brow = add(new THREE.CapsuleGeometry(.004, .026, 4, 8), m.hair, s * .032, 1.672, .089); brow.rotation.z = Math.PI / 2 - s * .12;
+  }
+  ell(.016, .8, 1.3, 1, m.skin, 0, 1.618, .1);
+  const smile = add(new THREE.TorusGeometry(.026, .0035, 8, 24, Math.PI * .78), m.lip, 0, 1.6, .088); smile.rotation.z = Math.PI + Math.PI * .11; smile.scale.y = .7;
+  return me;
+}
+
+/* Dissolve: each suit piece burns away along a noisy front from its top edge down, with a hot orange rim,
+   and the edge curls slightly outward like peeling foil. uDis runs 0 (whole) to 1 (gone). */
+const DIS = `
+uniform float uDis; uniform float uY0; uniform float uY1; uniform mat4 uRigInv;
+varying vec3 vDP;
+float dH(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float dN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(dH(i), dH(i + vec3(1., 0., 0.)), f.x), mix(dH(i + vec3(0., 1., 0.)), dH(i + vec3(1., 1., 0.)), f.x), f.y),
+             mix(mix(dH(i + vec3(0., 0., 1.)), dH(i + vec3(1., 0., 1.)), f.x), mix(dH(i + vec3(0., 1., 1.)), dH(i + vec3(1., 1., 1.)), f.x), f.y), f.z); }
+float dField(vec3 p) { float h = clamp((uY1 - p.y) / max(.001, uY1 - uY0), 0., 1.); return h * .6 + (dN(p * 24.) * .65 + dN(p * 70.) * .35) * .4; }
+float dCut() { return uDis * 1.14 - .07; }
+`;
+function dissolve(mat, u, depth) {
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = DIS + sh.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+      vDP = (uRigInv * modelMatrix * vec4(position, 1.)).xyz;
+      ${depth ? "" : "if (uDis > .001) { float e = 1. - smoothstep(0., .14, dField(vDP) - dCut()); transformed += objectNormal * e * .03 + vec3(0., e * .02, 0.); }"}`);
+    let f = DIS + sh.fragmentShader.replace("#include <clipping_planes_fragment>", `#include <clipping_planes_fragment>
+      float dF = 1., dC = -1.; if (uDis > .001) { dF = dField(vDP); dC = dCut(); if (dF < dC) discard; }`);
+    if (!depth) f = f.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+      if (uDis > .001) { float eg = 1. - smoothstep(0., .03, dF - dC); totalEmissiveRadiance += vec3(1., .42, .14) * eg * 5.; }`);
+    sh.fragmentShader = f;
+  };
+  mat.customProgramCacheKey = () => depth ? "dis-depth" : "dis";
+  return mat;
+}
+
+/* Metallic flakes that lift off the dissolving edge and drift up. One cloud for all pieces;
+   each flake knows its piece and where on the piece it sits, so it leaves when the front passes it. */
+function buildDust(samples, small) {
+  const n = samples.length, pos = new Float32Array(n * 3), dir = new Float32Array(n * 3), seed = new Float32Array(n), part = new Float32Array(n), rnd = new Float32Array(n);
+  samples.forEach(([p, k, h], i) => {
+    pos.set([p.x, p.y, p.z], i * 3);
+    const d = V(p.x, 0, p.z).normalize().multiplyScalar(.6).add(V(Math.random() - .5, Math.random() * .4, Math.random() - .5).multiplyScalar(.8));
+    dir.set([d.x, d.y, d.z], i * 3); part[i] = k; seed[i] = h * .6 + Math.random() * .4; rnd[i] = Math.random();
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("aDir", new THREE.BufferAttribute(dir, 3));
+  g.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1)); g.setAttribute("aPart", new THREE.BufferAttribute(part, 1)); g.setAttribute("aRnd", new THREE.BufferAttribute(rnd, 1));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uD: { value: [0, 0, 0, 0, 0, 0] }, uPx: { value: 1 }, uT: { value: 0 } },
+    vertexShader: `attribute vec3 aDir; attribute float aSeed; attribute float aPart; attribute float aRnd;
+      uniform float uD[6]; uniform float uPx; uniform float uT; varying float vA; varying float vHot; varying float vR;
+      void main() {
+        float d = uD[int(aPart + .5)], cut = d * 1.14 - .07;
+        float life = clamp((cut - aSeed) / .32, 0., 1.);
+        vA = (life > 0. && life < 1.) ? sin(life * 3.1416) : 0.; vHot = 1. - life; vR = aRnd;
+        vec3 p = position + aDir * life * .26 + vec3(sin(uT * 1.7 + aRnd * 40.) * .02 * life, life * life * .42, cos(uT * 1.3 + aRnd * 30.) * .02 * life);
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = (.004 + aRnd * .009) * uPx * (1. - life * .4) / -mv.z;
+      }`,
+    fragmentShader: `varying float vA; varying float vHot; varying float vR;
+      void main() { vec2 c = gl_PointCoord - .5; float r = length(c); if (r > .5 || vA < .01) discard;
+        float glint = .55 + .45 * sin(vR * 60.);
+        vec3 col = mix(vec3(.78, .82, .88) * glint, vec3(1., .5, .2), vHot * vHot * .8);
+        gl_FragColor = vec4(col * smoothstep(.5, .1, r) * vA * 1.4, 1.); }`
+  });
+  const pts = new THREE.Points(g, mat); pts.frustumCulled = false; pts.renderOrder = 2;
+  return pts;
+}
+
+const PARTS = ["visor", "hood", "jacket", "gloves", "trousers", "boots"];
+/* When each piece goes, in seconds: visor first, then hood, coat and sleeves, gloves, trousers, boots. */
+const WHEN = { visor: [0, .7], hood: [.4, 1.2], jacket: [.8, 1.9], gloves: [1.05, 1.75], trousers: [1.45, 2.25], boots: [1.8, 2.5] };
+const partOf = name => {
+  const n = (name || "").toLowerCase();
+  if (/visor|glass|shield|faceplate/.test(n)) return "visor";
+  if (/hood|helmet|head/.test(n)) return "hood";
+  if (/glove|hand|finger|thumb|gauntlet/.test(n)) return "gloves";
+  if (/boot|shoe|sole|foot/.test(n)) return "boots";
+  if (/trouser|pant|leg/.test(n)) return "trousers";
+  return /jacket|coat|sleeve|arm|torso|body/.test(n) ? "jacket" : null;
+};
 
 export function start(box, opts = {}) {
   const { onReady, reduced = false } = opts;
@@ -251,7 +374,99 @@ export function start(box, opts = {}) {
     rim: new THREE.MeshStandardMaterial({ color: "#121417", metalness: .2, roughness: .62, side: THREE.DoubleSide }),
     rubber: new THREE.MeshStandardMaterial({ color: "#111315", metalness: 0, roughness: .8 })
   };
-  const suit = buildSuit(m); scene.add(suit);
+  /* The rig holds the person and the suit together, so they turn, breathe and sway as one. */
+  const rig = new THREE.Group(); scene.add(rig);
+  const tee = maps.normal.clone(); tee.repeat.set(9, 9); tee.needsUpdate = true;
+  const pm2 = {
+    skin: new THREE.MeshPhysicalMaterial({ color: "#b98466", roughness: .52, sheen: .4, sheenColor: new THREE.Color("#ffb08a"), sheenRoughness: .6, clearcoat: .05 }),
+    tee: new THREE.MeshStandardMaterial({ color: "#2a2e34", roughness: .88, normalMap: tee, normalScale: new THREE.Vector2(.25, .25) }),
+    pants: new THREE.MeshStandardMaterial({ color: "#30343a", roughness: .82, normalMap: tee, normalScale: new THREE.Vector2(.3, .3) }),
+    belt: new THREE.MeshStandardMaterial({ color: "#0d0e10", roughness: .5, metalness: .2 }),
+    boot: new THREE.MeshStandardMaterial({ color: "#141210", roughness: .42, metalness: .05 }),
+    sole: new THREE.MeshStandardMaterial({ color: "#0a0a0a", roughness: .8 }),
+    hair: new THREE.MeshStandardMaterial({ color: "#17110d", roughness: .75 }),
+    eye: new THREE.MeshPhysicalMaterial({ color: "#1b120d", roughness: .15, clearcoat: 1 }),
+    lip: new THREE.MeshStandardMaterial({ color: "#8a4c3e", roughness: .5 })
+  };
+  const stand = { suit: buildSuit(m), person: buildPerson(pm2) };
+  rig.add(stand.person, stand.suit);
+  let models = "stand-in";
+
+  /* Every suit piece gets its own dissolve value, shared by all its meshes and by their shadows. */
+  const rigInv = { value: new THREE.Matrix4() };
+  const U = Object.fromEntries(PARTS.map(k => [k, { uDis: { value: 0 }, uY0: { value: 0 }, uY1: { value: 1 }, uRigInv: rigInv }]));
+  const depthMats = Object.fromEntries(PARTS.map(k => [k, dissolve(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), U[k], true)]));
+  let dust = null, smiles = [], mixers = [], pieces = {}, person = stand.person;
+  const box3 = new THREE.Box3(), tmpBox = new THREE.Box3();
+  function rigSpace(o) { rig.updateMatrixWorld(true); return new THREE.Matrix4().copy(rig.matrixWorld).invert().multiply(o.matrixWorld); }
+  function prepareSuit(root, pickPart) {
+    const made = new Map(), meshes = Object.fromEntries(PARTS.map(k => [k, []])); pieces = meshes;
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      const k = pickPart(o); if (!k) return;
+      meshes[k].push(o);
+      const key = o.material.uuid + k;
+      if (!made.has(key)) made.set(key, dissolve(o.material.clone(), U[k], false));
+      o.material = made.get(key); o.customDepthMaterial = depthMats[k];
+    });
+    // Each piece dissolves from its own top edge down, so measure it in rig space.
+    const samples = [], total = small ? 1400 : 2800, weight = { visor: .05, hood: .22, jacket: .33, gloves: .1, trousers: .18, boots: .12 };
+    PARTS.forEach((k, ki) => {
+      box3.makeEmpty();
+      for (const o of meshes[k]) { o.geometry.computeBoundingBox(); tmpBox.copy(o.geometry.boundingBox).applyMatrix4(rigSpace(o)); box3.union(tmpBox); }
+      if (box3.isEmpty()) return;
+      U[k].uY0.value = box3.min.y; U[k].uY1.value = box3.max.y;
+      const pool = meshes[k].map(o => [o.geometry.attributes.position, rigSpace(o)]), want = Math.round(total * weight[k]);
+      for (let i = 0; i < want && pool.length; i++) {
+        const [a, mtx] = pool[(Math.random() * pool.length) | 0], j = (Math.random() * a.count) | 0;
+        const p = V(a.getX(j), a.getY(j), a.getZ(j)).applyMatrix4(mtx);
+        samples.push([p, ki, clamp((box3.max.y - p.y) / Math.max(.001, box3.max.y - box3.min.y), 0, 1)]);
+      }
+    });
+    if (dust) { rig.remove(dust); dust.geometry.dispose(); dust.material.dispose(); }
+    dust = reduced ? null : buildDust(samples, small); if (dust) rig.add(dust);
+  }
+  prepareSuit(stand.suit, o => o.userData.part);
+  // Invisible column around the person, used to tell when the cursor is over them.
+  const hit = new THREE.Mesh(new THREE.CylinderGeometry(.36, .3, 1.95, 16), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = .975; rig.add(hit);
+
+  /* The reveal, sequenced with GSAP: visor, hood, coat and sleeves, gloves, trousers, boots.
+     Reversing plays it backwards, so the suit rebuilds itself around the person, visor last. */
+  const smileV = { v: 0 };
+  const tl = gsap.timeline({ paused: true });
+  for (const k of PARTS) tl.to(U[k].uDis, { value: 1, duration: WHEN[k][1] - WHEN[k][0], ease: "power1.inOut" }, WHEN[k][0]);
+  tl.to(smileV, { v: 1, duration: .9, ease: "sine.inOut" }, .5);
+  if (reduced) tl.timeScale(4);
+  let revealed = false;
+  function reveal(on) {
+    on = !!on && prog < .3; if (on === revealed) return; revealed = on;
+    if (on) tl.play(); else tl.reverse();
+    box.classList.toggle("revealed", on); opts.onReveal && opts.onReveal(on); wake();
+  }
+
+  /* Real models: when models/models.json names a human and a suit GLB, load them and use them instead.
+     Both must be exported in the same pose and units (see models/README.md). */
+  async function loadModels() {
+    let list; try { const r = await fetch(new URL("./models/models.json", import.meta.url)); list = r.ok ? await r.json() : null; } catch (e) { list = null; }
+    if (!list || !list.human || !list.suit) return;
+    box.classList.add("model-loading");
+    try {
+      const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
+      const loader = new GLTFLoader(), base = new URL("./models/", import.meta.url);
+      const [h, s] = await Promise.all([loader.loadAsync(new URL(list.human, base).href), loader.loadAsync(new URL(list.suit, base).href)]);
+      // Same scale and placement for both, taken from the person: feet on the floor, about 1.9 m tall.
+      box3.setFromObject(h.scene); const sz = box3.getSize(V(0, 0, 0)), k = (list.height || 1.9) / sz.y, c = box3.getCenter(V(0, 0, 0));
+      for (const g of [h.scene, s.scene]) { g.scale.setScalar(k); g.position.set(-c.x * k, -box3.min.y * k, -c.z * k); g.rotation.y = list.rotateY || 0; g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); }
+      rig.remove(stand.suit, stand.person); rig.add(h.scene, s.scene); person = h.scene;
+            prepareSuit(s.scene, o => { for (let p = o; p && p !== s.scene; p = p.parent) { const k = partOf(p.name) || partOf(p.material && p.material.name); if (k) return k; } return "jacket"; });
+      // Shared skeleton: play the same idle clip on both so they move together.
+      for (const g of [h, s]) if (g.animations.length) { const mx = new THREE.AnimationMixer(g.scene); mx.clipAction(g.animations.find(a => /idle|breath/i.test(a.name)) || g.animations[0]).play(); mixers.push(mx); }
+      h.scene.traverse(o => { const d = o.morphTargetDictionary; if (!d) return; for (const n in d) if (/smile/i.test(n)) smiles.push([o, d[n]]); });
+      models = "glb";
+    } catch (e) { console.warn("Balaji 3D: models could not load, using stand-ins.", e); }
+    box.classList.remove("model-loading"); wake();
+  }
+  const modelsReady = loadModels();
 
   // The hall: floor, columns, a catwalk and a narrow beam of orange light.
   const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: "#0c0e11", metalness: .5, roughness: .55 }));
@@ -309,7 +524,7 @@ export function start(box, opts = {}) {
   function size() {
     W = box.clientWidth; H = box.clientHeight; if (!W || !H) return;
     narrow = W / H < 1.05;
-    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); draw();
+    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); if (compiled) draw();
   }
   function draw() {
     const v = at(prog), far = narrow ? clamp(1.25 / (W / H), 1.15, 2.1) : 1;
@@ -318,20 +533,22 @@ export function start(box, opts = {}) {
     camera.lookAt(0, v.ty, 0);
     const ox = narrow ? 0 : v.ox, oy = narrow ? -H * mix(.2, .04, clamp(prog / .25, 0, 1)) : 0;
     camera.setViewOffset(W, H, ox * W, oy, W, H);
-    suit.rotation.y = spin;
+    rig.rotation.y = spin;
+    rig.updateMatrixWorld(true); rigInv.value.copy(rig.matrixWorld).invert();
     renderer.render(scene, camera);
+    if (pointer.fresh) { pointer.fresh = false; overPerson(); }
     // Hotspots follow the suit and hide when they face away.
     camera.getWorldDirection(camDir);
     for (const a of anchors) {
       tmp.copy(a.p).applyAxisAngle(V(0, 1, 0), spin);
       const facing = V(tmp.x, 0, tmp.z).normalize().dot(camDir) < -.15;
       tmp.project(camera);
-      a.x = (tmp.x * .5 + .5) * W; a.y = (-tmp.y * .5 + .5) * H; a.on = facing && tmp.z < 1;
+      a.x = (tmp.x * .5 + .5) * W; a.y = (-tmp.y * .5 + .5) * H; a.on = facing && tmp.z < 1 && tl.progress() < .02;
     }
     opts.onFrame && opts.onFrame(anchors, prog);
   }
   function loop(t) {
-    raf = 0; const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    raf = 0; if (!compiled) return; const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
     const k = reduced ? 1 : 1 - Math.pow(.0008, dt);
     prog += (goal - prog) * k;
     if (!dragging) { spinV *= Math.pow(.04, dt); spin += spinV * dt; if (!reduced && prog < .02) spin += Math.sin(t / 4200) * .0006; }
@@ -343,35 +560,69 @@ export function start(box, opts = {}) {
       for (const s of smoke) { s.position.x += s.userData.v * dt; if (Math.abs(s.position.x) > 4) s.userData.v *= -1; s.material.rotation += s.userData.v * dt * .2; }
       beamMat.uniforms.k.value = .85 + Math.sin(t / 700) * .08 + Math.sin(t / 230) * .04;
     }
+    // Idle: slow breathing in the chest and a slight shift of weight.
+    if (!reduced) { const b = Math.sin(t / 1000 * Math.PI * 2 / 4.6); rig.scale.set(1 + b * .004, 1 + b * .0025, 1 + b * .007); rig.rotation.z = Math.sin(t / 3700) * .006; rig.position.x = Math.sin(t / 3700) * .006; }
+    for (const mx of mixers) mx.update(dt);
+    for (const [o, i] of smiles) o.morphTargetInfluences[i] = smileV.v;
+    if (dust) { dust.material.uniforms.uT.value = t / 1000; dust.material.uniforms.uPx.value = H * renderer.getPixelRatio() / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))); PARTS.forEach((k, i) => { dust.material.uniforms.uD.value[i] = U[k].uDis.value; }); dust.visible = tl.progress() > 0; }
+    // Draw only what can be seen: the person while any of the suit is open, each piece until it is fully gone.
+    person.visible = tl.progress() > 0;
+    for (const k of PARTS) { const on = U[k].uDis.value < .999; for (const o of pieces[k]) o.visible = on; }
+    if (revealed && prog >= .3) reveal(false);
     draw();
-    if (!ready) { ready = true; onReady && onReady(); }
+    if (!ready && !box.classList.contains("model-loading")) { ready = true; onReady && onReady(); }
     if (visible) raf = requestAnimationFrame(loop);
   }
   const wake = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
 
   // Drag to turn the suit. Horizontal only, so a vertical swipe still scrolls the page.
-  let dragging = false, px = 0, lastX = 0, lastT = 0;
+  let dragging = false, px = 0, py = 0, lastX = 0, lastT = 0, downT = 0, leaveTimer = 0;
   const surface = box;
-  const down = e => { if (e.button > 0 || e.target.closest("a,button")) return; dragging = true; px = lastX = e.clientX; lastT = performance.now(); spinV = 0; surface.classList.add("grab"); };
+  /* Hover reveals the person; leaving the person puts the suit back. Touch has no hover, so a tap toggles. */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), pointer = { x: -1, y: -1, in: false, fresh: false, touch: false };
+  function hits(x, y) {
+    const rc = box.getBoundingClientRect(); if (x < rc.left || x > rc.right || y < rc.top || y > rc.bottom) return false;
+    ndc.set((x - rc.left) / rc.width * 2 - 1, -((y - rc.top) / rc.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera); return ray.intersectObject(hit, false).length > 0;
+  }
+  function overPerson() {
+    if (pointer.touch || !pointer.in) return;
+    if (hits(pointer.x, pointer.y)) { clearTimeout(leaveTimer); leaveTimer = 0; reveal(true); }
+    else if (revealed && !leaveTimer) leaveTimer = setTimeout(() => { leaveTimer = 0; reveal(false); }, 220);
+  }
+  const outOfWindow = e => { if (!e.relatedTarget) { pointer.in = false; clearTimeout(leaveTimer); leaveTimer = 0; reveal(false); } };
+  document.addEventListener("mouseout", outOfWindow);
+  const down = e => { if (e.button > 0 || e.target.closest("a,button")) return; dragging = true; px = lastX = e.clientX; py = e.clientY; downT = performance.now(); lastT = downT; spinV = 0; surface.classList.add("grab"); };
   const move = e => {
+    if (e.pointerType === "mouse") { pointer.x = e.clientX; pointer.y = e.clientY; pointer.in = true; pointer.touch = false; pointer.fresh = true; }
     if (dragging) { const d = e.clientX - lastX, now = performance.now(); spin += d * .009; spinV = d * .009 / Math.max(.008, (now - lastT) / 1000); lastX = e.clientX; lastT = now; wake(); opts.onDrag && opts.onDrag(); }
     else if (e.pointerType === "mouse") { mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; wake(); }
   };
-  const up = () => { if (!dragging) return; dragging = false; surface.classList.remove("grab"); if (reduced) spinV = 0; };
+  const up = e => {
+    if (!dragging) return; dragging = false; surface.classList.remove("grab"); if (reduced) spinV = 0;
+    if (e && e.type === "pointerup" && e.pointerType !== "mouse" && Math.hypot(e.clientX - px, e.clientY - py) < 10 && performance.now() - downT < 450) {
+      pointer.touch = true; if (revealed || hits(e.clientX, e.clientY)) reveal(!revealed);
+    }
+  };
   surface.addEventListener("pointerdown", down); addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   const ro = new ResizeObserver(size); ro.observe(box);
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } });
   io.observe(box);
-  size(); wake();
+  /* Compile every shader before the first frame, in parallel where the browser allows, so the page never freezes. */
+  let compiled = false;
+  size();
+  Promise.all([modelsReady, renderer.compileAsync(scene, camera)]).catch(() => {}).then(() => { compiled = true; size(); wake(); });
 
   return {
     setProgress(p) { goal = clamp(p, 0, 1); if (reduced) prog = goal; wake(); },
     turn(d) { spinV = 0; spin += d; wake(); },
+    reveal, toggle() { reveal(!revealed); }, get revealed() { return revealed; }, get models() { return models; }, ready: modelsReady,
     dispose() {
-      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); tl.kill(); clearTimeout(leaveTimer); document.removeEventListener("mouseout", outOfWindow);
+      for (const o of [stand.suit, stand.person]) if (!o.parent) scene.add(o);
       surface.removeEventListener("pointerdown", down); removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { x.map && x.map.dispose(); x.normalMap && x.normalMap.dispose(); x.roughnessMap && x.roughnessMap.dispose(); x.dispose(); }); });
-      env.dispose(); pm.dispose(); renderer.dispose(); renderer.domElement.remove();
+      Object.values(depthMats).forEach(d => d.dispose()); env.dispose(); pm.dispose(); renderer.dispose(); renderer.domElement.remove();
     }
   };
 }

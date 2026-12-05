@@ -85,6 +85,7 @@ function story() {
     el.style.opacity = o; el.style.visibility = o > 0 ? "visible" : "hidden"; el.style.translate = `0 ${(1 - o) * (p < a + .05 ? 24 : -24)}px`;
   }
   drag.style.opacity = !dragged && p < .08 ? 1 : 0;
+  const rv = p < .08; revealUi.style.opacity = rv ? 1 : 0; revealUi.style.visibility = rv ? "" : "hidden";
   cue.style.opacity = p < .03 ? 1 : 0;
   note.style.opacity = p > .14 && p < .9 ? 1 : 0;
   const out = ramp(p, .9, 1), cv = $("canvas", stage);
@@ -97,10 +98,21 @@ addEventListener("resize", story);
 import("./suit3d.js").then(m => {
   step();
   try {
-    scene = m.start(stage, { reduced, onReady: step, onFrame: placeTips, onDrag: () => { dragged = true; drag.style.opacity = 0; } });
+    scene = m.start(stage, { reduced, onReady: step, onFrame: placeTips, onDrag: () => { dragged = true; drag.style.opacity = 0; }, onReveal: showReveal });
+    scene.ready.then(() => showReveal(scene.revealed));
   } catch (e) { flat(); }
   story();
 }).catch(flat);
+/* Suit reveal: the button does what hovering (or tapping) the suit does, for keyboards and screen readers. */
+const revealUi = $("#reveal-ui"), revealBtn = $("#reveal"), revealHint = $("#reveal-hint");
+function showReveal(on) {
+  revealBtn.setAttribute("aria-pressed", on);
+  $(".rv-t", revealBtn).textContent = on ? "Put the suit back on" : "See who's inside";
+  const stand = scene && scene.models !== "glb";
+  revealHint.innerHTML = on ? (stand ? "Stand-in person. Final 3D models to be added." : "")
+    : '<span class="rv-mouse">or hover the suit</span><span class="rv-touch">or tap the suit</span>';
+}
+revealBtn.addEventListener("click", () => scene && scene.toggle());
 function flat() { xp.classList.add("flat"); scene = null; step(); step(); story(); }
 
 /* Keyboard turning for the suit when the stage has focus via a hotspot. */

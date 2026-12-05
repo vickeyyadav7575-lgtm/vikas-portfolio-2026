@@ -367,3 +367,20 @@ address b { display: block; color: var(--wh); font-weight: 500; }
 .hero, .chap, .scroll-cue { left: max(var(--pad), calc((100vw - 1640px) / 2 + var(--pad))); }
 .drag, .model-note { right: max(var(--pad), calc((100vw - 1640px) / 2 + var(--pad))); }
 @media (max-width: 900px) { .chap { right: var(--pad); } .model-note { left: var(--pad); right: auto; } }
+
+/* Suit reveal control */
+.suit-reveal { position: absolute; right: max(var(--pad), calc((100vw - 1640px) / 2 + var(--pad))); bottom: 74px; z-index: 3; display: grid; justify-items: end; gap: 8px; transition: opacity .5s; }
+.reveal-btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 14, 18, .55); backdrop-filter: blur(10px); color: var(--wh); font: 600 11.5px/1 "Geist", sans-serif; letter-spacing: .08em; text-transform: uppercase; transition: border-color .3s, background .3s; }
+.reveal-btn:hover { border-color: var(--or); }
+.reveal-btn:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+.rv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 0 rgba(255, 100, 45, .6); animation: rvp 2.2s infinite; }
+.reveal-btn[aria-pressed="true"] .rv-dot { background: var(--am); animation: none; }
+@keyframes rvp { 70% { box-shadow: 0 0 0 9px rgba(255, 100, 45, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 100, 45, 0); } }
+.reveal-hint { margin: 0; font: 400 11px var(--mono); color: var(--st); letter-spacing: .04em; max-width: 260px; text-align: right; }
+.rv-touch { display: none; }
+@media (hover: none) { .rv-mouse { display: none; } .rv-touch { display: inline; } }
+.xp.flat .suit-reveal { display: none; }
+.xp-s.model-loading::after { content: ""; position: absolute; left: 62%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 2px solid rgba(245, 245, 242, .12); border-top-color: var(--or); animation: spin 1s linear infinite; z-index: 2; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) { .suit-reveal { right: var(--pad); bottom: 64px; } .xp-s.model-loading::after { left: 50%; top: 66%; } }
+@media (prefers-reduced-motion: reduce) { .rv-dot { animation: none; } }

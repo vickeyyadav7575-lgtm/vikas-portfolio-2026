@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080A0D'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FF642D'/%3E%3C/svg%3E">
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/", "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/+esm" } }</script>
 <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("bi-intro"))document.documentElement.classList.add("seen")}catch(e){}</script>
 </head>
 <body>
@@ -84,6 +84,10 @@
       <div class="tip" role="tooltip" id="h-boot"><b>Boot covers</b>Aluminised shoes and leg guards complete the suit.</div>
     </div>
 
+    <div class="suit-reveal" id="reveal-ui">
+      <button class="reveal-btn" id="reveal" type="button" aria-pressed="false"><span class="rv-dot" aria-hidden="true"></span><span class="rv-t">See who's inside</span></button>
+      <p class="reveal-hint" id="reveal-hint" aria-live="polite"><span class="rv-mouse">or hover the suit</span><span class="rv-touch">or tap the suit</span></p>
+    </div>
     <div class="drag" id="drag" aria-hidden="true"><span class="drag-l"></span>DRAG TO EXPLORE</div>
     <p class="scroll-cue" aria-hidden="true">Scroll</p>
 
