@@ -50,13 +50,25 @@ secs.forEach(([, x]) => x && spy.observe(x));
 
 /* ---------- 3D stage and scroll story ---------- */
 const xp = $(".xp"), stage = $("#stage"), hero = $("#hero"), drag = $("#drag"), cue = $(".scroll-cue"), note = $(".model-note");
-const chaps = [[$(".c1"), .13, .34], [$(".c2"), .38, .61], [$(".c3"), .66, .9]];
+const chaps = [[$(".c1"), matchMedia("(max-width: 900px)").matches ? .31 : .18, matchMedia("(max-width: 900px)").matches ? .42 : .38], [$(".c2"), .42, .62], [$(".c3"), .66, .9]];
+
+/* The headline types itself in, one letter at a time, once the loader has gone. Screen readers get the plain text. */
+const h1 = $("h1", hero);
+h1.setAttribute("aria-label", [...h1.children].map(l => l.textContent.trim()).join(" "));
+let ci = 0;
+for (const line of $$(".ln > span", h1)) {
+  const text = line.textContent; line.textContent = ""; line.setAttribute("aria-hidden", "true");
+  for (const c of text) { const sp = document.createElement("span"); sp.className = "ch"; sp.textContent = c; sp.style.setProperty("--i", ci++); line.append(sp); }
+}
+const caret = document.createElement("span"); caret.className = "caret"; caret.setAttribute("aria-hidden", "true"); caret.style.setProperty("--i", ci);
+$$(".ln > span", h1).at(-1).append(caret);
+h1.classList.add("typed");
 const hots = Object.fromEntries($$(".hot").map(b => [b.dataset.id, b]));
 const tips = Object.fromEntries($$(".tip").map(t => [t.id.slice(2), t]));
 let scene = null, p = 0, dragged = false, tipOn = null;
 
 function placeTips(anchors, prog) {
-  const show = prog < .05;
+  const show = prog > .15 && prog < .3;
   for (const a of anchors) {
     const b = hots[a.id]; if (!b) continue;
     const on = show && a.on;
@@ -78,16 +90,17 @@ function story() {
   const r = xp.getBoundingClientRect(), span = r.height - innerHeight;
   p = clamp(-r.top / span, 0, 1);
   xp.style.setProperty("--p", p.toFixed(4));
-  const h = ramp(p, .015, .1);
+  const h = ramp(p, .04, .13);
   hero.style.opacity = 1 - h; hero.style.translate = `0 ${-h * 40}px`; hero.style.visibility = h >= 1 ? "hidden" : "";
   for (const [el, a, b] of chaps) {
     const o = Math.min(ramp(p, a, a + .05), 1 - ramp(p, b - .05, b));
     el.style.opacity = o; el.style.visibility = o > 0 ? "visible" : "hidden"; el.style.translate = `0 ${(1 - o) * (p < a + .05 ? 24 : -24)}px`;
   }
-  drag.style.opacity = !dragged && p < .08 ? 1 : 0;
-  const rv = p < .08; revealUi.style.opacity = rv ? 1 : 0; revealUi.style.visibility = rv ? "" : "hidden";
+  const full = p > .16 && p < .3;
+  drag.style.opacity = !dragged && full ? 1 : 0;
+  const rv = full; revealUi.style.opacity = rv ? 1 : 0; revealUi.style.visibility = rv ? "" : "hidden";
   cue.style.opacity = p < .03 ? 1 : 0;
-  note.style.opacity = p > .14 && p < .9 ? 1 : 0;
+  note.style.opacity = p > .31 && p < .9 ? 1 : 0;
   const out = ramp(p, .9, 1), cv = $("canvas", stage);
   if (cv) { cv.style.filter = out > 0 ? `blur(${out * 14}px) brightness(${1 - out * .5})` : ""; }
   scene && scene.setProgress(p);

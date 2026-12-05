@@ -439,7 +439,7 @@ export function start(box, opts = {}) {
   if (reduced) tl.timeScale(4);
   let revealed = false;
   function reveal(on) {
-    on = !!on && prog < .3; if (on === revealed) return; revealed = on;
+    on = !!on && prog > .14 && prog < .32; if (on === revealed) return; revealed = on;
     if (on) tl.play(); else tl.reverse();
     box.classList.toggle("revealed", on); opts.onReveal && opts.onReveal(on); wake();
   }
@@ -495,6 +495,32 @@ export function start(box, opts = {}) {
   const rimL = new THREE.DirectionalLight("#bcd0e4", 1.6); rimL.position.set(2.5, 3, -3); scene.add(rimL);
   scene.add(new THREE.HemisphereLight("#4a4f57", "#140c08", .45));
 
+  /* Fire in the visor. The hero opens close on the gold glass with a fire reflected in it.
+     A thin shader layer on the glass draws the reflected flames, bent like a convex mirror,
+     and an orange light in front of the suit flickers with them. Both fade as the camera pulls back. */
+  const fireMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uT: { value: 0 }, uK: { value: 1 } },
+    vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
+    fragmentShader: `varying vec2 vUv; uniform float uT; uniform float uK;
+      float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + vec2(1., 1.)), f.x), f.y); }
+      float fb(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * n2(p); p = p * 2.03 + vec2(1.7, 9.2); a *= .5; } return s; }
+      void main() {
+        float x = (vUv.x - .5) * 2., y = vUv.y, yy = y + x * x * .2;
+        float warp = fb(vec2(x * 2.6, yy * 1.8 - uT * .7));
+        float body = fb(vec2(x * 3.2 + warp * 1.3, yy * 2.4 - uT * 1.9));
+        float f = smoothstep(.04, .6, body * 1.3 - yy * 1.0 + .16);
+        float core = smoothstep(.5, .95, body * 1.35 - yy * .95 + .08);
+        vec3 col = vec3(.85, .16, .03) * f + vec3(1., .5, .12) * f * f + vec3(1., .88, .55) * core * .9;
+        float edge = smoothstep(0., .07, vUv.x) * smoothstep(1., .93, vUv.x) * smoothstep(0., .05, y) * smoothstep(1., .82, y);
+        gl_FragColor = vec4(col * edge * uK * .86, 1.);
+      }`
+  });
+  const fire = new THREE.Mesh(new THREE.CylinderGeometry(.2412, .2412, .146, 64, 1, true, -.6, 1.2), fireMat);
+  fire.scale.z = .82; fire.position.y = 1.635; fire.renderOrder = 3; rig.add(fire);
+  const fireLight = new THREE.PointLight("#ff6424", 0, 3, 1.5); fireLight.position.set(.15, 1.4, 1.2); scene.add(fireLight);
+
   // Embers and a little smoke.
   const N = small ? 70 : 150, eg = new THREE.BufferGeometry(), ep = new Float32Array(N * 3), sp = new Float32Array(N);
   for (let i = 0; i < N; i++) { ep[i * 3] = (Math.random() - .5) * 7; ep[i * 3 + 1] = Math.random() * 4; ep[i * 3 + 2] = -3.5 + Math.random() * 4.5; sp[i] = .12 + Math.random() * .3; }
@@ -506,10 +532,12 @@ export function start(box, opts = {}) {
 
   /* Camera stops for the scroll story. ox moves the suit sideways on screen (share of width). */
   const K = [
-    { p: 0, dist: 5.6, ty: .98, yaw: .3, pitch: .05, ox: -.2 },
-    { p: .25, dist: 3.9, ty: 1.02, yaw: .06, pitch: .04, ox: -.2 },
-    { p: .5, dist: 4.2, ty: 1.0, yaw: -1.35, pitch: .07, ox: -.21 },
-    { p: .78, dist: 1.3, ty: 1.48, yaw: .42, pitch: .02, ox: -.17 },
+    { p: 0, dist: 1.04, ty: 1.63, yaw: .17, pitch: .01, ox: -.235 },
+    { p: .035, dist: 1.1, ty: 1.63, yaw: .15, pitch: .01, ox: -.235 },
+    { p: .18, dist: 5.6, ty: .98, yaw: .3, pitch: .05, ox: -.2 },
+    { p: .32, dist: 3.9, ty: 1.02, yaw: .06, pitch: .04, ox: -.2 },
+    { p: .54, dist: 4.2, ty: 1.0, yaw: -1.35, pitch: .07, ox: -.21 },
+    { p: .8, dist: 1.3, ty: 1.48, yaw: .42, pitch: .02, ox: -.17 },
     { p: 1, dist: 1.05, ty: 1.5, yaw: .55, pitch: .0, ox: -.17 }
   ];
   const at = p => { let i = 0; while (i < K.length - 2 && p > K[i + 1].p) i++; const a = K[i], b = K[i + 1], t = ease(clamp((p - a.p) / (b.p - a.p), 0, 1)); const o = {}; for (const k in a) o[k] = mix(a[k], b[k], t); return o; };
@@ -531,7 +559,7 @@ export function start(box, opts = {}) {
     const dist = v.dist * (narrow ? mix(far, 1.15, clamp((prog - .5) / .3, 0, 1)) : 1), yaw = v.yaw + sx * .1, pitch = v.pitch + sy * .04;
     camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, v.ty + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
     camera.lookAt(0, v.ty, 0);
-    const ox = narrow ? 0 : v.ox, oy = narrow ? -H * mix(.2, .04, clamp(prog / .25, 0, 1)) : 0;
+    const ox = narrow ? 0 : v.ox, oy = narrow ? -H * mix(.2, .04, clamp((prog - .18) / .14, 0, 1)) : 0;
     camera.setViewOffset(W, H, ox * W, oy, W, H);
     rig.rotation.y = spin;
     rig.updateMatrixWorld(true); rigInv.value.copy(rig.matrixWorld).invert();
@@ -543,7 +571,7 @@ export function start(box, opts = {}) {
       tmp.copy(a.p).applyAxisAngle(V(0, 1, 0), spin);
       const facing = V(tmp.x, 0, tmp.z).normalize().dot(camDir) < -.15;
       tmp.project(camera);
-      a.x = (tmp.x * .5 + .5) * W; a.y = (-tmp.y * .5 + .5) * H; a.on = facing && tmp.z < 1 && tl.progress() < .02;
+      a.x = (tmp.x * .5 + .5) * W; a.y = (-tmp.y * .5 + .5) * H; a.on = facing && tmp.z < 1 && tl.progress() < .02 && prog > .15 && prog < .3;
     }
     opts.onFrame && opts.onFrame(anchors, prog);
   }
@@ -551,7 +579,7 @@ export function start(box, opts = {}) {
     raf = 0; if (!compiled) return; const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
     const k = reduced ? 1 : 1 - Math.pow(.0008, dt);
     prog += (goal - prog) * k;
-    if (!dragging) { spinV *= Math.pow(.04, dt); spin += spinV * dt; if (!reduced && prog < .02) spin += Math.sin(t / 4200) * .0006; }
+    if (!dragging) { spinV *= Math.pow(.04, dt); spin += spinV * dt; if (!reduced && prog < .2) spin += Math.sin(t / 4200) * .0006; }
     sx += (mx - sx) * (reduced ? 1 : 1 - Math.pow(.02, dt)); sy += (my - sy) * (reduced ? 1 : 1 - Math.pow(.02, dt));
     if (!reduced) {
       const a = eg.attributes.position;
@@ -568,7 +596,12 @@ export function start(box, opts = {}) {
     // Draw only what can be seen: the person while any of the suit is open, each piece until it is fully gone.
     person.visible = tl.progress() > 0;
     for (const k of PARTS) { const on = U[k].uDis.value < .999; for (const o of pieces[k]) o.visible = on; }
-    if (revealed && prog >= .3) reveal(false);
+    if (revealed && (prog >= .32 || prog <= .14)) reveal(false);
+    // Fire in the visor: strong in the opening close-up, a faint glint after; gone with the visor.
+    const fk = (.12 + .88 * (1 - smooth(.04, .17, prog))) * (1 - U.visor.uDis.value) * (models === "glb" ? 0 : 1);
+    const flick = reduced ? 1 : 1 + Math.sin(t / 83) * .12 + Math.sin(t / 37 + 1.3) * .08 + Math.sin(t / 211) * .1;
+    fireMat.uniforms.uT.value = reduced ? 0 : t / 1000; fireMat.uniforms.uK.value = fk * flick; fire.visible = fk > .001;
+    fireLight.intensity = fk * fk * 2.2 * flick;
     draw();
     if (!ready && !box.classList.contains("model-loading")) { ready = true; onReady && onReady(); }
     if (visible) raf = requestAnimationFrame(loop);

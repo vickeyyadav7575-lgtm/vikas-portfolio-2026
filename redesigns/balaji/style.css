@@ -384,3 +384,16 @@ address b { display: block; color: var(--wh); font-weight: 500; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 900px) { .suit-reveal { right: var(--pad); bottom: 64px; } .xp-s.model-loading::after { left: 50%; top: 66%; } }
 @media (prefers-reduced-motion: reduce) { .rv-dot { animation: none; } }
+
+/* Typed headline: letters appear one by one after the loader, with a blinking orange caret at the end */
+.js .hero h1.typed .ln > span { transform: none; }
+.typed .ch { opacity: 0; }
+.go .typed .ch { opacity: 1; transition: opacity .01s calc(var(--i) * 62ms + .35s); }
+.typed .caret { display: inline-block; width: .07em; height: .74em; margin-left: .07em; background: var(--or); opacity: 0; }
+.go .typed .caret { animation: caret 1.05s steps(1) calc(var(--i) * 62ms + .35s) infinite; }
+@keyframes caret { 0% { opacity: 1; } 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .typed .ch { opacity: 1 !important; transition: none !important; } .typed .caret { display: none; } }
+
+/* Opening close-up: keep the menu and headline readable over the bright hood */
+.xp-s::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: calc(1 - var(--p, 0) * 7); background: linear-gradient(180deg, rgba(8, 10, 13, .88) 0%, transparent 17%), linear-gradient(90deg, rgba(8, 10, 13, .85) 0%, rgba(8, 10, 13, .6) 30%, transparent 48%); }
+@media (max-width: 900px) { .xp-s::before { background: linear-gradient(180deg, rgba(8, 10, 13, .94) 0%, rgba(8, 10, 13, .7) 36%, transparent 56%); } }
