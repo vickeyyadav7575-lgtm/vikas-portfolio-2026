@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Balaji Industries — Protection, engineered. A concept redesign</title>
+<meta name="description" content="An unofficial homepage redesign concept for Balaji Industries, a Mumbai maker and supplier of fire, welding and chemical safety products. Designed by Vikas Yadav.">
+<meta name="theme-color" content="#080A0D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Balaji Industries homepage: a concept redesign by Vikas Yadav">
+<meta property="og:description" content="An unofficial redesign concept for the Balaji Industries homepage, with an interactive 3D proximity suit.">
+<meta property="og:url" content="https://vickeyyadav7575-lgtm.github.io/vikas-portfolio-2026/redesigns/balaji/">
+<meta property="og:image" content="https://vickeyyadav7575-lgtm.github.io/vikas-portfolio-2026/redesigns/balaji/preview.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style-draft.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080A0D'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FF642D'/%3E%3C/svg%3E">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/", "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/+esm" } }</script>
+<script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("bi-intro"))document.documentElement.classList.add("seen")}catch(e){}</script>
+</head>
+<body>
+
+<!-- Loader: shown once per visit, never longer than the page takes to get ready. The ring fills as real steps finish. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <span class="spark"></span>
+  <div class="intro-mark">
+    <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" pathLength="100"/><circle class="ring-p" cx="60" cy="60" r="54" pathLength="100"/></svg>
+    <p class="intro-word"><span>BALAJI</span><span>INDUSTRIES</span></p>
+  </div>
+  <p class="intro-t"><b>ENGINEERING PROTECTION.</b><span id="intro-s">PREPARING EXPERIENCE…</span></p>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Balaji Industries, back to top"><img src="img/logo.png" alt="Balaji Industries" width="626" height="207"></a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#company">Company</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-r">
+      <a class="nav-tel" href="tel:+919323948339">+91 93239 48339</a>
+      <a class="btn btn-o sm" href="#contact">Enquire</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero and the suit story share one sticky 3D stage. -->
+<section class="xp" id="top" aria-label="Aluminised fire proximity suit">
+  <div class="xp-s" id="stage">
+    <div class="xp-fallback" aria-hidden="true"><img src="img/proximity.webp" alt="" width="338" height="791"></div>
+    <div class="xp-shade" aria-hidden="true"></div>
+
+    <div class="hero" id="hero">
+      <p class="kicker">INDUSTRIAL SAFETY <i>|</i> FIRE PROTECTION <i>|</i> PROTECTIVE APPAREL</p>
+      <h1><span class="ln"><span>PROTECTION,</span></span><span class="ln"><span>ENGINEERED.</span></span></h1>
+      <p class="lead">Advanced industrial safety solutions designed for demanding environments.</p>
+      <div class="acts">
+        <a class="btn btn-o" href="#products">EXPLORE OUR RANGE</a>
+        <a class="btn btn-g" href="#contact">TALK TO OUR TEAM</a>
+      </div>
+    </div>
+
+    <div class="hots" id="hots">
+      <button class="hot" data-id="visor" aria-describedby="h-visor"><span class="sr">Hood and visor</span></button>
+      <button class="hot" data-id="shell" aria-describedby="h-shell"><span class="sr">Aluminised outer layer</span></button>
+      <button class="hot" data-id="glove" aria-describedby="h-glove"><span class="sr">Gloves</span></button>
+      <button class="hot" data-id="boot" aria-describedby="h-boot"><span class="sr">Boot covers</span></button>
+      <div class="tip" role="tooltip" id="h-visor"><b>Hood and visor</b>The hood covers the head and shoulders. The visor lets the wearer see out.</div>
+      <div class="tip" role="tooltip" id="h-shell"><b>Aluminised outer layer</b>Made of several layers of materials and fabrics, with a silver aluminised face.</div>
+      <div class="tip" role="tooltip" id="h-glove"><b>Gloves</b>Aluminised hand gloves are made as part of the same range.</div>
+      <div class="tip" role="tooltip" id="h-boot"><b>Boot covers</b>Aluminised shoes and leg guards complete the suit.</div>
+    </div>
+
+    <div class="suit-reveal" id="reveal-ui">
+      <button class="reveal-btn" id="reveal" type="button" aria-pressed="false"><span class="rv-dot" aria-hidden="true"></span><span class="rv-t">See who's inside</span></button>
+      <p class="reveal-hint" id="reveal-hint" aria-live="polite"><span class="rv-mouse">or hover the suit</span><span class="rv-touch">or tap the suit</span></p>
+    </div>
+    <div class="drag" id="drag" aria-hidden="true"><span class="drag-l"></span>DRAG TO EXPLORE</div>
+    <p class="scroll-cue" aria-hidden="true">Scroll</p>
+
+    <div class="chap c1"><p class="eyebrow">01 · Aluminised Fire Proximity Suit</p><h2>BUILT FOR<br>THE ELEMENTS.</h2><p>A suit for people who work close to fire. Hood, coat, trousers, gloves and boot covers, all faced in aluminised fabric.</p></div>
+    <div class="chap c2">
+      <p class="eyebrow">02 · What the catalogue lists</p>
+      <ul class="facts">
+        <li><b>EN ISO 11612 · EN ISO 11611</b><span>Standards listed for this suit in the Balaji Industries catalogue.</span></li>
+        <li><b>Five pieces</b><span>Hood with visor, coat, trousers, gloves and boot covers.</span></li>
+        <li><b>Two builds</b><span>Aluminised, and aluminised aramid.</span></li>
+        <li><b>Made to measure</b><span>Size and product can be customised to your requirement.</span></li>
+      </ul>
+    </div>
+    <div class="chap c3"><p class="eyebrow">03 · Material</p><h2>EVERY DETAIL<br>MATTERS.</h2><p>Up close, the aluminised face shows every fold. Ask our team which build fits the heat you work with.</p><a class="tlink" href="#contact" data-product="Aluminised Fire Proximity Suit">Ask about this suit</a></div>
+    <p class="model-note">3D model drawn from the catalogue photo. It is an illustration, not a product scan.</p>
+  </div>
+</section>
+
+<section class="sec products" id="products" aria-labelledby="pr-h">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">Our range · 15 categories</p>
+      <h2 id="pr-h" class="reveal">PROTECTION FOR<br>EVERY CHALLENGE.</h2>
+    </header>
+    <div class="pr-tabs" role="tablist" aria-label="Product groups">
+      <button role="tab" aria-selected="true" data-g="all">All</button>
+      <button role="tab" aria-selected="false" data-g="fire">Fire and rescue</button>
+      <button role="tab" aria-selected="false" data-g="heat">Heat and metal</button>
+      <button role="tab" aria-selected="false" data-g="chem">Chemical and dust</button>
+      <button role="tab" aria-selected="false" data-g="elec">Electrical and workwear</button>
+    </div>
+    <div class="pr" id="pr">
+      <ol class="pr-list" id="pr-list">
+        <li data-g="fire"><button data-i="0" aria-pressed="true"><em>01</em>Aluminised Fire Proximity Suit</button></li>
+        <li data-g="fire"><button data-i="1"><em>02</em>Turnout Gear</button></li>
+        <li data-g="fire"><button data-i="2"><em>03</em>Fire Entry Suit</button></li>
+        <li data-g="fire"><button data-i="3"><em>04</em>Safety Products</button></li>
+        <li data-g="elec"><button data-i="4"><em>05</em>FR Clothing</button></li>
+        <li data-g="heat"><button data-i="5"><em>06</em>Safety Gloves</button></li>
+        <li data-g="fire"><button data-i="6"><em>07</em>Fire Blanket</button></li>
+        <li data-g="chem"><button data-i="7"><em>08</em>Chemical Suit</button></li>
+        <li data-g="chem"><button data-i="8"><em>09</em>Dust Mask</button></li>
+        <li data-g="chem"><button data-i="9"><em>10</em>Chemical Safety Suit</button></li>
+        <li data-g="elec"><button data-i="10"><em>11</em>Fire Retardant Coverall</button></li>
+        <li data-g="heat"><button data-i="11"><em>12</em>Molten Metal Garments</button></li>
+        <li data-g="elec"><button data-i="12"><em>13</em>Arc Flash Protection</button></li>
+        <li data-g="heat"><button data-i="13"><em>14</em>Aprons</button></li>
+        <li data-g="elec"><button data-i="14"><em>15</em>Cut Resistant Apparel</button></li>
+      </ol>
+      <article class="pr-stage" id="pr-stage" aria-live="polite">
+        <div class="pr-img"><img id="pr-img" src="img/proximity.webp" alt="Aluminised fire proximity suit with hood and gold visor" width="338" height="791"></div>
+        <div class="pr-info">
+          <p class="pr-n" id="pr-n">01 / 15</p>
+          <h3 id="pr-t">Aluminised Fire Proximity Suit</h3>
+          <p id="pr-d">Hood, coat, trousers, gloves and boot covers with an aluminised outer layer, for work close to fire. The catalogue lists it with EN ISO 11612 and EN ISO 11611.</p>
+          <div class="pr-acts">
+            <a class="btn btn-o sm" id="pr-q" href="#contact" data-product="Aluminised Fire Proximity Suit">Enquire</a>
+            <a class="btn btn-g sm" id="pr-v" href="https://balajiindustries.in/aluminised-fire-proximity-suit.php" target="_blank" rel="noopener">View product <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="brands"><span>Our brands</span> AiroFresh · Alue Shield · Arc Shield · Nomack Shield · Steam Shield · Thermo Shield · Water Cool Jel</p>
+  </div>
+</section>
+
+<section class="sec company" id="company" aria-labelledby="co-h">
+  <div class="wrap co">
+    <figure class="co-img reveal-img"><img src="img/works.webp" alt="The Balaji Industries works building, with a blue roof and the company sign on the gate" width="1800" height="1307" loading="lazy"><figcaption>Balaji Industries works</figcaption></figure>
+    <div class="co-t">
+      <p class="eyebrow">Who we are</p>
+      <h2 id="co-h" class="reveal">COMMITTED TO<br>THE PEOPLE<br>WHO PROTECT.</h2>
+      <p class="big">Balaji Industries makes, supplies and distributes fire, welding and chemical safety products, industrial safety products and protective clothing.</p>
+      <p>From proximity suits and turnout gear to gloves, aprons and dust masks, our range covers a wide variety of work. A large warehousing unit lets us take on bulk orders and plan delivery dates with each customer.</p>
+      <dl class="co-places">
+        <div><dt>Sales office</dt><dd>Masjid Bunder, Mumbai</dd></div>
+        <div><dt>Works 1</dt><dd>Dharavi, Mumbai</dd></div>
+        <div><dt>Works 2</dt><dd>Mahape, Navi Mumbai</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec why" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <header class="sec-h"><p class="eyebrow">Why Balaji Industries</p><h2 id="why-h" class="reveal">FOUR REASONS<br>TO WORK WITH US.</h2></header>
+    <ol class="why-l">
+      <li class="w1"><div class="w-img reveal-img"><img src="img/site-aluminised-suit.jpg" alt="Two people in aluminised suits spraying water at a fire" width="770" height="445" loading="lazy"></div><div class="w-t"><em>01</em><h3>Product range</h3><p>A wide selection of industrial safety products, from full fire suits to gloves and masks.</p></div></li>
+      <li class="w2"><div class="w-img stack reveal-img" aria-hidden="true"><img src="img/coverall.webp" alt="" loading="lazy"><img src="img/fr.webp" alt="" loading="lazy"><img src="img/jacket.webp" alt="" loading="lazy"><img src="img/arc.webp" alt="" loading="lazy"><img src="img/turnout.webp" alt="" loading="lazy"></div><div class="w-t"><em>02</em><h3>Bulk orders</h3><p>The ability to fulfil bulk product requirements.</p></div></li>
+      <li class="w3"><div class="w-img reveal-img"><img src="img/works.webp" alt="The Balaji Industries works building" width="1800" height="1307" loading="lazy"></div><div class="w-t"><em>03</em><h3>Warehousing</h3><p>A large warehousing unit for storage, so products are ready when you need them.</p></div></li>
+      <li class="w4"><div class="w-img reveal-img"><img src="img/site-defence-fire-proximity-suit.jpg" alt="Two firefighters in aluminised suits and helmets helping each other" width="500" height="334" loading="lazy"></div><div class="w-t"><em>04</em><h3>Customer focus</h3><p>Policies geared towards the customer, and a scheduled delivery date for every order.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec apps" id="applications" aria-labelledby="ap-h">
+  <div class="wrap ap-head">
+    <header class="sec-h"><p class="eyebrow">Industrial applications</p><h2 id="ap-h" class="reveal">WHERE THE<br>WORK GETS HOT.</h2></header>
+    <div class="ap-ctl"><button class="circ" id="ap-prev" aria-label="Previous environment">←</button><button class="circ" id="ap-next" aria-label="Next environment">→</button></div>
+  </div>
+  <ul class="ap" id="ap" tabindex="0" aria-label="Work environments, scroll sideways">
+    <li class="ap-photo"><img src="img/site-nfpa-fire-proximity-suit.jpg" alt="Firefighters in aluminised suits spraying water into flames" loading="lazy" width="500" height="334"><div class="ap-t"><em>01</em><h3>Firefighting</h3><p>Ask about: proximity suits, fire entry suits, turnout gear, fire blankets.</p></div></li>
+    <li><div class="plate"><img src="img/jacket.webp" alt="Two-colour jacket and trousers with reflective bands" loading="lazy"></div><div class="ap-t"><em>02</em><h3>Industrial manufacturing</h3><p>Ask about: FR coveralls, double colour jackets, gloves, dust masks.</p></div></li>
+    <li><div class="plate"><img src="img/welding-blanket.webp" alt="Folded welding blanket with a silver edge" loading="lazy"></div><div class="ap-t"><em>03</em><h3>Welding</h3><p>Ask about: welding blankets, leather and aramid jackets, aprons, hoods.</p></div></li>
+    <li><div class="plate"><img src="img/airline.webp" alt="Yellow PVC airline suit with a full hood" loading="lazy"></div><div class="ap-t"><em>04</em><h3>Chemical handling</h3><p>Ask about: PVC chemical suits, airline suits, PVC gloves and aprons.</p></div></li>
+    <li><div class="plate"><img src="img/alu-aramid.webp" alt="Aluminised aramid suit with hood" loading="lazy"></div><div class="ap-t"><em>05</em><h3>Metal processing</h3><p>Ask about: molten metal suits, aluminised coats, hoods, gloves and leg guards.</p></div></li>
+    <li><div class="plate"><img src="img/arc-orange.webp" alt="Orange arc flash suit with a hood and face shield" loading="lazy"></div><div class="ap-t"><em>06</em><h3>Electrical safety</h3><p>Ask about: arc flash suits, hoods, jackets and arc flash visors.</p></div></li>
+  </ul>
+  <p class="wrap ap-note">These are typical settings, not a promise that a product suits every job. The right product depends on the hazard and the standard your site needs, so talk to our team first.</p>
+</section>
+
+<section class="sec gallery" id="gallery" aria-labelledby="ga-h">
+  <div class="wrap">
+    <header class="sec-h"><p class="eyebrow">Gallery</p><h2 id="ga-h" class="reveal">IN THE FIELD.<br>IN THE CATALOGUE.</h2></header>
+    <div class="ga" id="ga">
+      <button class="g g1 dark" data-full="img/site-aluminised-suit.jpg"><img src="img/site-aluminised-suit.jpg" alt="Two people in aluminised suits spraying water at a fire" loading="lazy"></button>
+      <button class="g g2" data-full="img/proximity.webp"><img src="img/proximity.webp" alt="Aluminised fire proximity suit" loading="lazy"></button>
+      <button class="g g3 dark" data-full="img/site-fire-proximity-suit.jpg"><img src="img/site-fire-proximity-suit.jpg" alt="Firefighter in a red helmet and aluminised suit in front of flames" loading="lazy"></button>
+      <button class="g g4" data-full="img/hood.webp"><img src="img/hood.webp" alt="Aluminised hood with a gold visor" loading="lazy"></button>
+      <button class="g g5 dark" data-full="img/site-about-us.jpg"><img src="img/site-about-us.jpg" alt="Two people in aluminised suits walking through smoke" loading="lazy"></button>
+      <button class="g g6" data-full="img/turnout.webp"><img src="img/turnout.webp" alt="Turnout gear with yellow reflective bands" loading="lazy"></button>
+      <button class="g g7" data-full="img/fire-gloves.webp"><img src="img/fire-gloves.webp" alt="Black and yellow fireman gloves" loading="lazy"></button>
+      <button class="g g8 dark" data-full="img/site-skrills-1.jpg"><img src="img/site-skrills-1.jpg" alt="A large fire at night with people standing in the distance" loading="lazy"></button>
+      <button class="g g9" data-full="img/entry.webp"><img src="img/entry.webp" alt="Aluminised fire entry suit" loading="lazy"></button>
+    </div>
+  </div>
+  <dialog class="lb" id="lb" aria-label="Enlarged photo"><img id="lb-img" alt=""><button class="circ lb-x" id="lb-x" aria-label="Close">×</button></dialog>
+</section>
+
+<section class="sec quotes" aria-labelledby="qu-h">
+  <div class="wrap">
+    <header class="sec-h"><p class="eyebrow">What customers say</p><h2 id="qu-h" class="reveal">IN THEIR WORDS.</h2></header>
+    <ul class="qu">
+      <li class="reveal"><blockquote>“Good quality fire safety suits at a reasonable price. Excellent people.”</blockquote><p>Sameer Joshi</p></li>
+      <li class="reveal"><blockquote>“Very good service! Guaranteed work, no problem whatsoever. Trusted people, and cost effective too. Keep up the good work.”</blockquote><p>Hariom Yadav</p></li>
+      <li class="reveal"><blockquote>“Awesome! The people who wear the suits get them at very comfortable prices, and feel comfortable once they wear them. Amazing products!”</blockquote><p>Aishwarya Dhadke</p></li>
+    </ul>
+    <p class="qu-note">Reviews as shown on balajiindustries.in, lightly edited for spelling.</p>
+  </div>
+</section>
+
+<section class="sec cta" id="contact" aria-labelledby="ct-h">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="wrap ct">
+    <div class="ct-t">
+      <h2 id="ct-h" class="reveal">YOUR PEOPLE<br>DESERVE THE RIGHT<br>PROTECTION.</h2>
+      <p class="big">Explore our industrial safety product range or speak with our team about your requirements.</p>
+      <div class="acts"><a class="btn btn-o" href="#products">EXPLORE PRODUCTS</a><a class="btn btn-g" href="#enquiry">REQUEST AN ENQUIRY</a></div>
+      <ul class="ct-ways">
+        <li><span>Call</span><a href="tel:+919323948339">+91 93239 48339</a></li>
+        <li><span>Email</span><a href="mailto:sales@balajiindustries.in">sales@balajiindustries.in</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/919773948339" target="_blank" rel="noopener">+91 97739 48339</a></li>
+      </ul>
+    </div>
+    <form class="enq" id="enquiry" novalidate>
+      <h3>Request an enquiry</h3>
+      <p class="enq-s">This opens your email app with the message written for you. Nothing is sent from this page.</p>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Company <span class="opt">optional</span><input name="company" autocomplete="organization"></label>
+      <label>Phone or email<input name="reach" autocomplete="email" required></label>
+      <label>Product<select name="product" id="enq-p"><option>Not sure yet</option></select></label>
+      <label>What do you need?<textarea name="msg" rows="3" placeholder="Quantity, sizes, where it will be used…"></textarea></label>
+      <p class="enq-err" id="enq-err" role="alert"></p>
+      <button class="btn btn-o" type="submit">Write my email</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap ft">
+    <div class="ft-b">
+      <img src="img/logo.png" alt="Balaji Industries" width="626" height="207" loading="lazy">
+      <p>Makers and suppliers of fire, welding and chemical safety products, industrial safety products and protective clothing.</p>
+    </div>
+    <nav class="ft-c" aria-label="Product categories">
+      <h4>Products</h4>
+      <ul id="ft-products"></ul>
+    </nav>
+    <div class="ft-c">
+      <h4>Contact</h4>
+      <p><a href="tel:+919323948339">+91 93239 48339</a><br><a href="mailto:sales@balajiindustries.in">sales@balajiindustries.in</a></p>
+      <h4>Follow</h4>
+      <p><a href="https://www.facebook.com/balajiindustriesmumbai" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/balaji-industries-navimumbai/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div class="ft-c">
+      <h4>Addresses</h4>
+      <address><b>Sales office</b>50, Nagdevi Street, 1st Floor, Room No. 12, Shree Shripal Bhavan, Masjid Bunder, Mumbai 400003</address>
+      <address><b>Works 1</b>Shop No. 5, Michael Patel Chawl, 197, A-B, Dharavi Main Road, Dharavi Koliwada, Mumbai 400017</address>
+      <address><b>Works 2</b>A-324, Mahape MIDC Road, MIDC Industrial Area, Mahape, Navi Mumbai 400710</address>
+    </div>
+  </div>
+  <div class="wrap ft-end">
+    <p>© Balaji Industries. Addresses from the company catalogue.</p>
+    <p>Unofficial redesign concept by <a href="../../index.html">Vikas Yadav</a>. Not affiliated with Balaji Industries.</p>
+  </div>
+</footer>
+
+<script type="module" src="app-draft.js"></script>
+</body>
+</html>
